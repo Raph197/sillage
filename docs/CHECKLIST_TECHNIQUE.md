@@ -5,10 +5,10 @@ Statut : ☐ à faire · ☑ fait · ⚠ constaté mais pas corrigé. Propriéta
 ## 1. API météo sur Vercel (P3, avec P1)
 
 - ☑ L'API Open-Meteo répond (test direct `curl`, le 3/12).
-- ☐ `https://<site>.vercel.app/api/forecast?spot=torche` renvoie `wave_height`, `wave_period`, `wave_direction` et `source: open-meteo`.
-- ☐ `…/api/forecast?spot=xx` renvoie **400** (liste fermée de spots).
+- ☑ (3/12, en ligne) `https://<site>.vercel.app/api/forecast?spot=torche` renvoie `wave_height`, `wave_period`, `wave_direction` et `source: open-meteo`.
+- ☑ (3/12) `…/api/forecast?spot=xx` renvoie **400** (liste fermée de spots).
 - ☐ Hors-ligne (mode avion dans les outils du navigateur) : l'accueil affiche les valeurs de repli **avec la mention « données de repli »**.
-- ☐ L'import JSON de `api/forecast.js` (`with { type: 'json' }`) fonctionne sur la version de Node utilisée par Vercel. **Non testé : seule inconnue technique du déploiement.** Si le déploiement échoue sur cette ligne, remplacer l'import par un fichier JS (`spots.js`).
+- ☑ (3/12, fonctionne sur Vercel) L'import JSON de `api/forecast.js` (`with { type: 'json' }`) fonctionne sur la version de Node utilisée par Vercel. **Non testé : seule inconnue technique du déploiement.** Si le déploiement échoue sur cette ligne, remplacer l'import par un fichier JS (`spots.js`).
 - ☐ Conditions d'usage d'Open-Meteo relues (usage gratuit non commercial ?).
 - ☐ Aucune clé API dans le dépôt ni dans le navigateur (aucune n'est nécessaire aujourd'hui).
 
@@ -48,21 +48,21 @@ Statut : ☐ à faire · ☑ fait · ⚠ constaté mais pas corrigé. Propriéta
 - ☑ Monté **une fois** dans `App.jsx` (P1), donc visible sur **toutes** les routes, y compris `/mentions`, `/confidentialite`, `/stats` et la 404.
 - ☑ Les mentions légales et la politique de confidentialité disent que les chiffres sont fictifs (P5).
 - ☐ Les documents Data Detective (PDF/README) le disent aussi.
-- ☐ Les sessions de l'utilisateur sont distinguées des sessions synthétiques dans l'espace Surfrider (champ `synthetique`).
+- ☑ (3/12, compte séparé sur `/surfrider`) Les sessions de l'utilisateur sont distinguées des sessions synthétiques dans l'espace Surfrider (champ `synthetique`).
 
 ## 7. Autres vérifications avant la mise en ligne
 
-- ☐ `vercel.json` : un rafraîchissement sur `/surfrider` ne donne pas de 404.
+- ☑ (3/12) `vercel.json` : un rafraîchissement sur `/surfrider` ne donne pas de 404.
 - ☐ `npm run lint`, `npm test`, `npm run build` verts depuis un **clone propre** (fait pour `main` au commit de fusion ; à refaire avant le rendu).
-- ☐ Onglet Réseau du navigateur : aucune requête vers un domaine non listé (Conforme).
+- ☑ (3/12, 7 pages en ligne) Onglet Réseau du navigateur : aucune requête vers un domaine non listé (Conforme).
 - ☐ CI GitHub verte.
 
 ## 8. P4 / P5 (ajouté le 4/12)
 
 - ☑ Sonde : simulation déterministe testée, dépassement simulé vérifié dans le navigateur (valeur, alerte, journal, titre de l'onglet).
 - ☑ Mode Traversée : chronologie testée (tests) et vérifiée dans le navigateur (remous, tunnel sombre, anglais, retour français, pause quiz) ; hors-ligne vérifié sous Edge avec `vite preview` (service worker, rechargement hors connexion, navigation, repli des conditions).
-- ☐ Service worker non testé sur Vercel (HTTPS réel) ; le navigateur intégré de l'appli Claude refuse les service workers.
+- ⚠ Service worker actif sur Vercel (« Prêt pour le hors-ligne », 3/12) ; rechargement hors connexion sur Vercel non testé (HTTPS réel) ; le navigateur intégré de l'appli Claude refuse les service workers.
 - ☑ Accessibilité : axe-core, 0 violation WCAG A/AA sur 11 routes × 2 thèmes. ☐ Lecteur d'écran réel (NVDA/VoiceOver) non testé.
-- ☐ **Compteur d'audience jamais testé en ligne** : créer la base Upstash, ajouter `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` dans Vercel, puis faire la visite témoin.
-- ☐ Renseigner `src/features/legal/tiers.js` (équipe, responsable, contact, adresse hébergeur, lieux des sous-traitants).
+- ⚠ **Compteur : 503 en ligne le 3/12** (base Upstash créée à Londres, variables absentes de Vercel) : ajouter `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` dans Vercel, puis faire la visite témoin.
+- ☐ Renseigner `EDITEUR` dans `src/features/legal/tiers.js` (équipe, responsable, contact). ☑ Adresse hébergeur et lieux des sous-traitants (3/12).
 - ☐ Skill GreenSkill non déclenché en conditions réelles dans Claude Code (copier dans `.claude/skills/` puis essayer « réduis la consommation de src/features/surfrider »).
