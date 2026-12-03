@@ -92,10 +92,10 @@ Vérifications faites le 3/12 sur le site en ligne (navigateur intégré, 375 px
 - **Écart** : aucun critère publié ; nous n'en avons pas inventé.
 
 ### Getlink (Mission sous la Manche)
-- **Implémenté** : bandeau « Mode Traversée » sur toutes les pages ; chronologie remous (écran qui tremble, supprimé si mouvement réduit), tunnel (mode sombre), contrôle britannique (interface en anglais), retour français, pause en famille (quiz bilingue) ; service worker : l'application se recharge hors connexion, prévisions en repli signalé.
-- **Preuves** : `tests/traversee.test.js` ; hors-ligne vérifié sous Edge avec `vite preview` ; « Prêt pour le hors-ligne » sur Vercel.
-- **Reste à faire** : test hors connexion sur le site en ligne (F12 → Réseau → Hors connexion, recharger).
-- **Écart** : seuls les écrans essentiels sont traduits en anglais (accueil, navigation, Traversée, quiz).
+- **Implémenté** (4/12) : traversée de 5 min jouable depuis toutes les pages ; réseau **réellement coupé** pour l'appli (fetch enveloppé : faible puis coupé, retour à l'arrivée) ; remous (écran qui tremble, supprimé si mouvement réduit), tunnel (mode sombre), contrôle britannique (accueil, session, débrief, Traversée et quiz en anglais), retour français, pause en famille (quiz de 10 questions, « Le savais-tu ? », mode deux équipes), arrivée ; frise avec « Y aller » pour la démo ; détection d'une vraie coupure ou d'une connexion 2G ; reprise après rechargement ; prévisions limitées à 4 s puis dernière valeur connue signalée. Présentation dans le README (ergonomie, accessibilité, mode dégradé).
+- **Preuves** : `tests/traversee.test.js` (15 tests) ; parcours vérifié dans le navigateur le 4/12 : tunnel → `fetch` échoue « Réseau coupé (traversée simulée) », thème sombre ; contrôle → session lancée et enregistrée en anglais pendant la coupure ; quiz à deux équipes joué au clavier jusqu'au score ; mobile 375 px.
+- **Reste à faire** : test hors connexion réel sur le site en ligne (F12 → Réseau → Hors connexion, recharger) après déploiement de cette version.
+- **Écart** : affiche, Surfrider, sonde et pages légales restent en français.
 
 ## 5. Tests exécutés (3/12, après corrections)
 

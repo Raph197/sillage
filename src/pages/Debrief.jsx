@@ -2,10 +2,11 @@ import { useLocation } from 'react-router-dom'
 import { dureeMinutes } from '../contracts/session.js'
 import { loadSessions } from '../store/sessions.js'
 import { formatLocal } from '../features/surfrider/format.js'
-import { OBSERVATIONS_LIBELLES, PRODUITS_LIBELLES } from '../features/session/chrono.js'
 import { Chiffres, LienBouton, Pastille } from '../design/composants.jsx'
+import { useT } from '../i18n/index.jsx'
 
 export default function Debrief() {
+  const t = useT()
   const { state } = useLocation()
   const toutes = loadSessions()
   const s = toutes.find((x) => x.id === state?.id) ?? toutes.at(-1)
@@ -13,33 +14,33 @@ export default function Debrief() {
   if (!s) {
     return (
       <>
-        <h1>Aucune session à résumer</h1>
-        <p>Enregistrez une session pour voir son résumé ici.</p>
-        <LienBouton to="/session">Nouvelle session</LienBouton>
+        <h1>{t('debrief.aucune.titre')}</h1>
+        <p>{t('debrief.aucune.texte')}</p>
+        <LienBouton to="/session">{t('session.nouvelle')}</LienBouton>
       </>
     )
   }
 
-  const pastilles = (cles, libelles, signal) =>
+  const pastilles = (cles, prefixe, signal) =>
     cles.length
-      ? <p className="liste-nue">{cles.map((c) => <Pastille key={c} neutre={!signal}>{libelles[c]}</Pastille>)}</p>
-      : <p className="legende">Rien de signalé.</p>
+      ? <p className="liste-nue">{cles.map((c) => <Pastille key={c} neutre={!signal}>{t(`${prefixe}.${c}`)}</Pastille>)}</p>
+      : <p className="legende">{t('debrief.rien')}</p>
   return (
     <>
-      <h1>Session enregistrée</h1>
-      <p className="chapo">{s.spot}, {s.ville}, le {formatLocal(s.debut)}. Elle s'ajoute à votre affiche.</p>
+      <h1>{t('debrief.titre')}</h1>
+      <p className="chapo">{t('debrief.chapo', { spot: s.spot, ville: s.ville, date: formatLocal(s.debut) })}</p>
       <Chiffres items={[
-        { libelle: 'minutes dans l’eau', nombre: dureeMinutes(s), ton: 'donnee' },
-        { libelle: 'pratiquants autour de vous', nombre: s.frequentation.pratiquants },
-        { libelle: 'baigneurs', nombre: s.frequentation.baigneurs },
+        { libelle: t('debrief.minutes'), nombre: dureeMinutes(s), ton: 'donnee' },
+        { libelle: t('debrief.pratiquants'), nombre: s.frequentation.pratiquants },
+        { libelle: t('debrief.baigneurs'), nombre: s.frequentation.baigneurs },
       ]} />
-      <h2>Ce que vous avez vu</h2>
-      {pastilles(s.observations, OBSERVATIONS_LIBELLES, true)}
-      <h2>Produits avant l'eau</h2>
-      {pastilles(s.produits, PRODUITS_LIBELLES, false)}
+      <h2>{t('debrief.vu')}</h2>
+      {pastilles(s.observations, 'obs', true)}
+      <h2>{t('debrief.produits')}</h2>
+      {pastilles(s.produits, 'prod', false)}
       <p className="actions">
-        <LienBouton to="/affiche">Voir mon affiche</LienBouton>
-        <LienBouton secondaire to="/session">Nouvelle session</LienBouton>
+        <LienBouton to="/affiche">{t('debrief.affiche')}</LienBouton>
+        <LienBouton secondaire to="/session">{t('session.nouvelle')}</LienBouton>
       </p>
     </>
   )

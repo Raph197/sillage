@@ -18,10 +18,10 @@ function Interface() {
       <a className="lien-evitement" href="#contenu">{t('skip')}</a>
       <BandeauTraversee />
       <header className="entete">
-        <Link to="/" className="marque" aria-label="Sillage, accueil">
+        <Link to="/" className="marque" aria-label={t('nav.marque')}>
           <SillageSvg />Sillage
         </Link>
-        <nav aria-label="Navigation principale">
+        <nav className="nav-principale" aria-label={t('nav.aria')}>
           {routes.filter((r) => r.nav && r.path !== '/').map((r) => (
             <NavLink key={r.path} to={r.path} end>{t(`nav.${r.path}`)}</NavLink>
           ))}

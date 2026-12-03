@@ -100,6 +100,28 @@ h1 .pastille { font-family: var(--police-texte, inherit); font-size: 0.9375rem; 
 .bandeau-traversee button:hover { background: var(--encre); color: var(--papier); border-color: var(--encre); }
 .bandeau-traversee .legende { margin-left: auto; }
 .bandeau-traversee .valeur { font-size: 1.25rem; }
+/* Traversée en cours : le bandeau prend une encre (voile bleu) pour qu'on voie d'un coup d'œil que le mode est actif */
+.bandeau-actif { background: var(--voile-bleu); border-bottom-width: var(--trait-fort); padding-block: var(--e1); }
+.bandeau-emoji { font-size: 1.75rem; line-height: 1; }
+.bandeau-message { flex: 1 1 18rem; }
+.bandeau-traversee .bandeau-trajet { gap: var(--e1) var(--e2); margin-top: 0.25rem; }
+.bandeau-traversee .bandeau-trajet .legende { margin-left: 0; }
+.trajet { position: relative; flex: 1 1 8rem; height: 0.5rem; margin: 0.75rem 0.75rem; border: var(--trait) solid var(--encre); background: var(--papier); }
+.trajet-fait { position: absolute; inset: 0 auto 0 0; width: calc(var(--part) * 100%); background: var(--bleu); transition: width 500ms linear; }
+.trajet-navette { position: absolute; top: 50%; left: calc(var(--part) * 100%); transform: translate(-50%, -58%); font-size: 1.3rem; line-height: 1; transition: left 500ms linear; }
+/* État du réseau : icône + mot + motif (plein, pointillé, inversé), jamais la couleur seule */
+.reseau { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.35rem 0.6rem; border: var(--trait) solid var(--encre); font: 700 0.875rem/1.2 var(--police-chiffres); letter-spacing: 0.02em; }
+.reseau-bon { background: var(--papier); }
+.reseau-faible { background: var(--voile-corail); border-style: dashed; }
+.reseau-coupe { background: var(--encre); color: var(--papier); }
+@media (max-width: 40rem) {
+  /* Mobile : le bandeau reste sous un quart d'écran ; la barre seule suffit à situer le trajet */
+  .bandeau-actif .bandeau-ligne { gap: var(--e1); }
+  .bandeau-actif .bandeau-message { flex-basis: calc(100% - 3rem); }
+  .trajet-borne { display: none; }
+  .trajet { flex-basis: 100%; margin: 0.6rem 0.75rem 0.4rem; }
+  .bandeau-traversee .reseau { font-size: 0.75rem; padding: 0.2rem 0.4rem; }
+}
 
 /* ───────── En-tête : logotype + navigation ───────── */
 .entete {
@@ -113,32 +135,32 @@ h1 .pastille { font-family: var(--police-texte, inherit); font-size: 0.9375rem; 
 }
 .marque svg { width: 2.4rem; height: auto; }
 .marque:hover { text-decoration: none; }
-nav[aria-label='Navigation principale'] { display: flex; gap: 0 var(--e3); flex: 1; }
-nav[aria-label='Navigation principale'] a {
+.nav-principale { display: flex; gap: 0 var(--e3); flex: 1; }
+.nav-principale a {
   position: relative; display: inline-flex; align-items: center; min-height: 3.5rem;
   color: var(--papier); text-decoration: none; white-space: nowrap;
   font: 700 1.3rem/1 var(--police-titre); letter-spacing: 0.03em;
 }
 /* L'onglet actif : un trait de corail qui « imprime » sous le mot */
-nav[aria-label='Navigation principale'] a::after {
+.nav-principale a::after {
   content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--trait-fort);
   background: var(--corail); transform: scaleX(0); transform-origin: left; transition: transform var(--duree) ease-out;
 }
-nav[aria-label='Navigation principale'] a:hover::after { transform: scaleX(0.4); }
-nav[aria-label='Navigation principale'] a[aria-current='page']::after { transform: scaleX(1); }
-nav[aria-label='Navigation principale'] a:focus-visible { outline-color: var(--papier); box-shadow: none; }
+.nav-principale a:hover::after { transform: scaleX(0.4); }
+.nav-principale a[aria-current='page']::after { transform: scaleX(1); }
+.nav-principale a:focus-visible { outline-color: var(--papier); box-shadow: none; }
 
 @media (max-width: 47.99rem) {
   /* Mobile : logotype sur une ligne, rubriques sur une bande qui défile au doigt */
   .entete { padding: 0; gap: 0; }
   .marque { padding: 0 var(--marge); min-height: 3rem; font-size: 1.6rem; }
-  nav[aria-label='Navigation principale'] {
+  .nav-principale {
     flex-basis: 100%; overflow-x: auto; scrollbar-width: none; gap: 0 var(--e3);
     padding: 0 var(--marge); border-top: 1px solid color-mix(in srgb, var(--papier) 25%, transparent);
     mask-image: linear-gradient(to right, #000 85%, transparent);
   }
-  nav[aria-label='Navigation principale']::-webkit-scrollbar { display: none; }
-  nav[aria-label='Navigation principale'] a { min-height: var(--cible); font-size: 1.2rem; }
+  .nav-principale::-webkit-scrollbar { display: none; }
+  .nav-principale a { min-height: var(--cible); font-size: 1.2rem; }
 }
 
 main { padding: var(--e6) var(--marge) var(--e12); max-width: var(--largeur); margin: 0 auto; }
@@ -182,7 +204,7 @@ fieldset label:has(input[type='checkbox']), fieldset label:has(input[type='radio
 }
 /* Cases à cocher en pastilles : on voit d'un coup d'œil ce qui est coché */
 .pastilles { display: flex; flex-wrap: wrap; gap: var(--e1); }
-.pastilles label:has(input[type='checkbox']) {
+.pastilles label:has(input[type='checkbox']), .pastilles label:has(input[type='radio']) {
   padding: 0 var(--e2) 0 var(--e1); border: var(--trait) solid var(--encre); background: var(--papier);
   transition: background var(--duree), color var(--duree);
 }
@@ -261,6 +283,8 @@ tr.ligne-signal:hover { background: color-mix(in srgb, var(--corail) 28%, var(--
 .alerte p { margin: 0; }
 .alerte p + p { margin-top: var(--e1); }
 .retour { border-left: 8px solid var(--bleu); background: var(--voile-bleu); padding: var(--e2) var(--e3); margin: var(--e2) 0; }
+.retour p { margin: 0; }
+.retour p + p { margin-top: var(--e1); }
 @media (prefers-reduced-motion: no-preference) {
   .apparait { animation: apparait 260ms ease-out both; }
   @keyframes apparait { from { opacity: 0; transform: translateY(6px); } }
@@ -370,15 +394,16 @@ html[data-theme='sombre'] {
 }
 html[data-theme='sombre'] .affiche { --papier: #f4efe4; --encre: #14110f; --bleu: #1f3aff; box-shadow: 10px 10px 0 #8a9bff; }
 html[data-theme='sombre'] .entete { background: var(--papier-fonce); }
-html[data-theme='sombre'] .marque, html[data-theme='sombre'] nav[aria-label='Navigation principale'] a { color: var(--encre); }
+html[data-theme='sombre'] .marque, html[data-theme='sombre'] .nav-principale a { color: var(--encre); }
 html[data-theme='sombre'] .pastille, html[data-theme='sombre'] .pastille-bleue { color: #14110f; }
 html[data-theme='sombre'] button:hover, html[data-theme='sombre'] .bouton:hover { color: #14110f; }
 html[data-theme='sombre'] .hero h1 { text-shadow: 0.035em 0.03em 0 #b8321f; }
 html[data-theme='sombre'] .sillage-hero path, html[data-theme='sombre'] .affiche path { mix-blend-mode: normal; }
 
-/* Remous : l'écran tremble 4 s ; supprimé si le mouvement est réduit (annoncé par le texte du bandeau) */
+/* Remous : l'écran tremble 5 s ; supprimé si le mouvement est réduit (annoncé par le texte du bandeau) */
 @media (prefers-reduced-motion: no-preference) {
   html.secousse main { animation: remous 0.4s ease-in-out infinite; }
+  html.secousse body { overflow-x: clip; } /* la secousse ne fait pas apparaître de barre de défilement */
 }
 @keyframes remous {
   0%, 100% { transform: translate(0, 0) rotate(0); }
@@ -407,3 +432,29 @@ html[data-theme='sombre'] .sillage-hero path, html[data-theme='sombre'] .affiche
   .entrees li:nth-child(2n) { padding-left: 0; border-left: 0; }
   .entrees li:not(:nth-child(3n + 1)) { padding-left: var(--e3); border-left: var(--trait) solid var(--encre); }
 }
+
+/* ───────── Traversée : frise des événements, ce qui marche sans réseau, quiz ───────── */
+.frise { list-style: none; padding: 0; margin: var(--e3) 0 var(--e4); border-left: var(--trait-fort) solid var(--encre); }
+.frise li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: var(--e2); align-items: center; padding: var(--e2) var(--e2) var(--e2) var(--e2); border-bottom: 1px solid var(--encre); }
+.frise h3 { margin: 0 0 0.25rem; font-size: 1.5rem; }
+.frise h3 .pastille { margin-left: var(--e1); vertical-align: middle; font-family: var(--police-corps); font-size: 0.875rem; }
+.frise p { margin: 0; color: var(--encre-douce); }
+.frise-emoji { font-size: 1.75rem; line-height: 1; text-align: center; }
+.frise-temps { font: 700 1rem var(--police-chiffres); color: var(--encre-douce); margin-right: 0.3rem; }
+.frise-courant { background: var(--voile-bleu); box-shadow: inset 6px 0 0 var(--bleu); }
+@media (max-width: 40rem) {
+  .frise li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .frise li > button { grid-column: 2; justify-self: start; }
+}
+.hors-ligne { list-style: none; padding: 0; margin: 0 0 var(--e4); max-width: var(--mesure); }
+.hors-ligne li { padding: 0.35rem 0; }
+.hors-ligne li > span[aria-hidden] { font-weight: 800; color: var(--bleu); }
+.hors-ligne-non { color: var(--encre-douce); }
+.hors-ligne-non > span[aria-hidden] { color: var(--corail); }
+.quiz:focus { outline: none; }
+.quiz-question legend { font: 700 1.3rem/1.3 var(--police-corps); }
+.choix-bon { font-weight: 700; box-shadow: inset 5px 0 0 var(--bleu); padding-left: var(--e2); }
+.choix-bon::after { content: '✓'; color: var(--bleu); font-weight: 800; }
+.choix-faux { text-decoration: line-through 3px var(--corail); }
+.quiz-scores { font-size: 1.25rem; margin-bottom: var(--e2); }
+.quiz-scores .valeur { font-size: 1.6rem; }

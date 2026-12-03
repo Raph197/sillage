@@ -1,18 +1,49 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { LangueContext } from '../../i18n/index.jsx'
-import { REPOS, etatA } from './evenements.js'
+import { PHASES, REPOS, etatA } from './evenements.js'
+import { fetchSimule, reseauReel } from './reseau.js'
 
-const TraverseeContext = createContext({ actif: false, secondes: 0, etat: REPOS, lancer() {}, arreter() {} })
+const TraverseeContext = createContext({ actif: false, secondes: 0, etat: REPOS, reseau: 'bon', simule: false, lancer() {}, arreter() {}, allerA() {} })
 export const useTraversee = () => useContext(TraverseeContext)
 
-// Monté une fois dans App.jsx : pilote le thème, la langue et la secousse de toute l'interface.
+// L'heure de départ survit au rechargement de l'onglet (même hors connexion) : la traversée reprend où elle en était.
+const CLE = 'sillage.traversee.v1'
+const lireDebut = () => {
+  try { return Number(sessionStorage.getItem(CLE)) || null } catch { return null }
+}
+const ecrireDebut = (d) => {
+  try { d === null ? sessionStorage.removeItem(CLE) : sessionStorage.setItem(CLE, String(d)) } catch { /* stockage bloqué : la traversée marche, sans reprise */ }
+}
+
+function useReseauReel() {
+  const [r, setR] = useState(() => reseauReel())
+  useEffect(() => {
+    const maj = () => setR(reseauReel())
+    addEventListener('online', maj)
+    addEventListener('offline', maj)
+    navigator.connection?.addEventListener?.('change', maj)
+    return () => {
+      removeEventListener('online', maj)
+      removeEventListener('offline', maj)
+      navigator.connection?.removeEventListener?.('change', maj)
+    }
+  }, [])
+  return r
+}
+
+const PIRE = { bon: 0, faible: 1, coupe: 2 }
+
+// Monté une fois dans App.jsx : pilote le thème, la langue, la secousse et le réseau de toute l'interface.
 export function TraverseeProvider({ children }) {
-  const [debut, setDebut] = useState(null)
-  const [secondes, setSecondes] = useState(0)
+  const [debut, setDebut] = useState(lireDebut)
+  const [secondes, setSecondes] = useState(() => (debut ? Math.floor((Date.now() - debut) / 1000) : 0))
+  const reel = useReseauReel()
 
   useEffect(() => {
     if (debut === null) return undefined
-    const t = setInterval(() => setSecondes(Math.floor((Date.now() - debut) / 1000)), 500)
+    const maj = () => setSecondes(Math.floor((Date.now() - debut) / 1000))
+    maj()
+    const t = setInterval(maj, 500)
     return () => clearInterval(t)
   }, [debut])
 
@@ -31,14 +62,27 @@ export function TraverseeProvider({ children }) {
     }
   }, [etat.theme, etat.langue, etat.secousse])
 
-  const valeur = useMemo(
-    () => ({
+  // Toute l'appli (conditions de mer, statistiques, audience) subit la coupure, comme dans le vrai tunnel.
+  useEffect(() => {
+    if (etat.reseau === 'bon') return undefined
+    const fetchReel = window.fetch
+    window.fetch = fetchSimule(fetchReel, etat.reseau)
+    return () => { window.fetch = fetchReel }
+  }, [etat.reseau])
+
+  const valeur = useMemo(() => {
+    const demarrer = (d) => { ecrireDebut(d); setDebut(d); setSecondes(d ? Math.floor((Date.now() - d) / 1000) : 0) }
+    return {
       actif, secondes, etat,
-      lancer: () => { setSecondes(0); setDebut(Date.now()) },
-      arreter: () => setDebut(null),
-    }),
-    [actif, secondes, etat],
-  )
+      // Réseau affiché : le pire des deux, pour ne jamais annoncer « bon » quand l'appareil est vraiment hors ligne.
+      reseau: PIRE[reel] >= PIRE[etat.reseau] ? reel : etat.reseau,
+      simule: PIRE[etat.reseau] > PIRE[reel],
+      lancer: () => demarrer(Date.now()),
+      arreter: () => demarrer(null),
+      // Démonstration : saute directement à un événement de la chronologie.
+      allerA: (phase) => demarrer(Date.now() - PHASES.find((p) => p.phase === phase).debut * 1000),
+    }
+  }, [actif, secondes, etat, reel])
 
   return (
     <TraverseeContext.Provider value={valeur}>

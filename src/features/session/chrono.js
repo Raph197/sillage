@@ -11,15 +11,5 @@ export function formatChrono(secondes) {
   return [h, m, s].map((n) => String(n).padStart(2, '0')).join(':')
 }
 
-export const OBSERVATIONS_LIBELLES = {
-  dechets: 'Déchets', mousse: 'Mousse', odeur: 'Odeur', couleur: "Couleur de l'eau", autre: 'Autre',
-}
-export const PRODUITS_LIBELLES = {
-  creme_solaire: 'Crème solaire', parfum_deodorant: 'Parfum ou déodorant', creme_hydratante: 'Crème hydratante',
-  maquillage: 'Maquillage', essence: 'Essence', cigarette: 'Cigarette',
-  engrais_pesticides: 'Engrais ou pesticides', peinture: 'Peinture', autre: 'Autre',
-}
-export const FREQUENTATION_LIBELLES = {
-  baigneurs: 'Baigneurs', pratiquants: 'Pratiquants (surf, bodyboard…)',
-  bateauxPeche: 'Bateaux de pêche', bateauxLoisir: 'Bateaux de loisir', bateauxVoile: 'Voiliers',
-}
+// Libellés (fr/en) : clés freq.*, obs.*, prod.* de src/i18n. Ordre d'affichage des compteurs de fréquentation :
+export const FREQUENTATION = ['baigneurs', 'pratiquants', 'bateauxPeche', 'bateauxLoisir', 'bateauxVoile']
