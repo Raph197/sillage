@@ -28,8 +28,18 @@ Le chiffre phare de l'espace Surfrider : **les heures d'exposition des surfeurs 
 - **Une décision vaut pour une version des données** : chaque décision porte l'empreinte des sessions du spot. Si une nouvelle session arrive, la décision « ne s'applique plus » et le spot redevient « à trancher ». Une décision prise sur un cas rejoué reste au journal sans toucher le chiffre réel.
 - **Journal scellé** : chaque décision contient le SHA-256 de son contenu et du sceau précédent, vérifié à chaque affichage. Pour le tester : outils de développement → Application → Local Storage → `sillage.decisions.v1`, modifier un motif, recharger. Le journal signale la rupture et la décision falsifiée cesse de piloter le chiffre. Retirer la dernière décision se voit aussi (un compteur cumulé est gardé à part). Limite assumée : tout reste sur l'appareil, et effacer le journal avec son compteur ne laisse pas de trace. C'est un témoin d'altération, pas un coffre-fort.
 
-## Trois captures légendées (`docs/captures/`)
+## Trois captures légendées
 
-1. `data-detective-1-resultat.jpg` : **Le résultat.** 254,8 h d'exposition affichées ; La Torche est « à trancher » : 5 anomalies, l'écart en attente apparaît en corail.
-2. `data-detective-2-incoherence.jpg` : **L'incohérence rejouée.** Une session est renvoyée deux fois : le calcul brut gagne 1,6 h, le contrôle repère le doublon (ligne « rejouée ») et le chiffre corrigé reste à 33 h.
-3. `data-detective-3-decision.jpg` : **La décision enregistrée.** Correction acceptée avec son motif, « en vigueur sur le chiffre affiché », sceau SHA-256 visible. La décision prise sur le cas rejoué est gardée à part.
+Fichiers à joindre tels quels : `docs/captures/` (JPEG, 800 × 654 px).
+
+**Capture 1 : le résultat.** 254,8 h d'exposition affichées ; La Torche est « à trancher » : 5 anomalies, l'écart en attente apparaît en corail.
+
+![Capture 1 : le résultat, La Torche à trancher](captures/data-detective-1-resultat.jpg)
+
+**Capture 2 : l'incohérence rejouée.** Une session est renvoyée deux fois : le calcul brut gagne 1,6 h, le contrôle repère le doublon (ligne « rejouée ») et le chiffre corrigé reste à 33 h.
+
+![Capture 2 : le doublon rejoué, repéré par le contrôle](captures/data-detective-2-incoherence.jpg)
+
+**Capture 3 : la décision enregistrée.** Une décision « laissée à vérifier » sur le cas rejoué, et une « correction acceptée » sur les données réelles, avec leur motif, leur date et leur sceau. La décision sur le cas rejoué ne touche pas le chiffre réel.
+
+![Capture 3 : le journal des décisions avec motifs et sceaux](captures/data-detective-3-decision.jpg)
