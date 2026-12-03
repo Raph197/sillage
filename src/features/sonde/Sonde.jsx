@@ -1,4 +1,4 @@
-import { useEffect, useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 import spots from '../../data/spots.json'
 import { Alerte, Bouton, LienBouton, Pastille, Valeur } from '../../design/composants.jsx'
 import { formatLocal } from '../surfrider/format.js'
@@ -26,12 +26,15 @@ function Courbe({ releves, seuil, etat }) {
 export default function Sonde() {
   const s = useSonde()
   const idSeuil = useId()
+  const [saisie, setSaisie] = useState(null) // texte en cours de frappe, null = afficher le seuil appliqué
   const spot = spots.find((x) => x.id === SONDE.spotId)
 
+  // Le titre de base est lu au moment de l'alerte (après celui posé par App.jsx), puis restauré.
   useEffect(() => {
-    const ancien = document.title
-    if (s.etat === 'alerte') document.title = `Alerte turbidité — ${ancien}`
-    return () => { document.title = ancien }
+    if (s.etat !== 'alerte') return undefined
+    const base = document.title
+    document.title = `Alerte turbidité — ${base}`
+    return () => { document.title = base }
   }, [s.etat])
 
   return (
@@ -68,8 +71,14 @@ export default function Sonde() {
           </Bouton>
           <label htmlFor={idSeuil}>
             Seuil d'alerte ({SONDE.unite})
-            <input id={idSeuil} type="number" min="5" max="60" step="1" value={s.seuil}
-              onChange={(e) => s.setSeuil(e.target.value)} />
+            {/* Saisie libre, appliquée seulement quand la valeur est dans [5, 60] : taper « 30 » ne passe plus par 5. */}
+            <input id={idSeuil} type="number" min="5" max="60" step="1" value={saisie ?? s.seuil}
+              onChange={(e) => {
+                setSaisie(e.target.value)
+                const n = Number(e.target.value)
+                if (e.target.value !== '' && n >= 5 && n <= 60) s.setSeuil(n)
+              }}
+              onBlur={() => setSaisie(null)} />
           </label>
         </div>
         {s.etat === 'alerte' && (

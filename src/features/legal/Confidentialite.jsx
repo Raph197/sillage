@@ -12,7 +12,7 @@ export default function Confidentialite() {
   function telecharger() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(exporterDonnees(), null, 2)], { type: 'application/json' }))
     Object.assign(document.createElement('a'), { href: url, download: 'mes-donnees-sillage.json' }).click()
-    URL.revokeObjectURL(url)
+    setTimeout(() => URL.revokeObjectURL(url), 10000) // révoquer tout de suite peut annuler le téléchargement
   }
 
   function effacer() {

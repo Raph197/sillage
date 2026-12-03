@@ -33,11 +33,20 @@ export default function Session() {
   const [obs, setObs] = useState([])
   const [produits, setProduits] = useState([])
   const [erreurs, setErreurs] = useState([])
+  const [confirmeAbandon, setConfirmeAbandon] = useState(false)
+
+  // Stockage plein, bloqué ou navigation privée stricte : on le dit au lieu d'échouer en silence.
+  const STOCKAGE_KO = "le stockage de cet appareil est plein ou bloqué (navigation privée ?)"
 
   function demarrer() {
     const v = { spotId, pseudo: pseudo.trim(), debut: new Date().toISOString() }
-    saveEnCours(v)
-    savePrefs({ spotId, pseudo: v.pseudo })
+    try {
+      saveEnCours(v)
+      savePrefs({ spotId, pseudo: v.pseudo })
+    } catch {
+      return setErreurs([`chrono non sauvegardé : ${STOCKAGE_KO}`])
+    }
+    setErreurs([])
     setEnCours(v)
   }
 
@@ -53,14 +62,19 @@ export default function Session() {
       fin: new Date().toISOString(),
       frequentation: {
         baigneurs: 0, pratiquants: 0, bateauxPeche: 0, bateauxLoisir: 0, bateauxVoile: 0,
-        ...Object.fromEntries(Object.entries(freq).map(([k, v]) => [k, Math.max(0, Number(v) || 0)])),
+        ...Object.fromEntries(Object.entries(freq).map(([k, v]) => [k, Math.max(0, Math.floor(Number(v)) || 0)])),
       },
       observations: obs,
       produits,
     })
     const problemes = validateSession(session)
     if (problemes.length) return setErreurs(problemes)
-    saveSession(session)
+    try {
+      saveSession(session)
+    } catch {
+      // La session en cours est gardée : rien n'est perdu, l'utilisateur peut réessayer.
+      return setErreurs([`session non enregistrée : ${STOCKAGE_KO}`])
+    }
     clearEnCours()
     navigate('/debrief', { state: { id: session.id } })
   }
@@ -68,6 +82,7 @@ export default function Session() {
   function abandonner() {
     clearEnCours()
     setEnCours(null)
+    setConfirmeAbandon(false)
   }
 
   const bascule = (liste, set, cle) =>
@@ -90,6 +105,7 @@ export default function Session() {
           </label>
           <Bouton onClick={demarrer}>Lancer le chrono</Bouton>
         </div>
+        {erreurs.length > 0 && <Alerte>Impossible de lancer : {erreurs.join(', ')}.</Alerte>}
         <p>Pas besoin de votre vrai nom : un pseudo suffit, ou rien.</p>
       </>
     )
@@ -136,8 +152,17 @@ export default function Session() {
       {erreurs.length > 0 && <Alerte>Impossible d'enregistrer : {erreurs.join(', ')}.</Alerte>}
       <p>
         <Bouton type="submit">Terminer la session</Bouton>{' '}
-        <Bouton secondaire onClick={abandonner}>Abandonner</Bouton>
+        {!confirmeAbandon && <Bouton secondaire onClick={() => setConfirmeAbandon(true)}>Abandonner</Bouton>}
       </p>
+      {confirmeAbandon && (
+        <div role="group" aria-labelledby="abandon-titre" className="alerte">
+          <p id="abandon-titre">Abandonner efface le chrono et ce que vous avez saisi. La session ne sera pas enregistrée.</p>
+          <p>
+            <Bouton onClick={abandonner}>Oui, abandonner</Bouton>{' '}
+            <Bouton secondaire onClick={() => setConfirmeAbandon(false)}>Continuer la session</Bouton>
+          </p>
+        </div>
+      )}
     </form>
   )
 }

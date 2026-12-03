@@ -15,7 +15,7 @@ export default function Stats() {
     fetch('/api/stats')
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((d) => !annule && setEtat({ statut: 'ok', ...d }))
-      .catch(() => !annule && setEtat({ statut: 'indisponible' }))
+      .catch((e) => !annule && setEtat({ statut: e.message === '503' ? 'non-configure' : 'indisponible' }))
     return () => { annule = true }
   }, [])
 
@@ -28,8 +28,11 @@ export default function Stats() {
       </p>
       <div role="status" aria-live="polite">
         {etat.statut === 'chargement' && <p>Chargement des statistiques…</p>}
+        {etat.statut === 'non-configure' && (
+          <p>Le compteur n'est pas encore configuré sur ce serveur : aucune visite n'est comptée pour l'instant.</p>
+        )}
         {etat.statut === 'indisponible' && (
-          <p>La mesure d'audience n'est pas disponible ici (elle fonctionne sur le site en ligne, une fois le compteur configuré).</p>
+          <p>Les statistiques sont momentanément indisponibles (réseau coupé ou service de comptage injoignable). Réessayez plus tard.</p>
         )}
       </div>
       {etat.statut === 'ok' && (

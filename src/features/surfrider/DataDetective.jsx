@@ -14,12 +14,19 @@ export default function DataDetective({ sessions, spot }) {
   const [choix, setChoix] = useState('corrige')
   const [motif, setMotif] = useState('')
   const [journal, setJournal] = useState(loadDecisions)
+  const [erreur, setErreur] = useState('')
+  const derniere = journal.findLast((d) => d.spot === spot)
 
   function enregistrer(e) {
     e.preventDefault()
     if (!motif.trim()) return
-    setJournal(saveDecision({ spot, decision: choix, motif: motif.trim(), initialH: res.initialH, corrigeH: res.corrigeH }))
-    setMotif('')
+    try {
+      setJournal(saveDecision({ spot, decision: choix, motif: motif.trim(), initialH: res.initialH, corrigeH: res.corrigeH }))
+      setMotif('')
+      setErreur('')
+    } catch {
+      setErreur("Décision non enregistrée : le stockage de cet appareil est plein ou bloqué. Votre motif est conservé dans le champ.")
+    }
   }
 
   return (
@@ -28,8 +35,17 @@ export default function DataDetective({ sessions, spot }) {
       <p>
         Exposition cumulée à <strong>{spot}</strong>, calcul brut sur toutes les sessions reçues :{' '}
         <strong>{res.initialH} h</strong>.
-        {res.ecartees > 0 && ` Le tableau ci-dessus affiche ${res.corrigeH} h après contrôle : ouvrez la preuve pour comprendre l'écart.`}
+        {res.ecartees > 0
+          ? ` Le tableau ci-dessus affiche ${res.corrigeH} h après contrôle : ouvrez la preuve pour comprendre l'écart.`
+          : ' Aucune anomalie détectée : ce chiffre est égal au chiffre corrigé.'}
       </p>
+      {derniere && (
+        <p>
+          Votre dernière décision pour ce spot :{' '}
+          <strong>{derniere.decision === 'corrige' ? 'correction acceptée' : 'anomalie laissée à vérifier'}</strong>{' '}
+          ({formatLocal(derniere.date)}, « {derniere.motif} »).
+        </p>
+      )}
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         Pourquoi ce chiffre ?
       </button>
@@ -53,7 +69,10 @@ export default function DataDetective({ sessions, spot }) {
             </tbody>
           </table></div>
 
-          <button type="button" onClick={() => setRejoue(true)} disabled={anomalies.length === 0}>
+          {anomalies.length === 0 ? (
+            <p>Aucune incohérence à rejouer pour ce spot, donc aucune décision à prendre. Essayez La Torche.</p>
+          ) : (<>
+          <button type="button" onClick={() => setRejoue(true)}>
             Rejouer l'incohérence
           </button>
           {rejoue && (
@@ -76,11 +95,13 @@ export default function DataDetective({ sessions, spot }) {
               </label>
               <label>
                 Motif (obligatoire)
-                <input value={motif} onChange={(e) => setMotif(e.target.value)} required />
+                <input value={motif} maxLength={200} onChange={(e) => setMotif(e.target.value)} required />
               </label>
               <button type="submit">Enregistrer</button>
             </fieldset>
           </form>
+          {erreur && <p role="alert">{erreur}</p>}
+          </>)}
         </div>
       )}
 

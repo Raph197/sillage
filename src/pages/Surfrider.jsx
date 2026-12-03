@@ -14,7 +14,8 @@ export default function Surfrider() {
     const url = URL.createObjectURL(new Blob(['﻿' + toCsv(sessions)], { type: 'text/csv' }))
     const a = Object.assign(document.createElement('a'), { href: url, download: 'sessions.csv' })
     a.click()
-    URL.revokeObjectURL(url)
+    // Révoquer tout de suite peut annuler le téléchargement (Firefox, Safari) : on attend un peu.
+    setTimeout(() => URL.revokeObjectURL(url), 10000)
   }
 
   return (

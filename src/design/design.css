@@ -117,6 +117,7 @@ th { border-bottom-width: 3px; }
 /* Alerte et bandeau démo */
 .alerte { border-left: 8px solid var(--corail); background: var(--papier-fonce); padding: var(--pas) calc(var(--pas) * 2); margin: 0 0 calc(var(--pas) * 2); }
 .alerte p { margin: 0; }
+.alerte p + p { margin-top: var(--pas); }
 .bandeau-demo { background: var(--corail); color: var(--encre); padding: var(--pas) calc(var(--pas) * 2); font-weight: 600; }
 .bandeau-demo p { margin: 0 auto; max-width: 72rem; }
 

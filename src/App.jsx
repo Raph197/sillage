@@ -1,5 +1,6 @@
-import { NavLink } from 'react-router-dom'
-import AppRoutes, { routes } from './routes.jsx'
+import { useEffect } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
+import AppRoutes, { routes, titrePage } from './routes.jsx'
 import { BandeauDonneesDemo, PiedDePage } from './design/composants.jsx'
 import { useT } from './i18n/index.jsx'
 import { TraverseeProvider } from './features/traversee/contexte.jsx'
@@ -8,6 +9,9 @@ import BandeauTraversee from './features/traversee/BandeauTraversee.jsx'
 
 function Interface() {
   const t = useT()
+  const { pathname } = useLocation()
+  // Titre d'onglet par page : repère pour les lecteurs d'écran, l'historique et les moteurs de recherche.
+  useEffect(() => { document.title = titrePage(pathname) }, [pathname])
   return (
     <>
       <Audience />
