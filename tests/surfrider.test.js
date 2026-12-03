@@ -33,3 +33,35 @@ describe('conditions', () => {
     expect(await fetchConditions('xx', () => Promise.reject(new Error('x')))).toBeNull()
   })
 })
+
+import { csvField } from '../src/features/surfrider/analyse.js'
+import { formatLocal } from '../src/features/surfrider/format.js'
+import { saveDecision, loadDecisions } from '../src/store/decisions.js'
+
+describe('CSV', () => {
+  it('protège ; guillemets et retours à la ligne', () => {
+    expect(csvField('a;b')).toBe('"a;b"')
+    expect(csvField('dit "oui"')).toBe('"dit ""oui"""')
+    expect(csvField('simple')).toBe('simple')
+    expect(csvField(null)).toBe('')
+  })
+  it('neutralise les formules Excel', () => {
+    expect(csvField('=SOMME(A1)')).toBe("'=SOMME(A1)")
+  })
+})
+
+describe('fuseau', () => {
+  it('affiche en heure de Paris (UTC+1 en hiver)', () => {
+    expect(formatLocal('2026-10-31T23:30:00Z')).toContain('01/11/2026')
+  })
+})
+
+describe('journal', () => {
+  it('donne un identifiant distinct à deux décisions rapprochées', () => {
+    localStorage.clear()
+    saveDecision({ spot: 'La Torche', decision: 'a_verifier', motif: 'a' })
+    saveDecision({ spot: 'La Torche', decision: 'a_verifier', motif: 'b' })
+    const [x, y] = loadDecisions()
+    expect(x.id).not.toBe(y.id)
+  })
+})

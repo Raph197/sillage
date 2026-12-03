@@ -53,10 +53,19 @@ export function resumeParSpot(sessions) {
   })
 }
 
+// Échappe un champ CSV : guillemets si ; " ou saut de ligne, et neutralise les formules (= + - @) pour Excel.
+export function csvField(value) {
+  let v = String(value ?? '')
+  if (/^[=+\-@]/.test(v)) v = `'${v}`
+  return /[;"\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v
+}
+
 export function toCsv(sessions) {
   const head = 'id;ville;spot;pseudo;debut;fin;duree_min;observations;produits;synthetique'
   const rows = sessions.map((s) =>
-    [s.id, s.ville, s.spot, s.pseudo, s.debut, s.fin, dureeMinutes(s), s.observations.join('|'), s.produits.join('|'), s.synthetique].join(';'),
+    [s.id, s.ville, s.spot, s.pseudo, s.debut, s.fin, dureeMinutes(s), s.observations.join('|'), s.produits.join('|'), s.synthetique]
+      .map(csvField)
+      .join(';'),
   )
   return [head, ...rows].join('\n')
 }

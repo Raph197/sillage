@@ -10,7 +10,7 @@ export default function Surfrider() {
   const [spot, setSpot] = useState('La Torche')
 
   function exporter() {
-    const url = URL.createObjectURL(new Blob([toCsv(sessions)], { type: 'text/csv' }))
+    const url = URL.createObjectURL(new Blob(['﻿' + toCsv(sessions)], { type: 'text/csv' }))
     const a = Object.assign(document.createElement('a'), { href: url, download: 'sessions.csv' })
     a.click()
     URL.revokeObjectURL(url)

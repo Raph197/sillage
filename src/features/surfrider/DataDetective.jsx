@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { dureeMinutes } from '../../contracts/session.js'
 import { loadDecisions, saveDecision } from '../../store/decisions.js'
+import { formatLocal } from './format.js'
 import { REGLE, TYPES, exposition, findAnomalies } from './analyse.js'
 
 export default function DataDetective({ sessions, spot }) {
@@ -43,7 +44,7 @@ export default function DataDetective({ sessions, spot }) {
             <tbody>
               {list.map((s) => (
                 <tr key={s.id}>
-                  <td>{s.id}</td><td>{s.pseudo}</td><td>{s.debut}</td><td>{dureeMinutes(s)}</td>
+                  <td>{s.id}</td><td>{s.pseudo}</td><td>{formatLocal(s.debut)}</td><td>{dureeMinutes(s)}</td>
                   <td>{typeOf.has(s.id) ? `⚠ ${TYPES[typeOf.get(s.id)]}` : 'ok'}</td>
                 </tr>
               ))}
@@ -86,8 +87,8 @@ export default function DataDetective({ sessions, spot }) {
           <h3>Journal des décisions</h3>
           <ul>
             {journal.map((d) => (
-              <li key={d.date}>
-                {d.date.slice(0, 16).replace('T', ' ')} — {d.spot} : {d.decision === 'corrige' ? 'correction acceptée' : 'laissée à vérifier'} ({d.initialH} h → {d.corrigeH} h) — « {d.motif} »
+              <li key={d.id ?? d.date}>
+                {formatLocal(d.date)} — {d.spot} : {d.decision === 'corrige' ? 'correction acceptée' : 'laissée à vérifier'} ({d.initialH} h → {d.corrigeH} h) — « {d.motif} »
               </li>
             ))}
           </ul>

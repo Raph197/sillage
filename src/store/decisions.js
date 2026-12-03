@@ -10,7 +10,7 @@ export function loadDecisions() {
 }
 
 export function saveDecision(d) {
-  const all = [...loadDecisions(), { ...d, date: new Date().toISOString() }]
+  const all = [...loadDecisions(), { ...d, id: crypto.randomUUID(), date: new Date().toISOString() }]
   localStorage.setItem(KEY, JSON.stringify(all))
   return all
 }

@@ -15,24 +15,22 @@ Statut : ☐ à faire · ☑ fait · ⚠ constaté mais pas corrigé. Propriéta
 ## 2. Export CSV (P3)
 
 - ☐ Le bouton télécharge `sessions.csv`.
-- ☐ Le fichier s'ouvre correctement dans Excel/LibreOffice (séparateur `;`, accents : tester l'encodage ; ajouter un BOM UTF-8 si les accents sont cassés).
-- ☐ Une session avec champ vide ou avec `;` dans le texte ne décale pas les colonnes (**non géré aujourd'hui** : le pseudo est du texte libre).
+- ☐ Le fichier s'ouvre correctement dans Excel/LibreOffice (BOM UTF-8 ajouté pour les accents ; **non testé dans Excel**).
+- ☑ Un champ avec `;`, guillemets ou retour à la ligne ne décale plus les colonnes ; les formules Excel (`=`, `+`, `-`, `@` en tête) sont neutralisées (test automatique).
 - ☐ Nombre de lignes = nombre de sessions + 1 (couvert par un test).
 
 ## 3. Choix « laisser à vérifier » (P3)
 
 - ☑ Le choix « Accepter la correction » est enregistré et survit au rechargement (testé dans le navigateur).
-- ☐ Choisir **« Laisser l'anomalie à vérifier »**, saisir un motif, enregistrer : l'entrée apparaît dans le journal avec la mention « laissée à vérifier » après rechargement.
-- ☐ Enregistrer **sans motif** est impossible.
-- ☐ Deux décisions successives sur le même spot : les deux sont listées (le journal s'appuie sur l'horodatage comme clé : deux enregistrements dans la même seconde pourraient entrer en collision, **à corriger** avec un identifiant).
+- ☑ « Laisser l'anomalie à vérifier » + motif : enregistré dans le stockage local (testé dans le navigateur). ☐ Vérifier l'affichage de la mention « laissée à vérifier » après rechargement.
+- ☑ Enregistrer **sans motif** est impossible (testé dans le navigateur).
+- ☑ Chaque décision a un identifiant unique (test automatique) ; deux enregistrements rapprochés ne se confondent plus.
 - ☐ Le choix reste visible quand on change de spot et qu'on revient.
 
 ## 4. Fuseau horaire (P3, P1)
 
-- ⚠ Les dates sont stockées et affichées en **UTC** (le journal affichait 18h20 pour 19h20 à Paris).
-- ☐ Décider : afficher l'heure **locale** (recommandé) en gardant l'UTC dans les données.
-- ☐ Afficher la date du journal avec `toLocaleString('fr-FR')`.
-- ☐ Test : une session à 23h30 UTC un 31/10 s'affiche le 01/11 à Paris (passage à l'heure d'hiver à vérifier).
+- ☑ Les données restent en **UTC** ; l'affichage (tableau Data Detective, journal) est en **heure de Paris**.
+- ☑ Test : 23h30 UTC le 31/10/2026 s'affiche le 01/11/2026 à Paris.
 - ☐ La durée (fin − début) reste correcte autour d'un changement d'heure.
 
 ## 5. Affichage mobile (P2 pour le visuel, chacun pour son écran)
