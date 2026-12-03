@@ -58,4 +58,14 @@ describe('Data Detective : journal scellé', () => {
     expect(await verifierJournal(j)).toBe(1)
     expect(await verifierJournal([j[0], j[2]])).toBe(1) // décision du milieu retirée
   })
+  it('détecte le retrait de la dernière décision, et le garde signalé ensuite', async () => {
+    localStorage.clear()
+    await saveDecision({ spot: 'X', decision: 'corrige', motif: 'un' })
+    await saveDecision({ spot: 'X', decision: 'corrige', motif: 'deux' })
+    const j = loadDecisions()
+    expect(await verifierJournal(j.slice(0, 1))).toBe(1)
+    localStorage.setItem('sillage.decisions.v1', JSON.stringify(j.slice(0, 1)))
+    await saveDecision({ spot: 'X', decision: 'corrige', motif: 'trois' })
+    expect(await verifierJournal()).toBe(2) // le compteur cumulé reste en avance : l'alerte persiste
+  })
 })

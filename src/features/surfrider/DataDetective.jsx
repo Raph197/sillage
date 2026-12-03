@@ -18,7 +18,7 @@ function statut(d, fiables, empActuelle) {
   return decisionEnVigueur(fiables, d.spot, empActuelle) === d ? 'en vigueur sur le chiffre affiché' : 'remplacée par une décision plus récente'
 }
 
-export default function DataDetective({ sessions, spot, journal, fiables, onJournal }) {
+export default function DataDetective({ sessions, spot, journal, fiables, rupture, onJournal }) {
   const reelles = sessions.filter((s) => s.spot === spot)
   const [cas, setCas] = useState(null)
   const vue = cas ? injecter(reelles, cas) : reelles
@@ -197,16 +197,21 @@ export default function DataDetective({ sessions, spot, journal, fiables, onJour
               </li>
             ))}
           </ol>
-          {fiables.length < journal.length ? (
+          {rupture >= journal.length ? (
             <p className="alerte" role="alert">
-              Rupture du sceau à la décision n° {fiables.length + 1} : elle, ou celle d’avant, a été modifiée ou retirée
+              Une ou plusieurs décisions ont été retirées à la fin du journal : le compteur gardé à part ne correspond plus.
+              Les décisions restantes sont intactes et pilotent toujours le chiffre.
+            </p>
+          ) : rupture >= 0 ? (
+            <p className="alerte" role="alert">
+              Rupture du sceau à la décision n° {rupture + 1} : elle, ou celle d’avant, a été modifiée ou retirée
               après coup. Les décisions à partir de celle-ci ne pilotent plus le chiffre affiché.
             </p>
           ) : (
             <p><small>
               Chaque décision est scellée (SHA-256 de son contenu et du sceau précédent), vérifié à chaque affichage.
               Une décision modifiée ou retirée après coup casse la chaîne. C’est un témoin d’altération, pas un coffre-fort :
-              tout reste sur cet appareil.
+              tout reste sur cet appareil, et qui efface le journal avec son compteur ne laisse pas de trace.
             </small></p>
           )}
         </>

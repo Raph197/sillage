@@ -90,7 +90,7 @@ export default function Surfrider() {
         </label>
       </div>
       {/* key : changer de spot repart d'un contrôle vierge (preuve fermée, rejeu effacé). */}
-      <DataDetective key={spot} sessions={sessions} spot={spot} journal={journal} fiables={fiables} onJournal={setJournal} />
+      <DataDetective key={spot} sessions={sessions} spot={spot} journal={journal} fiables={fiables} rupture={rupture} onJournal={setJournal} />
     </>
   )
 }
