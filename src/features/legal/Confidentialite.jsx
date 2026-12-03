@@ -36,6 +36,7 @@ export default function Confidentialite() {
       <p>
         L'équipe du projet, voir les <Link to="/mentions">mentions légales</Link>. Contact :{' '}
         {EDITEUR.contact ?? <span className="a-renseigner">À renseigner : adresse e-mail de l'équipe</span>}.
+        Pas de délégué à la protection des données : il n'est pas obligatoire pour ce projet.
       </p>
 
       <h2>Ce que Sillage enregistre, et où</h2>
@@ -68,14 +69,21 @@ export default function Confidentialite() {
               <td>Mesure d'audience</td>
               <td>Page consultée et jour. Pas d'adresse IP, pas d'identifiant, pas de cookie, pas de user-agent, pas de référent.</td>
               <td>Nos serveurs (compteurs)</td>
-              <td>Intérêt légitime de connaître la fréquentation (art. 6.1.f RGPD), dispensé de consentement car strictement anonyme et limité à la mesure d'audience. Compteurs agrégés, sans lien avec une personne.</td>
+              <td>Intérêt légitime de connaître la fréquentation (art. 6.1.f RGPD), dispensé de consentement car strictement anonyme et limité à la mesure d'audience. Compteur du jour supprimé après 25 mois ; total par page sans lien avec une personne.</td>
+            </tr>
+            <tr>
+              <td>Journaux techniques de l'hébergeur</td>
+              <td>Adresse IP, page demandée, date et heure</td>
+              <td>Vercel (hébergeur)</td>
+              <td>Intérêt légitime : acheminer les pages et protéger le site (art. 6.1.f RGPD). Conservés environ 1 heure (offre gratuite de Vercel). Sillage ne les exploite pas.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <p>
         Votre adresse IP est vue par l'hébergeur pour acheminer la requête, comme sur tout site. Sillage ne la lit pas
-        et ne la stocke pas.
+        et ne la stocke pas. Aucune décision automatisée ni aucun profilage n'est fait à partir de vos données.
+        Rien n'est obligatoire : le pseudo est facultatif et le site fonctionne sans aucune saisie.
       </p>
       <p>
         N'écrivez pas votre vrai nom dans le champ pseudo : il est facultatif et reste sur votre appareil, mais il
@@ -104,7 +112,8 @@ export default function Confidentialite() {
       </div>
       <p>
         Le site est hébergé par Vercel Inc. (voir mentions légales) ; nos fonctions serveur s'exécutent à Londres,
-        à côté des compteurs. Les polices sont hébergées avec le site ; aucun
+        à côté des compteurs. Transferts hors de l'Union européenne : vers les États-Unis (Vercel, certifié Data Privacy
+        Framework) et le Royaume-Uni (Upstash, pays reconnu adéquat par la Commission européenne). Les polices sont hébergées avec le site ; aucun
         réseau de diffusion de contenu externe n'est utilisé.
       </p>
 

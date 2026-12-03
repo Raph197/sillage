@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Conforme by design — Sillage</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  body { font: 9.6pt/1.38 system-ui, "Segoe UI", sans-serif; color: #111; }
+  h1 { font-size: 15pt; margin: 4px 0 2px; }
+  h2 { font-size: 11.5pt; margin: 12px 0 4px; border-bottom: 1.5px solid #111; }
+  p, li { margin: 3px 0; }
+  ul { padding-left: 16px; margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 4px 0; font-size: 8.4pt; }
+  th, td { border: 1px solid #888; padding: 3px 4px; vertical-align: top; text-align: left; }
+  th { background: #eee; }
+  .l1 { font-size: 9pt; background: #f3f3f3; padding: 5px 6px; border-left: 4px solid #111; }
+  code { font-size: 8.4pt; }
+  .todo { background: #ffe9a8; }
+</style>
+</head>
+<body>
+
+<p class="l1"><strong>Site :</strong> https://sillage-mu-nine.vercel.app — <strong>Mentions légales :</strong> https://sillage-mu-nine.vercel.app/mentions — <strong>Confidentialité :</strong> https://sillage-mu-nine.vercel.app/confidentialite</p>
+
+<h1>Conforme by design — Sillage, carnet de session des surfeurs</h1>
+<p>Équipe Kombo Nathan Stephane, EDN by FGES — Nuit de l'Info 2026. Ce document décrit ce que le site fait réellement au 3 décembre 2026 ; chaque affirmation est vérifiable dans le code et en ligne.</p>
+
+<h2>1. Statistiques et visite témoin</h2>
+<ul>
+  <li><strong>Statistiques en lecture, sans compte :</strong> https://sillage-mu-nine.vercel.app/stats (données brutes : <code>/api/stats</code>).</li>
+  <li><strong>Page de la visite témoin :</strong> ouvrir https://sillage-mu-nine.vercel.app/sonde, puis /stats (recharger) : la ligne « Sonde » augmente de 1, ainsi que le total et « aujourd'hui ».</li>
+  <li>Outil : compteur maison côté serveur (<code>api/hit.js</code>, <code>api/stats.js</code>), stocké chez Upstash (Redis, Londres). Pas d'outil tiers dans le navigateur.</li>
+</ul>
+
+<h2>2. Registre des traitements (RGPD art. 30)</h2>
+<p>Responsable : équipe Kombo Nathan Stephane (EDN by FGES), représentée par Gueye Pape Ibrahima, contact nathankombo0@gmail.com. Pas de DPO (non obligatoire : ni organisme public, ni suivi à grande échelle).</p>
+<table>
+<tr><th>Traitement</th><th>Finalité</th><th>Personnes / données</th><th>Base légale</th><th>Durée</th><th>Destinataires, lieu</th></tr>
+<tr><td>Carnet de sessions</td><td>Fournir le service demandé (noter ses sessions, affiche de saison)</td><td>Utilisateurs : spot, horaires, pseudo facultatif, fréquentation, observations, produits</td><td>Exécution du service demandé (6.1.b) ; stockage local strictement nécessaire (LIL art. 82 al. 2)</td><td>Jusqu'à effacement par l'utilisateur (bouton dédié)</td><td>Aucun : reste dans le navigateur (<code>localStorage</code>)</td></tr>
+<tr><td>Décisions Data Detective</td><td>Garder la trace de ses choix</td><td>Choix, motif saisi, date</td><td>Idem</td><td>Idem</td><td>Aucun (appareil)</td></tr>
+<tr><td>Préférences, session en cours</td><td>Reprendre le chrono, préremplir</td><td>Pseudo, spot, heure de début</td><td>Idem</td><td>Fin de session ; sinon effacement</td><td>Aucun (appareil)</td></tr>
+<tr><td>Mesure d'audience</td><td>Connaître la fréquentation des pages</td><td>Page vue (liste fermée) et jour. Ni IP, ni identifiant, ni cookie, ni user-agent, ni référent</td><td>Intérêt légitime (6.1.f) ; aucun accès au terminal, donc hors art. 82 ; données anonymes</td><td>Compteur du jour : 25 mois (<code>EXPIRE</code> Redis) ; total par page : anonyme</td><td>Upstash (sous-traitant), Londres — Royaume-Uni adéquat</td></tr>
+<tr><td>Prévisions de houle</td><td>Afficher la mer</td><td>Aucune donnée visiteur : coordonnées d'un spot d'une liste fermée</td><td>Sans objet (pas de donnée personnelle)</td><td>Cache 15 min</td><td>Open-Meteo (appelé par notre serveur, l'IP du visiteur ne part pas)</td></tr>
+<tr><td>Journaux techniques</td><td>Acheminer les pages, sécurité</td><td>IP, page, date, heure</td><td>Intérêt légitime (6.1.f)</td><td>≈ 1 h (offre gratuite Vercel)</td><td>Vercel Inc. (sous-traitant), États-Unis — certifié Data Privacy Framework</td></tr>
+</table>
+<p>Aucune donnée sensible, aucun profilage, aucune décision automatisée, aucune donnée de mineur ciblée. Mesures de sécurité : HTTPS, CSP <code>default-src 'self'</code>, <code>Referrer-Policy: no-referrer</code>, secrets Upstash uniquement en variables d'environnement Vercel.</p>
+
+<h2>3. Mesure d'audience : exemptée de consentement</h2>
+<p><strong>Choix :</strong> compteur côté serveur. À chaque changement de page, le navigateur envoie <code>POST /api/hit {"chemin":"/sonde"}</code> avec <code>credentials:'omit'</code> et <code>referrerPolicy:'no-referrer'</code>. Le serveur ramène le chemin à une liste fermée (sinon « /autre ») et incrémente deux compteurs : <code>hits:total:&lt;page&gt;</code> et <code>hits:jour:&lt;date&gt;</code>. Rien d'autre n'est lu ni stocké.</p>
+<p><strong>Pourquoi aucun consentement :</strong></p>
+<ul>
+  <li>L'article 82 de la loi Informatique et Libertés vise la lecture ou l'écriture d'informations dans le terminal. Notre compteur ne dépose ni ne lit aucun cookie, <code>localStorage</code> ou empreinte : il n'y a pas de traceur au sens de l'article 82.</li>
+  <li>Même analysé comme traceur, il respecte les conditions CNIL de la mesure d'audience exemptée : finalité limitée à la mesure de fréquentation du site ; statistiques anonymes uniquement ; aucun recoupement ni transmission à des tiers à d'autres fins ; pas de suivi d'un site à l'autre ; durée bornée (25 mois maximum pour les compteurs datés) ; information des utilisateurs dans la politique de confidentialité.</li>
+  <li>Limite assumée : sans identifiant, nous ne comptons pas les visiteurs uniques — seulement les pages vues.</li>
+</ul>
+
+<h2>4. Partage vers les réseaux : exempté de consentement</h2>
+<p><strong>Choix :</strong> trois liens HTML simples (Facebook, LinkedIn, Bluesky) sur la page /affiche, ouverts dans un nouvel onglet (<code>rel="noopener noreferrer"</code>). Aucun script, iframe, pixel ou image des réseaux n'est chargé : tant que l'utilisateur ne clique pas, aucune requête ne part vers eux. Les « boutons » officiels des réseaux déposent des traceurs dès l'affichage et exigeraient un consentement préalable (recommandation CNIL sur les cookies) ; un lien ne dépose rien. Au clic, c'est l'utilisateur qui se rend sur le réseau, qui devient alors seul responsable de ses propres traitements.</p>
+
+<h2>5. Sous-traitants, tiers et lieux</h2>
+<table>
+<tr><th>Service</th><th>Rôle</th><th>Contacté par</th><th>Données</th><th>Lieu / garantie de transfert</th></tr>
+<tr><td>Vercel Inc., 440 N Barranca Ave #4133, Covina CA 91723, USA</td><td>Hébergeur, fonctions serveur (sous-traitant)</td><td>Navigateur (chaque visite)</td><td>IP, page (journaux ≈ 1 h)</td><td>États-Unis, Data Privacy Framework ; fonctions à Londres (<code>regions: lhr1</code>)</td></tr>
+<tr><td>Upstash</td><td>Stockage des compteurs (sous-traitant)</td><td>Notre serveur seulement</td><td>Nombres par page et par jour</td><td>Londres, Royaume-Uni (décision d'adéquation)</td></tr>
+<tr><td>Open-Meteo (OpenMeteo GmbH, Suisse)</td><td>Données de houle</td><td>Notre serveur seulement</td><td>Aucune donnée personnelle</td><td>Europe / Amérique du Nord</td></tr>
+<tr><td>Facebook, LinkedIn, Bluesky</td><td>Liens de partage</td><td>Navigateur, uniquement au clic</td><td>URL du site</td><td>Hors de notre contrôle</td></tr>
+</table>
+<p>Polices auto-hébergées (Big Shoulders Display, JetBrains Mono, OFL) : aucune requête Google Fonts. Aucune vidéo, carte ou CDN externe.</p>
+
+<h2>6. Preuves</h2>
+<ul>
+  <li><strong>En ligne, par le jury :</strong> F12 → Application → Cookies : vide. F12 → Réseau sur toutes les pages : seules des requêtes vers <code>sillage-mu-nine.vercel.app</code>. L'en-tête CSP <code>connect-src 'self'; script-src 'self'</code> interdit au navigateur tout script ou appel vers un autre domaine : un traceur tiers ne pourrait pas se charger.</li>
+  <li><strong>Tests automatiques</strong> (<code>tests/legal.test.js</code>, lancés en CI) : échec si une URL du code n'est pas déclarée dans <code>tiers.js</code> ; si <code>document.cookie</code> ou un <code>@import</code> externe apparaît ; si la politique de confidentialité oublie un service ; vérifie que le compteur refuse les chemins inconnus et envoie l'<code>EXPIRE</code> de 25 mois.</li>
+  <li><strong>Une seule source de vérité :</strong> le tableau des services de la politique de confidentialité est généré depuis <code>src/features/legal/tiers.js</code>, la même liste que celle contrôlée par les tests.</li>
+  <li><strong>Droits (art. 15 à 21) :</strong> sur /confidentialite, boutons « Télécharger mes données (JSON) » et « Effacer mes données ». Réclamation : CNIL.</li>
+</ul>
+
+</body>
+</html>

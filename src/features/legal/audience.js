@@ -7,9 +7,12 @@ export const normaliserChemin = (c) => (CHEMINS.includes(c) ? c : '/autre')
 
 const jour = (d) => d.toISOString().slice(0, 10)
 
+// Compteurs du jour supprimés après 25 mois (durée maximale retenue par la CNIL pour la mesure d'audience exemptée).
+export const DUREE_JOUR_S = 25 * 31 * 24 * 3600
+
 export async function enregistrer(chemin, store, maintenant = new Date()) {
   const c = normaliserChemin(chemin)
-  await Promise.all([store.incr(`hits:total:${c}`), store.incr(`hits:jour:${jour(maintenant)}`)])
+  await Promise.all([store.incr(`hits:total:${c}`), store.incr(`hits:jour:${jour(maintenant)}`, DUREE_JOUR_S)])
 }
 
 export async function lireStats(store, maintenant = new Date()) {
@@ -44,7 +47,7 @@ export function upstashStore({ url, token }, fetchFn = fetch) {
     return r.json()
   }
   return {
-    incr: (k) => pipeline([['INCR', k]]),
+    incr: (k, ttl) => pipeline(ttl ? [['INCR', k], ['EXPIRE', k, ttl]] : [['INCR', k]]),
     mget: async (ks) => (await pipeline([['MGET', ...ks]]))[0].result,
   }
 }

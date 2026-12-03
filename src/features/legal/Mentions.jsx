@@ -21,6 +21,7 @@ export default function Mentions() {
       <h2>Hébergeur</h2>
       <p>
         {HEBERGEUR.nom}, {HEBERGEUR.pays}. Adresse : <Valeur v={HEBERGEUR.adresse} quoi="adresse postale de l'hébergeur, à relever sur son site" />.
+        Téléphone : <Valeur v={HEBERGEUR.telephone} quoi="numéro de téléphone de l'hébergeur" />.
       </p>
 
       <h2>Données affichées</h2>
@@ -42,7 +43,8 @@ export default function Mentions() {
 
       <h2>Cookies et traceurs</h2>
       <p>
-        Sillage ne dépose aucun cookie et n'utilise aucun traceur publicitaire. Il garde vos sessions sur votre appareil
+        Sillage ne dépose aucun cookie et n'utilise aucun traceur, ni publicitaire ni de mesure d'audience : le
+        compteur de pages vues ne lit ni n'écrit rien sur votre appareil. Il n'y a donc rien à accepter ni à refuser. Il garde vos sessions sur votre appareil
         (stockage local du navigateur), voir la <Link to="/confidentialite">politique de confidentialité</Link>.
       </p>
 

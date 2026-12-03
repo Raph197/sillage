@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
-import { TIERS, hoteAutorise } from '../src/features/legal/tiers.js'
+import { EDITEUR, TIERS, hoteAutorise } from '../src/features/legal/tiers.js'
 import { CHEMINS, enregistrer, lireStats, memoireStore, normaliserChemin, upstashStore } from '../src/features/legal/audience.js'
 import { effacerDonnees, exporterDonnees } from '../src/features/legal/donnees.js'
 import Confidentialite from '../src/features/legal/Confidentialite.jsx'
@@ -52,10 +52,10 @@ describe('les documents disent ce que fait le site', () => {
     expect(html).toContain('stockage local')
     expect(html).toContain('adresse IP')
   })
-  it('les mentions légales annoncent des données fictives et signalent ce qui reste à renseigner', () => {
+  it('les mentions légales annoncent des données fictives et nomment l’éditeur', () => {
     const html = rendu(Mentions)
     expect(html).toContain('fictives')
-    expect(html).toContain('À renseigner')
+    for (const v of Object.values(EDITEUR)) expect(html, v).toContain(v)
   })
 })
 
@@ -92,6 +92,8 @@ describe('mesure d’audience', () => {
     await store.incr('hits:total:/')
     expect(await store.mget(['a', 'b'])).toEqual(['3', null])
     expect(appels[0]).toEqual({ url: 'https://exemple.upstash.io/pipeline', body: [['INCR', 'hits:total:/']], auth: 'Bearer secret' })
+    await store.incr('hits:jour:2026-12-03', 60)
+    expect(appels[2].body).toEqual([['INCR', 'hits:jour:2026-12-03'], ['EXPIRE', 'hits:jour:2026-12-03', 60]])
   })
 })
 
