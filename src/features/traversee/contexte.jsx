@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { LangueContext } from '../../i18n/index.jsx'
 import { PHASES, REPOS, etatA } from './evenements.js'
 import { fetchSimule, reseauReel } from './reseau.js'
@@ -63,7 +63,8 @@ export function TraverseeProvider({ children }) {
   }, [etat.theme, etat.langue, etat.secousse])
 
   // Toute l'appli (conditions de mer, statistiques, audience) subit la coupure, comme dans le vrai tunnel.
-  useEffect(() => {
+  // Layout effect : il passe avant les effets des enfants, dont les requêtes doivent déjà être coupées.
+  useLayoutEffect(() => {
     if (etat.reseau === 'bon') return undefined
     const fetchReel = window.fetch
     window.fetch = fetchSimule(fetchReel, etat.reseau)
