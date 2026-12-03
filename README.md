@@ -36,6 +36,8 @@ Le site officiel dit qu'un défi est « un aspect orthogonal » du sujet, « tra
 | 8. Architecture | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
 | 9. Répartition à 5 | [docs/TEAM_ASSIGNMENTS.md](docs/TEAM_ASSIGNMENTS.md) · règles Git : [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) |
 | 10. Planning · 11. risques · 12. checklists | [docs/ROADMAP.md](docs/ROADMAP.md) |
+| Mise en place GitHub / Vercel (commandes exactes) | [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md) |
+| Points techniques en attente | [docs/CHECKLIST_TECHNIQUE.md](docs/CHECKLIST_TECHNIQUE.md) |
 
 ## Sources officielles utilisées
 

@@ -87,7 +87,7 @@ Mise en correspondance avec les critères officiels (à vérifier au fil de l'ea
 | Data Detective | source/règle consultable ; rejeu d'une incohérence avec avant/après ; accepter ou laisser à vérifier, motif consultable ; intégration au projet | page Surfrider, bloc « Pourquoi ce chiffre ? » |
 | Conforme | mentions + politique propres au site ; 2 boutons de partage ; mesure d'audience qui fonctionne ; aucun traceur avant choix ; PDF 4 p. avec registre ; visite témoin | pages légales, bouton de partage de l'affiche, `/stats` |
 | Ctrl+Alt+Lab | identité de l'objet ; données simulées crédibles ; live ; réaction au seuil ; bouton « Simuler un dépassement » | page `/sonde` + widget sur l'accueil |
-| GreenSkill | un skill qui détecte et corrige du code sur-consommateur, appliqué à notre code | dossier `.claude/skills/greenskill-analyser/` |
+| GreenSkill | un skill qui détecte et corrige du code sur-consommateur, appliqué à notre code | dossier `greenskill/greenskill-analyser/` |
 | Getlink | mode hors-ligne/dégradé ; 5 événements (remous, tunnel/sombre, anglais, français, pause famille) ; messages clairs ; intégration | bouton « Traversée » + service worker |
 
 ## 5. Ce que nous n'avons pas pu vérifier (donc pas affirmé)
