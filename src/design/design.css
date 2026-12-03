@@ -1,44 +1,76 @@
-/* SILLAGE : identité riso. Deux encres (bleu, corail) sur papier. Propriétaire : P2. */
+/* SILLAGE : un magazine de surf imprimé en risographie. Deux encres (bleu, corail) sur papier.
+   Règles complètes : docs/DIRECTION_ARTISTIQUE.md. Propriétaire : P2. */
+
+/* ───────── Jetons ───────── */
 :root {
+  /* encres */
   --papier: #f4efe4;
+  --papier-fonce: #e6dfcf;
   --encre: #14110f;
+  --encre-douce: #4a443d; /* 8:1 sur papier */
   --bleu: #1f3aff;
   --corail: #ff5b49;
-  --papier-fonce: #e6dfcf;
-  --encre-douce: #4a443d; /* contraste 8:1 sur papier */
+  /* voiles : une encre posée à faible densité */
+  --voile-bleu: color-mix(in srgb, var(--bleu) 12%, var(--papier));
+  --voile-corail: color-mix(in srgb, var(--corail) 18%, var(--papier));
+  /* rôles fonctionnels */
+  --signal: var(--corail);   /* anomalie, alerte, fictif, état actif */
+  --donnee: var(--bleu);     /* mesure, action, ce que fait l'utilisateur */
+
   --police-titre: 'Big Shoulders Display Variable', 'Arial Narrow', sans-serif;
   --police-corps: system-ui, -apple-system, 'Segoe UI', sans-serif;
   --police-chiffres: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  /* espacements : multiples de 8 px */
   --pas: 0.5rem;
-  --cible: 2.75rem; /* 44 px */
-  --mesure: 62ch;
+  --e1: 0.5rem; --e2: 1rem; --e3: 1.5rem; --e4: 2rem; --e6: 3rem; --e8: 4rem; --e12: 6rem;
+  --trait: 2px;          /* bordure d'encre */
+  --trait-fort: 4px;
+  --cible: 2.75rem;      /* 44 px : zone tactile minimale */
+  --mesure: 62ch;        /* longueur de ligne de lecture */
+  --largeur: 76rem;
+  --marge: clamp(1rem, 4vw, 3rem);
+  --decalage: 6px;       /* second passage d'encre (ombre en aplat) */
+  --duree: 180ms;
+
+  /* le sillage en petit, sous chaque titre de page */
+  --sillage-mini: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 18'%3E%3Cpath d='M2 10 C22 0 34 18 58 8 S96 2 118 9' fill='none' stroke='%231f3aff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M2 15 C24 6 38 20 62 12 S98 8 118 14' fill='none' stroke='%23ff5b49' stroke-width='4' stroke-linecap='round' style='mix-blend-mode:multiply'/%3E%3C/svg%3E");
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--papier); color: var(--encre); }
+html { background: var(--papier); color: var(--encre); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font: 1.0625rem/1.55 var(--police-corps);
-  /* grain de papier : bruit SVG en data-URI, aucun fichier externe */
+  font: 1.0625rem/1.6 var(--police-corps);
+  /* grain de papier : bruit SVG en data-URI, aucun fichier externe, assez léger pour ne pas gêner la lecture */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .06 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* ───────── Typographie ───────── */
 h1, h2, h3 {
   font-family: var(--police-titre);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-  margin: 0 0 calc(var(--pas) * 2);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  margin: 0 0 var(--e3);
+  text-wrap: balance;
 }
-h1 { font-size: clamp(2.75rem, 9vw, 5.5rem); }
-h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
-h3 { font-size: 1.5rem; }
-p { max-width: var(--mesure); margin: 0 0 var(--pas); }
+h1 { font-size: clamp(2.75rem, 8vw, 5rem); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); margin-top: var(--e6); }
+h3 { font-size: 1.6rem; margin-top: var(--e4); }
+/* Chaque titre de page porte son petit sillage */
+main h1::after {
+  content: ''; display: block; width: 7.5rem; height: 1.15rem; margin-top: var(--e2);
+  background: var(--sillage-mini) no-repeat left center / contain;
+}
+p { max-width: var(--mesure); margin: 0 0 var(--e2); }
+.chapo { font-size: clamp(1.125rem, 2vw, 1.3rem); line-height: 1.5; max-width: 48ch; }
+.legende { font-size: 0.9375rem; color: var(--encre-douce); }
+strong { font-weight: 700; }
 
 a { color: var(--bleu); text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
+a:hover { text-decoration-thickness: 3px; }
 
 :focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; box-shadow: 0 0 0 6px var(--papier); }
 
@@ -47,140 +79,303 @@ a { color: var(--bleu); text-underline-offset: 0.2em; text-decoration-thickness:
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .lien-evitement {
-  position: absolute; left: var(--pas); top: -4rem; z-index: 10;
-  background: var(--encre); color: var(--papier); padding: var(--pas) calc(var(--pas) * 2);
+  position: absolute; left: var(--e1); top: -4rem; z-index: 10;
+  background: var(--encre); color: var(--papier); padding: var(--e1) var(--e2);
 }
-.lien-evitement:focus { top: var(--pas); }
+.lien-evitement:focus { top: var(--e1); }
 
-/* Navigation : bandeau d'encre, onglets-étiquettes */
-nav[aria-label='Navigation principale'] {
-  display: flex; flex-wrap: wrap; gap: 0 calc(var(--pas) * 3);
-  padding: 0 calc(var(--pas) * 2);
-  background: var(--encre);
+/* ───────── Bandeaux du haut : fins, ils informent sans dominer ───────── */
+.bandeau-demo { background: var(--corail); color: #14110f; padding: 0.3rem var(--marge); font-size: 0.9375rem; font-weight: 600; }
+.bandeau-demo p { margin: 0; max-width: none; }
+
+.bandeau-traversee {
+  background: var(--papier-fonce); border-bottom: var(--trait) solid var(--encre);
+  padding: 0.25rem var(--marge); font-size: 0.9375rem;
 }
-nav[aria-label='Navigation principale'] a {
-  display: inline-flex; align-items: center; min-height: var(--cible);
+.bandeau-traversee p { margin: 0; max-width: none; }
+.bandeau-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--e2); }
+.bandeau-traversee button {
+  min-height: 2.75rem; padding: 0 var(--e2); font-size: 0.9375rem;
+  background: transparent; color: var(--encre); border-color: var(--encre);
+}
+.bandeau-traversee button:hover { background: var(--encre); color: var(--papier); border-color: var(--encre); }
+.bandeau-traversee .legende { margin-left: auto; }
+.bandeau-traversee .valeur { font-size: 1.25rem; }
+
+/* ───────── En-tête : logotype + navigation ───────── */
+.entete {
+  display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 var(--e4);
+  padding: 0 var(--marge); background: var(--encre); color: var(--papier);
+}
+.marque {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3.5rem;
   color: var(--papier); text-decoration: none;
-  font-family: var(--police-titre); font-weight: 700; font-size: 1.25rem; letter-spacing: 0.04em;
+  font: 800 1.9rem/1 var(--police-titre); letter-spacing: 0.04em;
 }
-nav[aria-label='Navigation principale'] a[aria-current='page'] {
-  box-shadow: inset 0 -4px 0 var(--corail);
+.marque svg { width: 2.4rem; height: auto; }
+.marque:hover { text-decoration: none; }
+nav[aria-label='Navigation principale'] { display: flex; gap: 0 var(--e3); flex: 1; }
+nav[aria-label='Navigation principale'] a {
+  position: relative; display: inline-flex; align-items: center; min-height: 3.5rem;
+  color: var(--papier); text-decoration: none; white-space: nowrap;
+  font: 700 1.3rem/1 var(--police-titre); letter-spacing: 0.03em;
+}
+/* L'onglet actif : un trait de corail qui « imprime » sous le mot */
+nav[aria-label='Navigation principale'] a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: var(--trait-fort);
+  background: var(--corail); transform: scaleX(0); transform-origin: left; transition: transform var(--duree) ease-out;
+}
+nav[aria-label='Navigation principale'] a:hover::after { transform: scaleX(0.4); }
+nav[aria-label='Navigation principale'] a[aria-current='page']::after { transform: scaleX(1); }
+nav[aria-label='Navigation principale'] a:focus-visible { outline-color: var(--papier); box-shadow: none; }
+
+@media (max-width: 47.99rem) {
+  /* Mobile : logotype sur une ligne, rubriques sur une bande qui défile au doigt */
+  .entete { padding: 0; gap: 0; }
+  .marque { padding: 0 var(--marge); min-height: 3rem; font-size: 1.6rem; }
+  nav[aria-label='Navigation principale'] {
+    flex-basis: 100%; overflow-x: auto; scrollbar-width: none; gap: 0 var(--e3);
+    padding: 0 var(--marge); border-top: 1px solid color-mix(in srgb, var(--papier) 25%, transparent);
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  nav[aria-label='Navigation principale']::-webkit-scrollbar { display: none; }
+  nav[aria-label='Navigation principale'] a { min-height: var(--cible); font-size: 1.2rem; }
 }
 
-main { padding: calc(var(--pas) * 4) calc(var(--pas) * 2) calc(var(--pas) * 6); max-width: 72rem; margin: 0 auto; }
+main { padding: var(--e6) var(--marge) var(--e12); max-width: var(--largeur); margin: 0 auto; }
 
-/* Boutons : aplat d'encre, décalage d'impression au repos et à l'appui */
+/* ───────── Boutons : aplat d'encre, le tampon s'enfonce à l'appui ───────── */
 button, .bouton {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: var(--cible); min-width: var(--cible); padding: 0 calc(var(--pas) * 3);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e1);
+  min-height: var(--cible); min-width: var(--cible); padding: 0 var(--e3);
   font: 700 1.0625rem var(--police-corps);
   color: var(--papier); background: var(--encre);
-  border: 2px solid var(--encre); border-radius: 0;
+  border: var(--trait) solid var(--encre); border-radius: 0;
+  box-shadow: 0 0 0 transparent;
   cursor: pointer; text-decoration: none;
+  transition: background var(--duree), color var(--duree), border-color var(--duree), box-shadow var(--duree), transform var(--duree);
 }
-button:hover, .bouton:hover { background: var(--bleu); border-color: var(--bleu); }
-button:active, .bouton:active { transform: translate(1px, 1px); }
-button:disabled { opacity: 0.5; cursor: not-allowed; }
+button:hover, .bouton:hover { background: var(--bleu); border-color: var(--bleu); color: #fff; box-shadow: var(--decalage) var(--decalage) 0 var(--encre); transform: translate(calc(var(--decalage) / -2), calc(var(--decalage) / -2)); }
+button:active, .bouton:active { transform: translate(0, 0); box-shadow: 0 0 0 transparent; }
+button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; transform: none; background: var(--encre); border-color: var(--encre); }
 .bouton-secondaire { background: transparent; color: var(--encre); }
-.bouton-secondaire:hover { color: var(--papier); }
+.bouton-secondaire:hover { background: var(--papier); color: var(--bleu); border-color: var(--bleu); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; margin: var(--e3) 0; }
 
+/* ───────── Champs ───────── */
 input, select, textarea {
-  min-height: var(--cible); padding: 0 var(--pas);
+  min-height: var(--cible); padding: 0 var(--e1);
   font: inherit; color: var(--encre); background: var(--papier);
-  border: 2px solid var(--encre); border-radius: 0;
+  border: var(--trait) solid var(--encre); border-radius: 0;
+  transition: border-color var(--duree), box-shadow var(--duree);
 }
-textarea { padding: var(--pas); min-height: 6rem; }
-label { display: block; font-weight: 600; margin-bottom: var(--pas); }
-input[type='checkbox'], input[type='radio'] { min-height: 1.5rem; width: 1.5rem; accent-color: var(--bleu); }
+input:hover, select:hover { border-color: var(--bleu); }
+input:focus-visible, select:focus-visible { box-shadow: inset 0 -4px 0 var(--bleu), 0 0 0 6px var(--papier); }
+input[type='number'] { width: 7rem; font-family: var(--police-chiffres); }
+textarea { padding: var(--e1); min-height: 6rem; }
+label { display: block; font-weight: 600; margin-bottom: var(--e1); }
+input[type='checkbox'], input[type='radio'] { min-height: 1.5rem; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--bleu); flex: none; }
 
-/* Tableaux : défilent dans leur cadre sur mobile */
-.cadre-tableau { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-caption { text-align: left; font-family: var(--police-titre); font-weight: 700; font-size: 1.5rem; padding-bottom: var(--pas); }
-th, td { text-align: left; padding: var(--pas) calc(var(--pas) * 1.5); border-bottom: 1px solid var(--encre); }
-th { border-bottom-width: 3px; }
+fieldset { border: var(--trait) solid var(--encre); padding: var(--e2) var(--e3) var(--e3); margin: 0 0 var(--e3); min-width: 0; }
+legend { font-family: var(--police-titre); font-weight: 800; font-size: 1.6rem; padding: 0 var(--e1); }
+fieldset label:has(input[type='checkbox']), fieldset label:has(input[type='radio']) {
+  display: flex; align-items: center; gap: var(--e1); min-height: var(--cible); margin: 0; cursor: pointer;
+}
+/* Cases à cocher en pastilles : on voit d'un coup d'œil ce qui est coché */
+.pastilles { display: flex; flex-wrap: wrap; gap: var(--e1); }
+.pastilles label:has(input[type='checkbox']) {
+  padding: 0 var(--e2) 0 var(--e1); border: var(--trait) solid var(--encre); background: var(--papier);
+  transition: background var(--duree), color var(--duree);
+}
+.pastilles label:has(input:checked) { background: var(--encre); color: var(--papier); }
+.pastilles label:has(input:checked) input { accent-color: var(--corail); }
+.grille-champs { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--e2) var(--e3); }
+.grille-champs label { margin: 0; }
+.grille-champs input { display: block; margin-top: 0.25rem; }
 
-/* Valeur : chiffre mono + unité en texte */
-.valeur { font-family: var(--police-chiffres); font-weight: 700; font-size: 2rem; line-height: 1; }
+.choix-spot { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: end; }
+.choix-spot label { margin: 0; }
+.choix-spot input, .choix-spot select { display: block; margin-top: 0.25rem; }
+.choix { display: flex; align-items: center; gap: var(--e1); min-height: var(--cible); }
+
+/* ───────── Panneaux ───────── */
+.panneau { border: var(--trait) solid var(--encre); padding: var(--e3); margin: var(--e4) 0; background: var(--papier); }
+.panneau > h2:first-child, .panneau > h3:first-child { margin-top: 0; }
+.panneau .choix-spot, .panneau .valeurs { margin-bottom: var(--e2); }
+/* Panneau « imprimé » : second passage d'encre décalé, pour l'élément principal d'une page */
+.panneau-imprime { box-shadow: var(--decalage) var(--decalage) 0 var(--encre); }
+
+/* ───────── Données ───────── */
+.valeur { font-family: var(--police-chiffres); font-weight: 700; font-size: 2rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .valeur small { font: 600 1rem var(--police-corps); margin-left: 0.25em; }
-.valeurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: calc(var(--pas) * 2); margin: 0; }
-.valeurs dt { font-weight: 600; color: var(--encre-douce); }
-.valeurs dd { margin: 0; }
+.valeurs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: var(--e2) var(--e3); margin: 0; }
+.valeurs dt { font-weight: 600; color: var(--encre-douce); font-size: 0.9375rem; }
+.valeurs dd { margin: 0.15rem 0 0; }
+
+/* Chiffres-clés : composés en très grand, ils sont l'image de la page */
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0; margin: var(--e4) 0; border-top: var(--trait-fort) solid var(--encre); }
+/* Le libellé vient d'abord dans le code (lecteurs d'écran), mais s'affiche sous le chiffre. */
+.chiffres > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: var(--e2) var(--e3) var(--e2) 0; border-bottom: var(--trait) solid var(--encre); }
+.chiffres dt { font-weight: 600; max-width: 22ch; margin-top: var(--e1); }
+.chiffres dd { margin: 0; }
+.chiffre { display: block; font: 800 clamp(3.5rem, 9vw, 6rem)/0.9 var(--police-titre); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.chiffre small { font: 700 0.35em var(--police-titre); margin-left: 0.1em; letter-spacing: 0.02em; }
+.chiffre-signal { color: var(--signal); }
+.chiffre-donnee { color: var(--donnee); }
 
 /* Pastille : toujours un texte, jamais la couleur seule */
 .pastille {
-  display: inline-block; padding: 0 var(--pas); font-weight: 700; font-size: 0.9375rem;
-  border: 2px solid var(--encre); background: var(--corail); color: var(--encre);
+  display: inline-block; padding: 0.1rem var(--e1); font-weight: 700; font-size: 0.9375rem; line-height: 1.4;
+  border: var(--trait) solid var(--encre); background: var(--corail); color: #14110f;
 }
-.pastille-bleue { background: var(--bleu); color: var(--papier); }
+.pastille-bleue { background: var(--bleu); color: #fff; }
+.pastille-neutre { background: var(--papier); color: var(--encre); }
 
-/* Alerte et bandeau démo */
-.alerte { border-left: 8px solid var(--corail); background: var(--papier-fonce); padding: var(--pas) calc(var(--pas) * 2); margin: 0 0 calc(var(--pas) * 2); }
+/* Tableaux : défilent dans leur cadre sur mobile, lignes au fil du papier */
+.cadre-tableau { position: relative; /* garde les .sr-only dans la zone défilable */ overflow-x: auto; margin: var(--e2) 0 var(--e3); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-family: var(--police-titre); font-weight: 800; font-size: 1.6rem; padding-bottom: var(--e1); }
+th, td { text-align: left; padding: 0.6rem var(--e2) 0.6rem 0; border-bottom: 1px solid var(--encre); vertical-align: middle; }
+th { border-bottom-width: 3px; font-size: 0.9375rem; }
+td.nombre, th.nombre { text-align: right; padding-right: var(--e2); padding-left: var(--e2); font-family: var(--police-chiffres); }
+tbody tr { transition: background var(--duree); }
+tbody tr:hover { background: var(--voile-bleu); }
+tr.ligne-signal { background: var(--voile-corail); }
+tr.ligne-signal:hover { background: color-mix(in srgb, var(--corail) 28%, var(--papier)); }
+
+/* Barres : un tableau dont la dernière colonne est un trait d'encre proportionnel */
+.barres td.barre { width: 55%; padding-right: 0; }
+.barre-trait { display: flex; height: 1.1rem; background: transparent; border: 1px solid var(--encre); }
+.barre-trait span { display: block; height: 100%; background: var(--donnee); width: calc(var(--part, 0) * 100%); }
+.barre-trait span + span { background: var(--signal); }
+@media (prefers-reduced-motion: no-preference) {
+  .barre-trait span { animation: remplir 700ms cubic-bezier(.2,.7,.2,1) both; transform-origin: left; }
+  @keyframes remplir { from { transform: scaleX(0); } }
+}
+.cle { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e3); font-size: 0.9375rem; margin: 0 0 var(--e2); max-width: none; }
+.cle span::before { content: ''; display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; vertical-align: -0.1rem; border: 1px solid var(--encre); }
+.cle .cle-donnee::before { background: var(--donnee); }
+.cle .cle-signal::before { background: var(--signal); }
+
+/* ───────── Alertes et retours ───────── */
+.alerte { border-left: 8px solid var(--corail); background: var(--papier-fonce); padding: var(--e2) var(--e3); margin: 0 0 var(--e3); }
 .alerte p { margin: 0; }
-.alerte p + p { margin-top: var(--pas); }
-.bandeau-demo { background: var(--corail); color: var(--encre); padding: var(--pas) calc(var(--pas) * 2); font-weight: 600; }
-.bandeau-demo p { margin: 0 auto; max-width: 72rem; }
+.alerte p + p { margin-top: var(--e1); }
+.retour { border-left: 8px solid var(--bleu); background: var(--voile-bleu); padding: var(--e2) var(--e3); margin: var(--e2) 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .apparait { animation: apparait 260ms ease-out both; }
+  @keyframes apparait { from { opacity: 0; transform: translateY(6px); } }
+}
+.a-renseigner { background: var(--corail); color: #14110f; padding: 0 var(--e1); font-weight: 700; }
 
-footer.pied { border-top: 3px solid var(--encre); padding: calc(var(--pas) * 3) calc(var(--pas) * 2); }
-footer.pied nav { display: flex; flex-wrap: wrap; gap: calc(var(--pas) * 3); }
-footer.pied a { display: inline-flex; align-items: center; min-height: var(--cible); }
-
-/* Accueil : le sillage se dessine une fois, puis reste */
-.hero { display: grid; gap: calc(var(--pas) * 3); position: relative; }
-.hero h1 { max-width: 11ch; }
-.sillage-hero { width: 100%; height: auto; max-height: 14rem; }
-.sillage-hero path { fill: none; stroke-width: 10; stroke-linecap: round; mix-blend-mode: multiply; }
+/* ───────── Accueil ───────── */
+.hero { display: grid; gap: var(--e3) var(--e6); align-items: end; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); padding-top: var(--e2); }
+.hero h1 {
+  grid-column: 1; margin: 0;
+  font-size: clamp(3.5rem, 8.5vw, 7.5rem); line-height: 0.84; letter-spacing: -0.01em; max-width: 9ch;
+  /* Impression hors repérage : l'encre bleue décalée sur le corail, le seul endroit du site où on se le permet */
+  color: var(--bleu); text-shadow: 0.035em 0.03em 0 var(--corail);
+}
+.hero h1::after { display: none; }
+.hero-texte { grid-column: 2; padding-bottom: var(--e2); }
+.hero-texte .actions { margin-bottom: 0; }
+.sillage-hero { display: block; width: calc(100% + 2 * var(--marge)); margin: var(--e2) calc(-1 * var(--marge)) 0; height: auto; max-height: 13rem; }
+.sillage-hero path { fill: none; stroke-width: 9; stroke-linecap: round; mix-blend-mode: multiply; }
 .sillage-hero .encre-bleue { stroke: var(--bleu); }
 .sillage-hero .encre-corail { stroke: var(--corail); }
 @media (prefers-reduced-motion: no-preference) {
-  .sillage-hero path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace 2.2s ease-out 0.2s forwards; }
-  .sillage-hero .encre-corail { animation-delay: 0.5s; }
+  .sillage-hero path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: trace 2s cubic-bezier(.3,.6,.2,1) 0.15s forwards; }
+  .sillage-hero .encre-corail { animation-delay: 0.45s; }
 }
 @keyframes trace { to { stroke-dashoffset: 0; } }
+@media (max-width: 47.99rem) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-texte { grid-column: 1; }
+}
 
-.choix-spot { display: flex; flex-wrap: wrap; gap: calc(var(--pas) * 2); align-items: end; }
-.choix-spot label { margin: 0; }
-.panneau { border: 2px solid var(--encre); padding: calc(var(--pas) * 2); margin: calc(var(--pas) * 3) 0; }
-.panneau .choix-spot, .panneau .valeurs { margin-bottom: calc(var(--pas) * 2); }
+.accueil-grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--e4); margin-top: var(--e2); }
+.accueil-grille .panneau { margin: 0; }
 
-/* Affiche : deux encres en surimpression */
-.affiche { width: 100%; max-width: 40rem; height: auto; background: var(--papier); border: 2px solid var(--encre); }
+/* Ce que fait Sillage : trois entrées, séparées par des filets comme des colonnes de magazine */
+.entrees { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0; margin: var(--e8) 0 0; padding: 0; list-style: none; border-top: var(--trait-fort) solid var(--encre); }
+.entrees li { padding: var(--e3) var(--e3) var(--e3) 0; border-bottom: var(--trait) solid var(--encre); }
+.entrees h3 { margin: 0 0 var(--e1); font-size: 2rem; }
+.entrees h3 a { color: var(--encre); text-decoration: none; }
+.entrees h3 a:hover { color: var(--bleu); text-decoration: underline; }
+.entrees p { color: var(--encre-douce); margin: 0; }
+@media (min-width: 48rem) {
+  .entrees li + li { padding-left: var(--e3); border-left: var(--trait) solid var(--encre); }
+}
+
+/* ───────── Session ───────── */
+.chrono { font: 700 clamp(4rem, 15vw, 9rem)/1 var(--police-chiffres); letter-spacing: -0.04em; color: var(--bleu); margin: var(--e2) 0 var(--e4); font-variant-numeric: tabular-nums; }
+.contexte-session { font-size: 1.125rem; }
+.contexte-session strong { font-family: var(--police-titre); font-size: 1.6rem; font-weight: 800; }
+
+/* ───────── Affiche : un tirage posé sur le mur ───────── */
+.mur { display: grid; grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: var(--e6); align-items: start; }
+.affiche { display: block; width: 100%; height: auto; background: #f4efe4; border: var(--trait) solid var(--encre); box-shadow: 10px 10px 0 var(--encre); }
 .affiche .encre-bleue { stroke: var(--bleu); }
 .affiche .encre-corail { stroke: var(--corail); }
 .affiche path { fill: none; stroke-linecap: round; mix-blend-mode: multiply; }
 .affiche .affiche-soleil { fill: var(--corail); opacity: 0.85; mix-blend-mode: multiply; }
 .affiche .affiche-houle { opacity: 0.35; }
-
-@media (max-width: 40rem) {
-  h1 { line-height: 1; }
+@media (max-width: 47.99rem) {
+  .mur { grid-template-columns: 1fr; gap: var(--e4); }
+  .affiche { box-shadow: var(--decalage) var(--decalage) 0 var(--encre); }
 }
 
-fieldset { border: 2px solid var(--encre); padding: calc(var(--pas) * 2); margin: 0 0 calc(var(--pas) * 2); }
-legend { font-family: var(--police-titre); font-weight: 700; font-size: 1.5rem; padding: 0 var(--pas); }
-fieldset label:has(input[type='checkbox']) { display: flex; align-items: center; gap: var(--pas); min-height: var(--cible); }
+/* ───────── Data Detective : le dossier d'enquête ───────── */
+.dossier { border: var(--trait) solid var(--encre); border-top: 10px solid var(--signal); padding: var(--e3); margin: var(--e6) 0; background: var(--papier); }
+.dossier > h2 { margin-top: 0; }
+.comparaison { display: flex; flex-wrap: wrap; align-items: end; gap: var(--e2) var(--e4); margin: var(--e3) 0; }
+.comparaison .fleche { font: 800 3rem/1 var(--police-titre); color: var(--encre-douce); padding-bottom: 0.6rem; }
+.comparaison .barre-trait { width: 100%; }
+.journal { list-style: none; padding: 0; margin: var(--e2) 0 0; border-left: var(--trait-fort) solid var(--encre); }
+.journal li { position: relative; padding: var(--e1) 0 var(--e2) var(--e3); max-width: var(--mesure); }
+.journal li::before { content: ''; position: absolute; left: calc(-0.5rem - 2px); top: 0.9rem; width: 1rem; height: 1rem; background: var(--papier); border: var(--trait-fort) solid var(--encre); }
+.journal .pastille { margin-right: var(--e1); }
 
-/* Sonde : courbe en bleu, seuil en corail pointillé */
-.sonde-lecture { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--pas) * 2); margin-bottom: calc(var(--pas) * 2); }
-.courbe { width: 100%; height: auto; max-height: 14rem; border-bottom: 2px solid var(--encre); }
-.courbe-trait { fill: none; stroke: var(--bleu); stroke-width: 4; stroke-linejoin: round; }
+/* ───────── Sonde ───────── */
+.sonde-lecture { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e2) var(--e3); margin-bottom: var(--e2); }
+.sonde-lecture .chiffre { line-height: 0.85; }
+.courbe { display: block; width: 100%; height: auto; max-height: 16rem; overflow: visible; }
+.courbe-zone { fill: var(--voile-corail); }
+.courbe-trait { fill: none; stroke: var(--bleu); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; transition: stroke var(--duree); }
 .courbe-alerte { stroke: var(--corail); }
 .courbe-seuil { stroke: var(--encre); stroke-width: 2; stroke-dasharray: 8 6; }
-.legende { font-size: 0.9375rem; color: var(--encre-douce); }
+.courbe-sol { stroke: var(--encre); stroke-width: 2; }
+.courbe-texte { font: 600 15px var(--police-corps); fill: var(--encre); }
+.courbe-point { fill: var(--bleu); stroke: var(--papier); stroke-width: 3; }
+.courbe-point.alerte { fill: var(--corail); }
 
-/* Mode Traversée */
-.bandeau-traversee { background: var(--papier-fonce); border-bottom: 2px solid var(--encre); padding: var(--pas) calc(var(--pas) * 2); }
-.bandeau-traversee p { margin: 0; }
-.bandeau-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--pas) * 2); }
-.choix { display: flex; align-items: center; gap: var(--pas); min-height: var(--cible); }
+/* ───────── Pages de lecture (légal, statistiques) ───────── */
+.liste-nue { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--e1) var(--e2); }
+.partage { margin-top: var(--e4); }
+.partage h2 { margin-top: 0; }
+.texte-long { max-width: var(--mesure); }
+.texte-long h2 { margin-top: var(--e6); padding-top: var(--e2); border-top: var(--trait) solid var(--encre); }
+.texte-long .cadre-tableau { max-width: none; }
 
-/* Tunnel : papier et encre s'inversent, le bleu s'éclaircit pour rester lisible (≥ 4,5:1) */
+footer.pied {
+  border-top: var(--trait-fort) solid var(--encre); padding: var(--e3) var(--marge) var(--e4);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e2) var(--e4);
+}
+footer.pied p { margin: 0; font-family: var(--police-titre); font-weight: 800; font-size: 1.4rem; }
+footer.pied nav { display: flex; flex-wrap: wrap; gap: 0 var(--e3); }
+footer.pied a { display: inline-flex; align-items: center; min-height: var(--cible); }
+
+/* ───────── Tunnel : papier et encre s'inversent, le bleu s'éclaircit (≥ 4,5:1) ───────── */
 html[data-theme='sombre'] {
   --papier: #14110f; --encre: #f4efe4; --papier-fonce: #26211d; --encre-douce: #cfc8b9; --bleu: #8a9bff;
 }
-html[data-theme='sombre'] .affiche { --papier: #f4efe4; --encre: #14110f; --bleu: #1f3aff; }
-html[data-theme='sombre'] .bandeau-demo { color: #14110f; }
-html[data-theme='sombre'] .pastille { color: #14110f; }
-html[data-theme='sombre'] .pastille-bleue { color: #14110f; }
+html[data-theme='sombre'] .affiche { --papier: #f4efe4; --encre: #14110f; --bleu: #1f3aff; box-shadow: 10px 10px 0 #8a9bff; }
+html[data-theme='sombre'] .entete { background: var(--papier-fonce); }
+html[data-theme='sombre'] .marque, html[data-theme='sombre'] nav[aria-label='Navigation principale'] a { color: var(--encre); }
+html[data-theme='sombre'] .pastille, html[data-theme='sombre'] .pastille-bleue { color: #14110f; }
+html[data-theme='sombre'] button:hover, html[data-theme='sombre'] .bouton:hover { color: #14110f; }
+html[data-theme='sombre'] .hero h1 { text-shadow: 0.035em 0.03em 0 #b8321f; }
+html[data-theme='sombre'] .sillage-hero path, html[data-theme='sombre'] .affiche path { mix-blend-mode: normal; }
 
 /* Remous : l'écran tremble 4 s ; supprimé si le mouvement est réduit (annoncé par le texte du bandeau) */
 @media (prefers-reduced-motion: no-preference) {
@@ -192,14 +387,6 @@ html[data-theme='sombre'] .pastille-bleue { color: #14110f; }
   75% { transform: translate(4px, -2px) rotate(0.4deg); }
 }
 
-.liste-nue { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--pas) calc(var(--pas) * 2); }
-.partage { margin-top: calc(var(--pas) * 4); }
-.texte-long { max-width: var(--mesure); }
-.texte-long h2 { margin-top: calc(var(--pas) * 5); }
-.a-renseigner { background: var(--corail); color: #14110f; padding: 0 var(--pas); font-weight: 700; }
-.choix-spot input, .choix-spot select { display: block; margin-top: calc(var(--pas) / 2); }
-
-.bandeau-demo, .bandeau-traversee { font-size: 0.9375rem; }
-.bandeau-demo { padding-block: calc(var(--pas) / 2); }
-html[data-theme='sombre'] nav[aria-label='Navigation principale'] { background: var(--papier-fonce); }
-html[data-theme='sombre'] nav[aria-label='Navigation principale'] a { color: var(--encre); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
