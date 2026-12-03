@@ -48,7 +48,8 @@ export default function Coulisses() {
           Le skill Claude <code>greenskill-analyser</code> (dossier <code>.claude/skills/</code> du dépôt) repère le code qui gaspille
           mémoire, processeur et entrées-sorties, ne corrige que ce qu’il a mesuré et chiffre ce que l’analyse a coûté en tokens.
           Appliqué à notre calcul d’exposition cumulée sur 60 000 sessions, il fait passer l’analyse de 3 115 ms à 78 ms. Sur la
-          bibliothèque open source PapaParse, il ramène la lecture d’un flux d’un million de lignes de 722 ms à 10 ms.
+          bibliothèque open source PapaParse, il a repéré une accumulation quadratique des lots : mesurée sur une copie du motif
+          (le code téléchargé n’est pas exécuté), la lecture d’un flux d’un million de lignes passe de 722 ms à 10 ms.
         </p>
         <Chiffres items={[
           { libelle: 'Avant', nombre: '3 115', unite: ' ms', ton: 'signal' },
