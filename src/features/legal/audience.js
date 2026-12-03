@@ -1,6 +1,6 @@
 // Mesure d'audience maison (P5) : un compteur par page et par jour. Pas de cookie, pas d'identifiant,
 // pas d'adresse IP ni de user-agent stockés. Logique pure, branchée sur un « store » (Upstash en production).
-export const CHEMINS = ['/', '/session', '/debrief', '/affiche', '/surfrider', '/sonde', '/traversee', '/mentions', '/confidentialite', '/stats']
+export const CHEMINS = ['/', '/session', '/debrief', '/affiche', '/surfrider', '/sonde', '/traversee', '/mentions', '/confidentialite', '/stats', '/coulisses']
 
 // Liste fermée : un chemin inconnu (ou une tentative d'injection) est compté comme « /autre ».
 export const normaliserChemin = (c) => (CHEMINS.includes(c) ? c : '/autre')

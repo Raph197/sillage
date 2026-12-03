@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import AppRoutes, { routes, titrePage } from './routes.jsx'
-import { BandeauDonneesDemo, PiedDePage, SillageSvg } from './design/composants.jsx'
+import { PiedDePage, SillageSvg } from './design/composants.jsx'
 import { useT } from './i18n/index.jsx'
 import { TraverseeProvider } from './features/traversee/contexte.jsx'
 import Audience from './features/legal/Audience.jsx'
@@ -16,7 +16,6 @@ function Interface() {
     <>
       <Audience />
       <a className="lien-evitement" href="#contenu">{t('skip')}</a>
-      <BandeauDonneesDemo />
       <BandeauTraversee />
       <header className="entete">
         <Link to="/" className="marque" aria-label="Sillage, accueil">

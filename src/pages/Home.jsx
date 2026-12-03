@@ -6,11 +6,14 @@ import WidgetBouee from '../features/sonde/WidgetBouee.jsx'
 import { useT } from '../i18n/index.jsx'
 import { LienBouton } from '../design/composants.jsx'
 
-// Les trois choses qu'on fait sur Sillage, dans l'ordre où on les découvre.
+// Le parcours d'un surfeur sur Sillage ; `defi` rappelle quel défi du concours chaque étape porte.
 const ENTREES = [
   { to: '/session', titre: 'Le carnet', texte: 'Un chrono quand vous entrez dans l’eau, vingt secondes pour noter ce que vous avez vu en sortant.' },
   { to: '/affiche', titre: 'L’affiche', texte: 'Chaque session trace un trait. La saison se compose en affiche à deux encres, à partager.' },
-  { to: '/surfrider', titre: 'Pour Surfrider', texte: 'Toutes les sessions, réunies, montrent combien d’heures les surfeurs passent exposés, spot par spot.' },
+  { to: '/surfrider', titre: 'La preuve', defi: 'Data Detective', texte: 'Pour Surfrider, chaque chiffre dit d’où il vient, quelles sessions l’ont produit et quelles anomalies on a écartées.' },
+  { to: '/sonde', titre: 'La veilleuse', defi: 'Ctrl+Alt+Lab', texte: 'Une bouée imaginaire surveille l’eau de La Torche et vous alerte quand elle se trouble.' },
+  { to: '/traversee', titre: 'La traversée', defi: 'Getlink', texte: 'Le temps d’un trajet sous la Manche, Sillage fonctionne sans réseau, en français puis en anglais.' },
+  { to: '/coulisses', titre: 'Les coulisses', defi: 'Conforme · GreenSkill', texte: 'Zéro cookie, zéro domaine tiers, un site léger : tout se vérifie, chiffres à l’appui.' },
 ]
 
 export default function Home() {
@@ -52,9 +55,11 @@ export default function Home() {
         <WidgetBouee />
       </div>
 
-      <ul className="entrees" aria-label="Ce que vous pouvez faire">
-        {ENTREES.map((e) => (
+      <ul className="entrees" aria-label="Le parcours">
+        {ENTREES.map((e, i) => (
           <li key={e.to}>
+            <span className="entree-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            {e.defi && <span className="entree-defi">{e.defi}</span>}
             <h3><Link to={e.to}>{e.titre}</Link></h3>
             <p>{e.texte}</p>
           </li>

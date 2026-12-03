@@ -85,8 +85,7 @@ a:hover { text-decoration-thickness: 3px; }
 .lien-evitement:focus { top: var(--e1); }
 
 /* ───────── Bandeaux du haut : fins, ils informent sans dominer ───────── */
-.bandeau-demo { background: var(--corail); color: #14110f; padding: 0.3rem var(--marge); font-size: 0.9375rem; font-weight: 600; }
-.bandeau-demo p { margin: 0; max-width: none; }
+h1 .pastille { font-family: var(--police-texte, inherit); font-size: 0.9375rem; vertical-align: middle; margin-left: var(--e1); }
 
 .bandeau-traversee {
   background: var(--papier-fonce); border-bottom: var(--trait) solid var(--encre);
@@ -389,4 +388,22 @@ html[data-theme='sombre'] .sillage-hero path, html[data-theme='sombre'] .affiche
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+.entree-num { display: block; font: 800 1rem/1 var(--police-chiffres); color: var(--corail); margin-bottom: var(--e1); }
+.entree-defi { display: inline-block; font: 700 0.75rem/1 var(--police-chiffres); text-transform: uppercase; letter-spacing: 0.06em; border: var(--trait) solid var(--bleu); color: var(--bleu); padding: 0.25rem 0.5rem; margin-bottom: var(--e1); }
+.defis { list-style: none; margin: var(--e4) 0; padding: 0; display: grid; gap: var(--e3); }
+.defis li { border-top: var(--trait-fort) solid var(--encre); padding-top: var(--e2); }
+.defis h2 { margin: 0 0 var(--e1); font-size: 1.25rem; }
+.defi-liens { display: flex; flex-wrap: wrap; gap: var(--e1) var(--e3); font-weight: 700; }
+/* Parcours à six étapes : 2 colonnes puis 3, jamais une rangée orpheline. */
+@media (min-width: 48rem) {
+  .entrees { grid-template-columns: repeat(2, 1fr); }
+  .entrees li + li { padding-left: 0; border-left: 0; }
+  .entrees li:nth-child(2n) { padding-left: var(--e3); border-left: var(--trait) solid var(--encre); }
+}
+@media (min-width: 64rem) {
+  .entrees { grid-template-columns: repeat(3, 1fr); }
+  .entrees li:nth-child(2n) { padding-left: 0; border-left: 0; }
+  .entrees li:not(:nth-child(3n + 1)) { padding-left: var(--e3); border-left: var(--trait) solid var(--encre); }
 }

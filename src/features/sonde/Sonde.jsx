@@ -43,7 +43,7 @@ export default function Sonde() {
 
   return (
     <>
-      <h1>{SONDE.nom}</h1>
+      <h1>{SONDE.nom} <Pastille>Mesures simulées</Pastille></h1>
       <p>
         Cette bouée imaginaire mesure la turbidité de l'eau à {spot.nom}, {spot.ville}.
         Une eau trouble après de fortes pluies peut signaler des rejets : la bouée prévient avant que vous

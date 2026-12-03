@@ -3,7 +3,7 @@ import seed from '../data/sessions.seed.json'
 import { loadSessions } from '../store/sessions.js'
 import DataDetective from '../features/surfrider/DataDetective.jsx'
 import { resumeParSpot, toCsv } from '../features/surfrider/analyse.js'
-import { Barres, Bouton, Chiffres } from '../design/composants.jsx'
+import { Barres, Bouton, Chiffres, Pastille } from '../design/composants.jsx'
 
 const arrondi = (n) => Math.round(n * 10) / 10
 
@@ -25,7 +25,7 @@ export default function Surfrider() {
 
   return (
     <>
-      <h1>Espace Surfrider</h1>
+      <h1>Espace Surfrider <Pastille>Données fictives</Pastille></h1>
       <p className="chapo">
         La vue de l'association : combien d'heures les surfeurs passent dans l'eau à chaque spot, donc combien ils
         sont exposés à une éventuelle pollution.

@@ -104,22 +104,13 @@ export function SillageSvg({ className, ...props }) {
   )
 }
 
-// Monté une seule fois dans App.jsx (P1) : visible sur toutes les routes.
-export function BandeauDonneesDemo() {
-  const t = useT()
-  return (
-    <aside className="bandeau-demo" aria-label="Données de démonstration">
-      <p>{t('demo')}</p>
-    </aside>
-  )
-}
-
 export function PiedDePage() {
   const t = useT()
   return (
     <footer className="pied">
       <p>Sillage</p>
       <nav aria-label={t('foot.aria')}>
+        <Link to="/coulisses">{t('foot.coulisses')}</Link>
         <Link to="/mentions">{t('foot.mentions')}</Link>
         <Link to="/confidentialite">{t('foot.confidentialite')}</Link>
         <Link to="/stats">{t('foot.stats')}</Link>

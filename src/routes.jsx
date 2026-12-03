@@ -9,6 +9,7 @@ import Mentions from './pages/Mentions.jsx'
 import Confidentialite from './pages/Confidentialite.jsx'
 import Traversee from './pages/Traversee.jsx'
 import Stats from './pages/Stats.jsx'
+import Coulisses from './pages/Coulisses.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 // Propriétaire : P1. `nav` = libellé dans la navigation (absent = pas affiché) ; `titre` = titre de l'onglet.
@@ -20,9 +21,10 @@ export const routes = [
   { path: '/surfrider', element: <Surfrider />, nav: 'Surfrider', titre: 'Espace Surfrider' },
   { path: '/sonde', element: <Sonde />, nav: 'Sonde', titre: 'Veilleuse de La Torche' },
   { path: '/traversee', element: <Traversee />, nav: 'Traversée', titre: 'Traversée sous la Manche' },
+  { path: '/coulisses', element: <Coulisses />, titre: 'Les coulisses' },
   { path: '/mentions', element: <Mentions />, titre: 'Mentions légales' },
   { path: '/confidentialite', element: <Confidentialite />, titre: 'Confidentialité' },
-  { path: '/stats', element: <Stats />, titre: 'Statistiques' },
+  { path: '/stats', element: <Stats />, nav: 'Stats', titre: 'Statistiques' },
   { path: '*', element: <NotFound />, titre: 'Page introuvable' },
 ]
 
