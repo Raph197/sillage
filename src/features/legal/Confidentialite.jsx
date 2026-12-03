@@ -87,7 +87,7 @@ export default function Confidentialite() {
         <table>
           <caption>Sous-traitants et liens externes</caption>
           <thead>
-            <tr><th>Service</th><th>Rôle</th><th>Quand</th><th>Données</th></tr>
+            <tr><th>Service</th><th>Rôle</th><th>Quand</th><th>Données</th><th>Lieu</th></tr>
           </thead>
           <tbody>
             {TIERS.map((t) => (
@@ -96,13 +96,15 @@ export default function Confidentialite() {
                 <td>{t.role}</td>
                 <td>{t.moment}</td>
                 <td>{t.donnees}</td>
+                <td>{t.lieu ?? 'Hors de notre contrôle (lien externe)'}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <p>
-        Le site est hébergé par Vercel Inc. (voir mentions légales). Les polices sont hébergées avec le site ; aucun
+        Le site est hébergé par Vercel Inc. (voir mentions légales) ; nos fonctions serveur s'exécutent à Londres,
+        à côté des compteurs. Les polices sont hébergées avec le site ; aucun
         réseau de diffusion de contenu externe n'est utilisé.
       </p>
 

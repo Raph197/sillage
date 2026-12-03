@@ -7,7 +7,12 @@ export const EDITEUR = {
   contact: null, // adresse e-mail réellement lue pendant le concours
 }
 
-export const HEBERGEUR = { nom: 'Vercel Inc.', pays: 'États-Unis', adresse: null }
+// Adresse : vercel.com/legal/privacy-policy, section « Contact Us » (relevée le 3/12/2026).
+export const HEBERGEUR = {
+  nom: 'Vercel Inc.',
+  pays: 'États-Unis',
+  adresse: '440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis',
+}
 
 export const DATE_MAJ = '3 décembre 2026'
 
@@ -19,7 +24,8 @@ export const TIERS = [
     role: 'Prévisions de houle affichées sur l’accueil',
     moment: 'Appelé par notre serveur, jamais par votre navigateur : votre adresse IP ne lui est pas transmise.',
     donnees: 'Coordonnées du spot choisi dans une liste fermée. Aucune donnée sur vous.',
-    lieu: null,
+    // open-meteo.com/en/features : serveurs en Europe et Amérique du Nord ; société OpenMeteo GmbH (Suisse).
+    lieu: 'Europe et Amérique du Nord (société suisse)',
   },
   {
     domaine: '*.upstash.io',
@@ -27,7 +33,7 @@ export const TIERS = [
     role: 'Stockage du compteur de pages vues (mesure d’audience)',
     moment: 'Appelé par notre serveur uniquement.',
     donnees: 'Un nombre par page et par jour. Aucune adresse IP, aucun identifiant.',
-    lieu: null,
+    lieu: 'Londres, Royaume-Uni',
   },
   {
     domaine: 'www.facebook.com',
@@ -59,7 +65,7 @@ export const TIERS = [
     role: 'Autorité de contrôle : lien vers la page de réclamation',
     moment: 'Seulement si vous cliquez sur le lien.',
     donnees: 'Aucune.',
-    lieu: null,
+    lieu: 'France',
   },
 ]
 

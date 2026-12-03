@@ -4,9 +4,9 @@
 
 ## 1. Accès
 
-- Site : **[À COMPLÉTER : URL Vercel]**
-- Statistiques en lecture libre : **[URL]/stats** (aucun compte nécessaire) ; données brutes : **[URL]/api/stats**
-- Visite témoin : ouvrir **[URL]/sonde** (page indiquée au jury), puis **[URL]/stats** : la ligne « Sonde » augmente de 1.
+- Site : **https://sillage-mu-nine.vercel.app**
+- Statistiques en lecture libre : **https://sillage-mu-nine.vercel.app/stats** (aucun compte nécessaire) ; données brutes : **https://sillage-mu-nine.vercel.app/api/stats**
+- Visite témoin : ouvrir **https://sillage-mu-nine.vercel.app/sonde** (page indiquée au jury), puis **/stats** : la ligne « Sonde » augmente de 1.
 
 ## 2. Registre des traitements (RGPD art. 30)
 
@@ -34,19 +34,19 @@ Responsable de traitement et contact : **[À COMPLÉTER]** (aussi dans `src/feat
 
 | Service | Rôle | Lieu |
 |---|---|---|
-| Vercel Inc. | Hébergement du site et des fonctions | États-Unis (région des fonctions : **[À VÉRIFIER]**) |
-| Upstash | Compteurs de pages vues | **[À COMPLÉTER : région choisie à la création, viser l'UE]** |
-| Open-Meteo | Données de houle (côté serveur) | **[À VÉRIFIER]** |
+| Vercel Inc. (440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis) | Hébergement du site et des fonctions | Société américaine ; fonctions serveur à **Londres** (`lhr1`, fixé dans `vercel.json`) |
+| Upstash | Compteurs de pages vues | **Londres, Royaume-Uni** |
+| Open-Meteo (OpenMeteo GmbH, Suisse) | Données de houle (côté serveur) | Serveurs en Europe et Amérique du Nord (open-meteo.com/en/features) |
 | Facebook, LinkedIn, Bluesky | Liens de partage (au clic) | Hors de notre contrôle |
 
 ## 5. Preuves
 
 - Test automatique « aucun domaine non déclaré » (`tests/legal.test.js`) : échoue si le code contient une URL hors de la liste ci-dessus ; vérifie aussi qu'aucun `document.cookie` ni `@import` externe n'existe, et que la politique de confidentialité cite chaque service.
-- Onglet Réseau du navigateur sur chaque page : **[À FAIRE sur le site déployé]**, capture jointe.
-- Cookies : onglet Application → Cookies, vide : **[À FAIRE sur le site déployé]**.
+- Onglet Réseau sur accueil, session, affiche, surfrider, sonde, traversée, confidentialité (3/12/2026) : seules des requêtes vers `sillage-mu-nine.vercel.app`. **Capture à joindre.**
+- Cookies : `document.cookie` vide sur le site déployé (3/12/2026). **Capture onglet Application → Cookies à joindre.**
 
 ## 6. Limites connues (à ne pas cacher)
 
-- Informations d'éditeur et adresse de l'hébergeur à compléter avant tout rendu.
-- Compteur non vérifié en ligne tant que Vercel et Upstash ne sont pas configurés.
+- Informations d'éditeur (équipe, responsable, contact) à compléter avant tout rendu.
+- Compteur : `/api/stats` répondait 503 le 3/12/2026 (variables Upstash absentes de Vercel). À revérifier après configuration.
 - Interface traduite en anglais pour les écrans essentiels seulement (accueil, navigation, mode Traversée, quiz).
