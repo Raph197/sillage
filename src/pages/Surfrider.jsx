@@ -5,7 +5,8 @@ import DataDetective from '../features/surfrider/DataDetective.jsx'
 import { resumeParSpot, toCsv } from '../features/surfrider/analyse.js'
 
 export default function Surfrider() {
-  const sessions = useMemo(() => [...seed, ...loadSessions()], [])
+  const miennes = useMemo(loadSessions, [])
+  const sessions = useMemo(() => [...seed, ...miennes], [miennes])
   const resume = resumeParSpot(sessions)
   const [spot, setSpot] = useState('La Torche')
 
@@ -19,7 +20,16 @@ export default function Surfrider() {
   return (
     <>
       <h1>Espace Surfrider</h1>
-      <p role="note">Données de démonstration (synthétiques) mêlées aux sessions enregistrées sur cet appareil.</p>
+      <p>
+        Vue collective pour l'association : combien d'heures les surfeurs passent dans l'eau à chaque spot, donc
+        combien ils sont exposés à une éventuelle pollution.
+      </p>
+      <p role="note">
+        <strong>{seed.length} sessions de démonstration (fictives)</strong>
+        {miennes.length > 0
+          ? ` et ${miennes.length} session(s) enregistrée(s) sur cet appareil.`
+          : ' ; aucune session enregistrée sur cet appareil pour l’instant.'}
+      </p>
       <div className="cadre-tableau" tabIndex={0} role="region" aria-label="Tableau défilable"><table>
         <caption>Exposition par spot (chiffres corrigés)</caption>
         <thead>
@@ -41,7 +51,8 @@ export default function Surfrider() {
           {resume.map((r) => <option key={r.spot}>{r.spot}</option>)}
         </select>
       </label>
-      <DataDetective sessions={sessions} spot={spot} />
+      {/* key : changer de spot repart d'un contrôle vierge (preuve fermée, rejeu effacé). */}
+      <DataDetective key={spot} sessions={sessions} spot={spot} />
     </>
   )
 }

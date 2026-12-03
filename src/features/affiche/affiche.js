@@ -38,5 +38,19 @@ export function genererAffiche(sessions) {
     }
   })
   const heures = Math.round((retenues.reduce((n, s) => n + minutes(s), 0) / 60) * 10) / 10
-  return { traits, heures, sessions: retenues.length }
+  const spots = [...new Set(retenues.map((s) => s.spot))]
+  return { traits, heures, sessions: retenues.length, saison: saison(retenues.at(-1)?.debut), spots }
+}
+
+const SAISONS = ['Hiver', 'Hiver', 'Printemps', 'Printemps', 'Printemps', 'Été', 'Été', 'Été', 'Automne', 'Automne', 'Automne', 'Hiver']
+
+// Saison de la dernière session (mois UTC) ; l'hiver s'étale sur deux années (« Hiver 2026-2027 »).
+export function saison(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  const m = d.getUTCMonth()
+  const a = d.getUTCFullYear()
+  if (m === 11) return `Hiver ${a}-${a + 1}`
+  if (m < 2) return `Hiver ${a - 1}-${a}`
+  return `${SAISONS[m]} ${a}`
 }

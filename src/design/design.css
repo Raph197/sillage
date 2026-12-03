@@ -140,12 +140,15 @@ footer.pied a { display: inline-flex; align-items: center; min-height: var(--cib
 .choix-spot { display: flex; flex-wrap: wrap; gap: calc(var(--pas) * 2); align-items: end; }
 .choix-spot label { margin: 0; }
 .panneau { border: 2px solid var(--encre); padding: calc(var(--pas) * 2); margin: calc(var(--pas) * 3) 0; }
+.panneau .choix-spot, .panneau .valeurs { margin-bottom: calc(var(--pas) * 2); }
 
 /* Affiche : deux encres en surimpression */
 .affiche { width: 100%; max-width: 40rem; height: auto; background: var(--papier); border: 2px solid var(--encre); }
 .affiche .encre-bleue { stroke: var(--bleu); }
 .affiche .encre-corail { stroke: var(--corail); }
 .affiche path { fill: none; stroke-linecap: round; mix-blend-mode: multiply; }
+.affiche .affiche-soleil { fill: var(--corail); opacity: 0.85; mix-blend-mode: multiply; }
+.affiche .affiche-houle { opacity: 0.35; }
 
 @media (max-width: 40rem) {
   h1 { line-height: 1; }

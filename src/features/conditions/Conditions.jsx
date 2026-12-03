@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { Valeur } from '../../design/composants.jsx'
+import { formatLocal } from '../surfrider/format.js'
 import { fetchConditions } from './conditions.js'
 
 // Conditions de mer d'un spot (P3). Placé sur l'accueil par P2.
@@ -17,13 +19,18 @@ export default function Conditions({ spotId }) {
   if (c === null) return <p role="status">Conditions indisponibles pour ce spot.</p>
   return (
     <section aria-label="Conditions de mer">
-      <dl>
-        <dt>Houle</dt><dd>{c.wave_height} m</dd>
-        <dt>Période</dt><dd>{c.wave_period} s</dd>
-        <dt>Direction</dt><dd>{c.wave_direction}°</dd>
-        <dt>Niveau de la mer</dt><dd>{c.sea_level_height_msl} m</dd>
+      <dl className="valeurs">
+        <div><dt>Houle</dt><dd><Valeur nombre={c.wave_height} unite="m" /></dd></div>
+        <div><dt>Période</dt><dd><Valeur nombre={c.wave_period} unite="s" /></dd></div>
+        <div><dt>Vient du</dt><dd><Valeur nombre={c.wave_direction} unite="°" /></dd></div>
+        <div><dt>Niveau d'eau</dt><dd><Valeur nombre={c.sea_level_height_msl} unite="m" /></dd></div>
       </dl>
-      {c.repli && <p role="status">Données de repli (dernière valeur connue, hors connexion).</p>}
+      {/* Open-Meteo renvoie l'heure en UTC sans suffixe : on l'ajoute avant de convertir. */}
+      <p className="legende">
+        Niveau d'eau : écart avec le niveau moyen de la mer (marée).{' '}
+        {c.repli ? 'Données de repli (dernière valeur connue, hors connexion)' : 'Source : Open-Meteo Marine'}
+        {c.time && `, relevé du ${formatLocal(`${c.time}Z`)} (heure de Paris).`}
+      </p>
     </section>
   )
 }

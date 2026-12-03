@@ -26,7 +26,9 @@ export default function DataDetective({ sessions, spot }) {
     <section aria-labelledby="dd-titre">
       <h2 id="dd-titre">Peut-on se fier à ce chiffre ?</h2>
       <p>
-        Exposition cumulée à <strong>{spot}</strong> : <strong>{res.initialH} h</strong>
+        Exposition cumulée à <strong>{spot}</strong>, calcul brut sur toutes les sessions reçues :{' '}
+        <strong>{res.initialH} h</strong>.
+        {res.ecartees > 0 && ` Le tableau ci-dessus affiche ${res.corrigeH} h après contrôle : ouvrez la preuve pour comprendre l'écart.`}
       </p>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
         Pourquoi ce chiffre ?

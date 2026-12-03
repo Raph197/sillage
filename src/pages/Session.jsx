@@ -44,6 +44,7 @@ export default function Session() {
   function terminer(e) {
     e.preventDefault()
     const spot = spots.find((s) => s.id === enCours.spotId)
+    if (!spot) return setErreurs(['spot inconnu, abandonnez puis relancez la session'])
     const session = makeSession({
       ville: spot.ville,
       spot: spot.nom,
@@ -97,6 +98,10 @@ export default function Session() {
   return (
     <form onSubmit={terminer}>
       <h1>Session en cours</h1>
+      <p>
+        {spots.find((s) => s.id === enCours.spotId)?.nom ?? 'Spot inconnu'}
+        {enCours.pseudo && ` · ${enCours.pseudo}`} · le chrono continue même si vous fermez la page.
+      </p>
       <Chrono debut={enCours.debut} />
 
       <fieldset>
