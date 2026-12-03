@@ -90,6 +90,17 @@ export default function Sonde() {
         )}
       </section>
 
+      <section className="panneau" aria-labelledby="titre-fiche">
+        <h2 id="titre-fiche">Fiche d'identité</h2>
+        <dl className="valeurs">
+          <div><dt>Objet</dt><dd>Bouée connectée « {SONDE.nom} »</dd></div>
+          <div><dt>Mesure</dt><dd>{SONDE.mesure} en {SONDE.unite}, un relevé toutes les {SONDE.minutesParReleve} minutes</dd></div>
+          <div><dt>Installation</dt><dd>Ancrée au large du spot de {spot.nom}, {spot.ville} (Finistère), là où les surfeurs se mettent à l'eau</dd></div>
+          <div><dt>Pourquoi</dt><dd>Une analyse en laboratoire prend plusieurs jours ; la bouée signale tout de suite une eau qui se trouble</dd></div>
+          <div><dt>Réaction</dt><dd>Vigilance dès 80 % du seuil, alerte au seuil ({s.seuil} {SONDE.unite}) : message, courbe et chiffre en corail, titre d'onglet, journal</dd></div>
+        </dl>
+      </section>
+
       <section aria-labelledby="titre-journal">
         <h2 id="titre-journal">Journal des alertes</h2>
         {s.journal.length === 0 ? (
@@ -102,6 +113,16 @@ export default function Sonde() {
           </ol>
         )}
       </section>
+
+      <details>
+        <summary>Comment les mesures sont simulées</summary>
+        <p>
+          Chaque relevé additionne un niveau de base, le cycle de la marée (environ 12 h 25), le cycle du jour,
+          une dérive lente et un petit bruit de mesure. Tous les deux jours environ, une averse fait monter
+          la turbidité, qui redescend ensuite progressivement. La simulation est déterministe : à paramètres égaux, la même courbe.
+          « Simuler un dépassement » ajoute un pic qui franchit le seuil immédiatement, quel que soit le seuil choisi.
+        </p>
+      </details>
     </>
   )
 }
