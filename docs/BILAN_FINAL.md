@@ -28,6 +28,23 @@ Le site est en ligne, complet sur ses 11 routes, sans erreur JavaScript, sans co
 | Faible | Tant que le compteur est en 503, chaque page vue affiche une erreur réseau dans la console | Disparaît avec le point bloquant n°1 |
 | Info | Branches locales `p1/…`, `p2/…`, `p3/…`, `p4p5/…`, `docs/mise-en-ligne` | Toutes fusionnées dans `main` ; peuvent être supprimées |
 
+### Second passage (audit approfondi, 3/12 vers 21h30)
+
+| Gravité | Problème | État |
+|---|---|---|
+| Critique | « Abandonner » effaçait la session en cours sans confirmation, à côté de « Terminer » | Corrigé : confirmation explicite |
+| Critique | Stockage plein ou bloqué : « Terminer » échouait sans message (session perdue pour l'utilisateur) ; idem au lancement et pour les décisions | Corrigé : message clair, la session en cours est conservée, le motif reste dans le champ |
+| Important | Seuil de la sonde : taper « 30 » donnait 50 (la valeur était bornée à chaque frappe) | Corrigé : saisie libre, appliquée quand elle est entre 5 et 60 |
+| Important | Data Detective : formulaire de décision proposé sur les spots sans anomalie | Corrigé : message « aucune décision à prendre » |
+| Important | Data Detective : la dernière décision n'apparaissait pas près du chiffre | Corrigé : « Votre dernière décision pour ce spot » |
+| Important | `/stats` disait « fonctionne sur le site en ligne » alors qu'on y est | Corrigé : distingue « non configuré » (503) et « indisponible » |
+| Important | Erreur non gérée dans la console si le navigateur refuse le service worker | Corrigé |
+| Amélioration | Même titre d'onglet sur toutes les pages | Corrigé : titre par page (testé) ; l'alerte de la sonde s'y ajoute sans l'écraser |
+| Amélioration | Export CSV / JSON : lien révoqué immédiatement (peut annuler le téléchargement sous Firefox/Safari) | Corrigé |
+| Amélioration | Aucun en-tête de sécurité, `robots.txt` renvoyait la page HTML | Corrigé : CSP `'self'` stricte (le navigateur bloque tout domaine tiers), `nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` ; `robots.txt` |
+| Connu, non corrigé | `/api/hit` accepte n'importe quel envoi : on peut gonfler le compteur | Limite assumée d'une mesure sans identifiant ; à dire au jury si la question vient |
+| Connu, non corrigé | Les cases cochées pendant une session ne survivent pas à un rechargement (le chrono, lui, survit) | Faible : la saisie se fait en fin de session |
+
 ## 3. Fonctionnalités vérifiées
 
 Vérifications faites le 3/12 sur le site en ligne (navigateur intégré, 375 px et bureau) et en local.
@@ -85,7 +102,8 @@ Vérifications faites le 3/12 sur le site en ligne (navigateur intégré, 375 px
 | Commande | Résultat |
 |---|---|
 | `npm run lint` | 0 erreur, 0 avertissement |
-| `npm test` | 8 fichiers, **42 tests**, tous réussis (2 nouveaux : saison de l'affiche) |
+| `npm test` | 9 fichiers, **45 tests**, tous réussis (nouveaux : saison de l'affiche, titres de page) |
+| Parcours sur le build de production local avec les en-têtes CSP | aucune violation CSP ; seuil 30 appliqué ; dépassement simulé → titre d'alerte puis titre correct en changeant de page ; décision Data Detective enregistrée et rappelée ; spot sans anomalie ; stockage simulé plein → message ; abandon confirmé |
 | `npm run build` | réussi |
 | Tests end-to-end, TypeScript | **non applicables** : le projet n'en a pas (JavaScript, pas de Playwright configuré) |
 | Accessibilité automatique (axe-core) | **non relancée** dans cet audit (dernier passage : 0 violation sur 11 routes) ; les ajouts réutilisent les classes et couleurs existantes |
