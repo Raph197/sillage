@@ -67,7 +67,7 @@ export function Barres({ titre, colonne, unite = '', lignes, autres = [] }) {
             <tr key={l.cle ?? l.libelle} className={l.signal ? 'ligne-signal' : ''}>
               <th scope="row">{l.libelle}</th>
               {autres.map((a) => <td key={a.titre} className="nombre">{a.valeur(l)}</td>)}
-              <td className="nombre">{l.valeur}</td>
+              <td className="nombre">{l.texte ?? l.valeur}</td>
               <td className="barre" aria-hidden="true">
                 <span className="barre-trait">
                   <span style={{ '--part': l.valeur / max }} />

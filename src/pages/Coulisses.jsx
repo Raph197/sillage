@@ -3,7 +3,7 @@ import { Chiffres, Pastille } from '../design/composants.jsx'
 
 // Où voir chaque défi sur le site, et ce qu'on peut y vérifier soi-même.
 const DEFIS = [
-  { nom: 'Data Detective', ou: [['/surfrider', 'Espace Surfrider']], preuve: 'Un chiffre, la règle qui le produit, les sessions sources, chaque anomalie nommée, et un rejeu avant/après. La décision (accepter ou laisser à vérifier) demande un motif.' },
+  { nom: 'Data Detective', ou: [['/surfrider', 'Espace Surfrider']], preuve: 'Un chiffre, la règle qui le produit et ses sessions sources. Injectez vous-même un doublon, une heure manquante, une horloge décalée ou un chrono oublié : avant/après immédiat. La correction n’entre dans le chiffre que si vous l’acceptez, avec un motif, dans un journal scellé (SHA-256) qui détecte toute retouche.' },
   { nom: 'Conforme by design', ou: [['/confidentialite', 'Confidentialité'], ['/mentions', 'Mentions'], ['/stats', 'Statistiques de visite']], preuve: 'Aucun cookie, aucun domaine tiers chargé, un compteur sans identifiant dont les chiffres sont publics. Ouvrez l’onglet Réseau : il ne montre que ce site.' },
   { nom: 'Ctrl+Alt+Lab', ou: [['/sonde', 'La veilleuse']], preuve: 'Un objet imaginaire qui mesure la turbidité, se met à jour seul et réagit au seuil que vous réglez : alerte, titre d’onglet, journal.' },
   { nom: 'Getlink', ou: [['/traversee', 'La traversée']], preuve: 'Remous, tunnel (mode sombre), contrôle britannique (interface en anglais), retour en France. Le site se recharge sans réseau.' },

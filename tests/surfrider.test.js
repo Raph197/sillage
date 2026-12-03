@@ -57,10 +57,10 @@ describe('fuseau', () => {
 })
 
 describe('journal', () => {
-  it('donne un identifiant distinct à deux décisions rapprochées', () => {
+  it('donne un identifiant distinct à deux décisions rapprochées', async () => {
     localStorage.clear()
-    saveDecision({ spot: 'La Torche', decision: 'a_verifier', motif: 'a' })
-    saveDecision({ spot: 'La Torche', decision: 'a_verifier', motif: 'b' })
+    await saveDecision({ spot: 'La Torche', decision: 'a_verifier', motif: 'a' })
+    await saveDecision({ spot: 'La Torche', decision: 'a_verifier', motif: 'b' })
     const [x, y] = loadDecisions()
     expect(x.id).not.toBe(y.id)
   })

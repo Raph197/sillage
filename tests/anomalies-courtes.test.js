@@ -22,7 +22,7 @@ describe('Data Detective : sessions très courtes', () => {
       ['inverse', 'fin_avant_debut'],
       ['long', 'duree_aberrante'],
       ['d1bis', 'doublon'],
-      ['invalide', 'fin_avant_debut'],
+      ['invalide', 'manquante'],
     ])
   })
   it('regroupe par spot en temps linéaire (20 000 sessions en moins de 500 ms)', () => {

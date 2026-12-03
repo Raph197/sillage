@@ -55,7 +55,7 @@ export default function Confidentialite() {
             </tr>
             <tr>
               <td>Décisions Data Detective</td>
-              <td>Choix (accepter, laisser à vérifier), motif que vous saisissez, date</td>
+              <td>Choix (accepter, laisser à vérifier), motif que vous saisissez, date, chiffres avant/après, anomalies en cause, empreinte des données et sceau de la décision</td>
               <td>Votre appareil uniquement</td>
               <td>Même base. Gardé jusqu'à ce que vous l'effaciez.</td>
             </tr>

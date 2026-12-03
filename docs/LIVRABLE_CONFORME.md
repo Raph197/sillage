@@ -13,7 +13,7 @@
 | Traitement | Finalité | Données | Base légale | Durée | Destinataires |
 |---|---|---|---|---|---|
 | Carnet de sessions | Fournir le service demandé | Spot, horaires, pseudo facultatif, fréquentation, observations, produits | Service demandé (art. 6.1.b) ; stockage strictement nécessaire (LIL art. 82) | Jusqu'à effacement par l'utilisateur | Aucun : reste sur l'appareil |
-| Décisions Data Detective | Garder la preuve de ses choix | Choix, motif libre, date | Idem | Idem | Aucun |
+| Décisions Data Detective | Garder la preuve de ses choix | Choix, motif libre, date, chiffres avant/après, anomalies, empreinte des données, sceau SHA-256 | Idem | Idem | Aucun |
 | Préférences, session en cours | Reprendre le chrono, préremplir | Pseudo, spot, heure de début | Idem | Fin de session / effacement | Aucun |
 | Mesure d'audience | Connaître la fréquentation des pages | Page et jour (compteur). Pas d'IP, d'identifiant, de cookie, de user-agent ni de référent | Intérêt légitime (art. 6.1.f) ; exemptée de consentement (mesure strictement anonyme, finalité limitée) | Compteurs agrégés | Upstash (sous-traitant) |
 | Prévisions de houle | Afficher la mer | Coordonnées d'un spot choisi dans une liste fermée (aucune donnée visiteur) | Intérêt légitime | Cache 15 min côté serveur | Open-Meteo |
