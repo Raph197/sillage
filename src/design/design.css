@@ -150,3 +150,7 @@ footer.pied a { display: inline-flex; align-items: center; min-height: var(--cib
 @media (max-width: 40rem) {
   h1 { line-height: 1; }
 }
+
+fieldset { border: 2px solid var(--encre); padding: calc(var(--pas) * 2); margin: 0 0 calc(var(--pas) * 2); }
+legend { font-family: var(--police-titre); font-weight: 700; font-size: 1.5rem; padding: 0 var(--pas); }
+fieldset label:has(input[type='checkbox']) { display: flex; align-items: center; gap: var(--pas); min-height: var(--cible); }

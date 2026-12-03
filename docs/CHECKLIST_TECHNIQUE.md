@@ -45,8 +45,8 @@ Statut : ☐ à faire · ☑ fait · ⚠ constaté mais pas corrigé. Propriéta
 ## 6. Mention « données synthétiques » sur toutes les pages (P2 compose, P1 monte)
 
 - ☑ `/surfrider` affiche la mention (texte simple).
-- ☐ Composant unique `BandeauDonneesDemo` (P2).
-- ☐ Monté **une fois** dans `App.jsx` (P1), donc visible sur **toutes** les routes, y compris `/mentions`, `/confidentialite`, `/stats` et la 404.
+- ☑ Composant unique `BandeauDonneesDemo` (P2).
+- ☑ Monté **une fois** dans `App.jsx` (P1), donc visible sur **toutes** les routes, y compris `/mentions`, `/confidentialite`, `/stats` et la 404.
 - ☐ Les mentions légales et la politique de confidentialité disent que les chiffres sont fictifs (P5).
 - ☐ Les documents Data Detective (PDF/README) le disent aussi.
 - ☐ Les sessions de l'utilisateur sont distinguées des sessions synthétiques dans l'espace Surfrider (champ `synthetique`).
