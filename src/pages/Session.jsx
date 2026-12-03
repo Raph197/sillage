@@ -9,23 +9,30 @@ import {
 } from '../features/session/chrono.js'
 import { Alerte, Bouton } from '../design/composants.jsx'
 
+// Le chrono a son propre état : seul ce paragraphe se redessine chaque seconde, pas tout le formulaire.
+function Chrono({ debut }) {
+  const [maintenant, setMaintenant] = useState(Date.now())
+  useEffect(() => {
+    const t = setInterval(() => setMaintenant(Date.now()), 1000)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <p className="valeur" role="timer" aria-label="Durée de la session">
+      {formatChrono(secondesEcoulees(debut, maintenant))}
+    </p>
+  )
+}
+
 export default function Session() {
   const navigate = useNavigate()
   const [enCours, setEnCours] = useState(loadEnCours)
   const [prefs] = useState(loadPrefs)
   const [spotId, setSpotId] = useState(prefs.spotId ?? spots[0].id)
   const [pseudo, setPseudo] = useState(prefs.pseudo ?? '')
-  const [maintenant, setMaintenant] = useState(Date.now())
   const [freq, setFreq] = useState({})
   const [obs, setObs] = useState([])
   const [produits, setProduits] = useState([])
   const [erreurs, setErreurs] = useState([])
-
-  useEffect(() => {
-    if (!enCours) return undefined
-    const t = setInterval(() => setMaintenant(Date.now()), 1000)
-    return () => clearInterval(t)
-  }, [enCours])
 
   function demarrer() {
     const v = { spotId, pseudo: pseudo.trim(), debut: new Date().toISOString() }
@@ -90,9 +97,7 @@ export default function Session() {
   return (
     <form onSubmit={terminer}>
       <h1>Session en cours</h1>
-      <p className="valeur" role="timer" aria-label="Durée de la session">
-        {formatChrono(secondesEcoulees(enCours.debut, maintenant))}
-      </p>
+      <Chrono debut={enCours.debut} />
 
       <fieldset>
         <legend>Qui était dans l'eau ?</legend>

@@ -1,15 +1,22 @@
 import { NavLink } from 'react-router-dom'
 import AppRoutes, { routes } from './routes.jsx'
 import { BandeauDonneesDemo, PiedDePage } from './design/composants.jsx'
+import { useT } from './i18n/index.jsx'
+import { TraverseeProvider } from './features/traversee/contexte.jsx'
+import Audience from './features/legal/Audience.jsx'
+import BandeauTraversee from './features/traversee/BandeauTraversee.jsx'
 
-export default function App() {
+function Interface() {
+  const t = useT()
   return (
     <>
-      <a className="lien-evitement" href="#contenu">Aller au contenu</a>
+      <Audience />
+      <a className="lien-evitement" href="#contenu">{t('skip')}</a>
       <BandeauDonneesDemo />
+      <BandeauTraversee />
       <nav aria-label="Navigation principale">
         {routes.filter((r) => r.nav).map((r) => (
-          <NavLink key={r.path} to={r.path} end>{r.nav}</NavLink>
+          <NavLink key={r.path} to={r.path} end>{t(`nav.${r.path}`)}</NavLink>
         ))}
       </nav>
       <main id="contenu" tabIndex={-1}>
@@ -17,5 +24,13 @@ export default function App() {
       </main>
       <PiedDePage />
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <TraverseeProvider>
+      <Interface />
+    </TraverseeProvider>
   )
 }

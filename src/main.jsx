@@ -13,3 +13,14 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>,
 )
+
+// Hors-ligne : le service worker garde l'application en cache (production seulement).
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  addEventListener('load', async () => {
+    const reg = await navigator.serviceWorker.register('/sw.js')
+    await navigator.serviceWorker.ready
+    // Les fichiers déjà chargés avant l'activation du worker sont ajoutés au cache.
+    const urls = performance.getEntriesByType('resource').map((r) => r.name).filter((u) => u.startsWith(location.origin))
+    reg.active?.postMessage({ type: 'precache', urls: [location.href, ...urls] })
+  })
+}

@@ -35,19 +35,18 @@ Statut : ☐ à faire · ☑ fait · ⚠ constaté mais pas corrigé. Propriéta
 
 ## 5. Affichage mobile (P2 pour le visuel, chacun pour son écran)
 
-- ☐ Chaque page testée à **360 px** de large (outils du navigateur, mode appareil) : pas de défilement horizontal.
-- ☐ Les **tableaux** (`/surfrider`) restent lisibles : défilement dans leur cadre ou version empilée.
-- ☐ Zones tactiles ≥ 44 px (boutons, pastilles, radios).
-- ☐ Texte lisible en plein soleil (contraste ≥ 4,5:1).
+- ☑ Chaque page testée à **360 px** de large (navigateur intégré, 4/12) : pas de défilement horizontal.
+- ☑ Les **tableaux** défilent dans leur cadre (clavier : focus + flèches).
+- ☑ Zones tactiles ≥ 44 px mesurées sur boutons, liens de navigation et champs (hors cases à cocher, dont le libellé est cliquable et fait 44 px).
+- ☑ Contraste ≥ 4,5:1 : aucune alerte axe-core sur les 11 routes, thème clair et sombre. ☐ Test en plein soleil sur un vrai téléphone.
 - ☐ Test sur un **vrai téléphone** avec l'adresse Vercel, en 4G.
-- ⚠ Aujourd'hui, aucun style n'existe : tout reste à faire.
 
 ## 6. Mention « données synthétiques » sur toutes les pages (P2 compose, P1 monte)
 
 - ☑ `/surfrider` affiche la mention (texte simple).
 - ☑ Composant unique `BandeauDonneesDemo` (P2).
 - ☑ Monté **une fois** dans `App.jsx` (P1), donc visible sur **toutes** les routes, y compris `/mentions`, `/confidentialite`, `/stats` et la 404.
-- ☐ Les mentions légales et la politique de confidentialité disent que les chiffres sont fictifs (P5).
+- ☑ Les mentions légales et la politique de confidentialité disent que les chiffres sont fictifs (P5).
 - ☐ Les documents Data Detective (PDF/README) le disent aussi.
 - ☐ Les sessions de l'utilisateur sont distinguées des sessions synthétiques dans l'espace Surfrider (champ `synthetique`).
 
@@ -57,3 +56,13 @@ Statut : ☐ à faire · ☑ fait · ⚠ constaté mais pas corrigé. Propriéta
 - ☐ `npm run lint`, `npm test`, `npm run build` verts depuis un **clone propre** (fait pour `main` au commit de fusion ; à refaire avant le rendu).
 - ☐ Onglet Réseau du navigateur : aucune requête vers un domaine non listé (Conforme).
 - ☐ CI GitHub verte.
+
+## 8. P4 / P5 (ajouté le 4/12)
+
+- ☑ Sonde : simulation déterministe testée, dépassement simulé vérifié dans le navigateur (valeur, alerte, journal, titre de l'onglet).
+- ☑ Mode Traversée : chronologie testée (tests) et vérifiée dans le navigateur (remous, tunnel sombre, anglais, retour français, pause quiz) ; hors-ligne vérifié sous Edge avec `vite preview` (service worker, rechargement hors connexion, navigation, repli des conditions).
+- ☐ Service worker non testé sur Vercel (HTTPS réel) ; le navigateur intégré de l'appli Claude refuse les service workers.
+- ☑ Accessibilité : axe-core, 0 violation WCAG A/AA sur 11 routes × 2 thèmes. ☐ Lecteur d'écran réel (NVDA/VoiceOver) non testé.
+- ☐ **Compteur d'audience jamais testé en ligne** : créer la base Upstash, ajouter `UPSTASH_REDIS_REST_URL` et `UPSTASH_REDIS_REST_TOKEN` dans Vercel, puis faire la visite témoin.
+- ☐ Renseigner `src/features/legal/tiers.js` (équipe, responsable, contact, adresse hébergeur, lieux des sous-traitants).
+- ☐ Skill GreenSkill non déclenché en conditions réelles dans Claude Code (copier dans `.claude/skills/` puis essayer « réduis la consommation de src/features/surfrider »).

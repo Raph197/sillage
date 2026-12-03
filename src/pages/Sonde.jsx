@@ -1,3 +1,5 @@
-export default function Sonde() {
-  return <h1>Sonde</h1>
+import Sonde from '../features/sonde/Sonde.jsx'
+
+export default function SondePage() {
+  return <Sonde />
 }

@@ -1,3 +1,5 @@
-export default function Mentions() {
-  return <h1>Mentions</h1>
+import Mentions from '../features/legal/Mentions.jsx'
+
+export default function MentionsPage() {
+  return <Mentions />
 }

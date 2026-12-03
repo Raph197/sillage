@@ -1,3 +1,5 @@
-export default function Confidentialite() {
-  return <h1>Confidentialite</h1>
+import Confidentialite from '../features/legal/Confidentialite.jsx'
+
+export default function ConfidentialitePage() {
+  return <Confidentialite />
 }

@@ -154,3 +154,48 @@ footer.pied a { display: inline-flex; align-items: center; min-height: var(--cib
 fieldset { border: 2px solid var(--encre); padding: calc(var(--pas) * 2); margin: 0 0 calc(var(--pas) * 2); }
 legend { font-family: var(--police-titre); font-weight: 700; font-size: 1.5rem; padding: 0 var(--pas); }
 fieldset label:has(input[type='checkbox']) { display: flex; align-items: center; gap: var(--pas); min-height: var(--cible); }
+
+/* Sonde : courbe en bleu, seuil en corail pointillé */
+.sonde-lecture { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--pas) * 2); margin-bottom: calc(var(--pas) * 2); }
+.courbe { width: 100%; height: auto; max-height: 14rem; border-bottom: 2px solid var(--encre); }
+.courbe-trait { fill: none; stroke: var(--bleu); stroke-width: 4; stroke-linejoin: round; }
+.courbe-alerte { stroke: var(--corail); }
+.courbe-seuil { stroke: var(--encre); stroke-width: 2; stroke-dasharray: 8 6; }
+.legende { font-size: 0.9375rem; color: var(--encre-douce); }
+
+/* Mode Traversée */
+.bandeau-traversee { background: var(--papier-fonce); border-bottom: 2px solid var(--encre); padding: var(--pas) calc(var(--pas) * 2); }
+.bandeau-traversee p { margin: 0; }
+.bandeau-ligne { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--pas) * 2); }
+.choix { display: flex; align-items: center; gap: var(--pas); min-height: var(--cible); }
+
+/* Tunnel : papier et encre s'inversent, le bleu s'éclaircit pour rester lisible (≥ 4,5:1) */
+html[data-theme='sombre'] {
+  --papier: #14110f; --encre: #f4efe4; --papier-fonce: #26211d; --encre-douce: #cfc8b9; --bleu: #8a9bff;
+}
+html[data-theme='sombre'] .affiche { --papier: #f4efe4; --encre: #14110f; --bleu: #1f3aff; }
+html[data-theme='sombre'] .bandeau-demo { color: #14110f; }
+html[data-theme='sombre'] .pastille { color: #14110f; }
+html[data-theme='sombre'] .pastille-bleue { color: #14110f; }
+
+/* Remous : l'écran tremble 4 s ; supprimé si le mouvement est réduit (annoncé par le texte du bandeau) */
+@media (prefers-reduced-motion: no-preference) {
+  html.secousse main { animation: remous 0.4s ease-in-out infinite; }
+}
+@keyframes remous {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(-4px, 2px) rotate(-0.4deg); }
+  75% { transform: translate(4px, -2px) rotate(0.4deg); }
+}
+
+.liste-nue { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--pas) calc(var(--pas) * 2); }
+.partage { margin-top: calc(var(--pas) * 4); }
+.texte-long { max-width: var(--mesure); }
+.texte-long h2 { margin-top: calc(var(--pas) * 5); }
+.a-renseigner { background: var(--corail); color: #14110f; padding: 0 var(--pas); font-weight: 700; }
+.choix-spot input, .choix-spot select { display: block; margin-top: calc(var(--pas) / 2); }
+
+.bandeau-demo, .bandeau-traversee { font-size: 0.9375rem; }
+.bandeau-demo { padding-block: calc(var(--pas) / 2); }
+html[data-theme='sombre'] nav[aria-label='Navigation principale'] { background: var(--papier-fonce); }
+html[data-theme='sombre'] nav[aria-label='Navigation principale'] a { color: var(--encre); }

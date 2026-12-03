@@ -36,7 +36,7 @@ export default function DataDetective({ sessions, spot }) {
         <div>
           <p>Règle de calcul : {REGLE}</p>
           <p>{list.length} sessions sources, dont {anomalies.length} anomalie(s) détectée(s).</p>
-          <table>
+          <div className="cadre-tableau" tabIndex={0} role="region" aria-label="Tableau défilable"><table>
             <caption>Sessions sources de {spot}</caption>
             <thead>
               <tr><th>Id</th><th>Surfeur</th><th>Début</th><th>Durée (min)</th><th>Contrôle</th></tr>
@@ -49,7 +49,7 @@ export default function DataDetective({ sessions, spot }) {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
 
           <button type="button" onClick={() => setRejoue(true)} disabled={anomalies.length === 0}>
             Rejouer l'incohérence

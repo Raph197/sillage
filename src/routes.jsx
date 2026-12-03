@@ -7,6 +7,7 @@ import Surfrider from './pages/Surfrider.jsx'
 import Sonde from './pages/Sonde.jsx'
 import Mentions from './pages/Mentions.jsx'
 import Confidentialite from './pages/Confidentialite.jsx'
+import Traversee from './pages/Traversee.jsx'
 import Stats from './pages/Stats.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -18,6 +19,7 @@ export const routes = [
   { path: '/affiche', element: <Affiche />, nav: 'Affiche' },
   { path: '/surfrider', element: <Surfrider />, nav: 'Surfrider' },
   { path: '/sonde', element: <Sonde />, nav: 'Sonde' },
+  { path: '/traversee', element: <Traversee />, nav: 'Traversée' },
   { path: '/mentions', element: <Mentions /> },
   { path: '/confidentialite', element: <Confidentialite /> },
   { path: '/stats', element: <Stats /> },

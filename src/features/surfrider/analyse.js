@@ -20,10 +20,11 @@ export function findAnomalies(sessions) {
   const out = []
   for (const s of sessions) {
     const key = `${s.spot}|${s.pseudo}|${s.debut}`
-    const d = dureeMinutes(s)
+    // Comparaison en millisecondes : une session de quelques secondes n'est pas une anomalie.
+    const ms = new Date(s.fin) - new Date(s.debut)
     if (seen.has(key)) out.push({ id: s.id, type: 'doublon' })
-    else if (d <= 0) out.push({ id: s.id, type: 'fin_avant_debut' })
-    else if (d > DUREE_MAX_MIN) out.push({ id: s.id, type: 'duree_aberrante' })
+    else if (!(ms > 0)) out.push({ id: s.id, type: 'fin_avant_debut' })
+    else if (ms > DUREE_MAX_MIN * 60000) out.push({ id: s.id, type: 'duree_aberrante' })
     seen.add(key)
   }
   return out
@@ -46,7 +47,10 @@ export function exposition(sessions) {
 
 export function resumeParSpot(sessions) {
   const bySpot = new Map()
-  for (const s of sessions) bySpot.set(s.spot, [...(bySpot.get(s.spot) ?? []), s])
+  for (const s of sessions) {
+    if (!bySpot.has(s.spot)) bySpot.set(s.spot, [])
+    bySpot.get(s.spot).push(s)
+  }
   return [...bySpot].map(([spot, list]) => {
     const e = exposition(list)
     return { spot, sessions: list.length, heures: e.corrigeH, ecartees: e.ecartees }

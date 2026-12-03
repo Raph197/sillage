@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useT } from '../i18n/index.jsx'
 
 // Composants de base du design system (P2). Peu de props, pas de logique métier.
 
@@ -34,20 +35,22 @@ export function Alerte({ children }) {
 
 // Monté une seule fois dans App.jsx (P1) : visible sur toutes les routes.
 export function BandeauDonneesDemo() {
+  const t = useT()
   return (
-    <div className="bandeau-demo" role="note">
-      <p>Les chiffres de Sillage sont fictifs : données de démonstration, créées pour le concours.</p>
-    </div>
+    <aside className="bandeau-demo" aria-label="Données de démonstration">
+      <p>{t('demo')}</p>
+    </aside>
   )
 }
 
 export function PiedDePage() {
+  const t = useT()
   return (
     <footer className="pied">
-      <nav aria-label="Informations légales">
-        <Link to="/mentions">Mentions légales</Link>
-        <Link to="/confidentialite">Confidentialité</Link>
-        <Link to="/stats">Statistiques</Link>
+      <nav aria-label={t('foot.aria')}>
+        <Link to="/mentions">{t('foot.mentions')}</Link>
+        <Link to="/confidentialite">{t('foot.confidentialite')}</Link>
+        <Link to="/stats">{t('foot.stats')}</Link>
       </nav>
     </footer>
   )

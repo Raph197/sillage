@@ -1,3 +1,5 @@
-export default function Stats() {
-  return <h1>Stats</h1>
+import Stats from '../features/legal/Stats.jsx'
+
+export default function StatsPage() {
+  return <Stats />
 }

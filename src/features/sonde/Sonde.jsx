@@ -1,0 +1,94 @@
+import { useEffect, useId } from 'react'
+import spots from '../../data/spots.json'
+import { Alerte, Bouton, LienBouton, Pastille, Valeur } from '../../design/composants.jsx'
+import { formatLocal } from '../surfrider/format.js'
+import { SONDE } from './simulation.js'
+import { useSonde } from './useSonde.js'
+
+const LIBELLE_ETAT = { normal: 'Normal', vigilance: 'Vigilance', alerte: 'Alerte' }
+const L = 600
+const H = 220
+
+function Courbe({ releves, seuil, etat }) {
+  const max = Math.max(seuil * 1.8, ...releves)
+  const x = (k) => (k / (releves.length - 1)) * L
+  const y = (v) => H - 10 - (v / max) * (H - 20)
+  const points = releves.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
+  return (
+    <svg className="courbe" viewBox={`0 0 ${L} ${H}`} role="img"
+      aria-label={`Courbe des ${releves.length} derniers relevés. Dernière valeur ${releves.at(-1)} ${SONDE.unite}, seuil ${seuil}.`}>
+      <line className="courbe-seuil" x1="0" x2={L} y1={y(seuil)} y2={y(seuil)} />
+      <polyline className={`courbe-trait ${etat === 'alerte' ? 'courbe-alerte' : ''}`} points={points} />
+    </svg>
+  )
+}
+
+export default function Sonde() {
+  const s = useSonde()
+  const idSeuil = useId()
+  const spot = spots.find((x) => x.id === SONDE.spotId)
+
+  useEffect(() => {
+    const ancien = document.title
+    if (s.etat === 'alerte') document.title = `Alerte turbidité — ${ancien}`
+    return () => { document.title = ancien }
+  }, [s.etat])
+
+  return (
+    <>
+      <h1>{SONDE.nom}</h1>
+      <p>
+        Cette bouée imaginaire mesure la turbidité de l'eau à {spot.nom}, {spot.ville}.
+        Une eau trouble après de fortes pluies peut signaler des rejets : la bouée prévient avant que vous
+        ne rentriez dans l'eau. Les mesures sont simulées.
+      </p>
+
+      <section className="panneau" aria-labelledby="titre-direct">
+        <h2 id="titre-direct">En direct</h2>
+        <div className="sonde-lecture">
+          <Valeur nombre={s.valeur.toFixed(1)} unite={SONDE.unite} />
+          <Pastille bleue={s.etat === 'normal'}>{LIBELLE_ETAT[s.etat]}</Pastille>
+        </div>
+        <Courbe releves={s.releves} seuil={s.seuil} etat={s.etat} />
+        <p className="legende">La ligne pointillée marque le seuil. Un relevé toutes les 2 secondes, soit 10 minutes de temps simulé.</p>
+
+        <div role="status" aria-live="polite">
+          {s.etat === 'alerte' && (
+            <Alerte>
+              Turbidité au-dessus du seuil : évitez de vous baigner ou de surfer près de cette zone, puis signalez ce que vous voyez.
+            </Alerte>
+          )}
+          {s.etat === 'vigilance' && <p>Vigilance : la valeur approche du seuil.</p>}
+        </div>
+
+        <div className="choix-spot">
+          <Bouton onClick={s.forcer}>Simuler un dépassement</Bouton>
+          <Bouton secondaire onClick={() => s.setEnPause(!s.enPause)} aria-pressed={s.enPause}>
+            {s.enPause ? 'Reprendre le direct' : 'Mettre en pause'}
+          </Bouton>
+          <label htmlFor={idSeuil}>
+            Seuil d'alerte ({SONDE.unite})
+            <input id={idSeuil} type="number" min="5" max="60" step="1" value={s.seuil}
+              onChange={(e) => s.setSeuil(e.target.value)} />
+          </label>
+        </div>
+        {s.etat === 'alerte' && (
+          <p><LienBouton to="/session">Signaler pendant ma session</LienBouton></p>
+        )}
+      </section>
+
+      <section aria-labelledby="titre-journal">
+        <h2 id="titre-journal">Journal des alertes</h2>
+        {s.journal.length === 0 ? (
+          <p>Aucune alerte depuis l'ouverture de la page. Utilisez « Simuler un dépassement » pour en provoquer une.</p>
+        ) : (
+          <ul>
+            {s.journal.map((j) => (
+              <li key={j.i}>{formatLocal(j.heure)} (heure simulée) : {j.valeur.toFixed(1)} {SONDE.unite}</li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </>
+  )
+}

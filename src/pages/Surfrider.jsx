@@ -20,7 +20,7 @@ export default function Surfrider() {
     <>
       <h1>Espace Surfrider</h1>
       <p role="note">Données de démonstration (synthétiques) mêlées aux sessions enregistrées sur cet appareil.</p>
-      <table>
+      <div className="cadre-tableau" tabIndex={0} role="region" aria-label="Tableau défilable"><table>
         <caption>Exposition par spot (chiffres corrigés)</caption>
         <thead>
           <tr><th>Spot</th><th>Sessions</th><th>Heures</th><th>Écartées</th></tr>
@@ -32,7 +32,7 @@ export default function Surfrider() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <button type="button" onClick={exporter}>Exporter en CSV</button>
 
       <label>

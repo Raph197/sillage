@@ -3,6 +3,7 @@ import seed from '../data/sessions.seed.json'
 import { loadSessions } from '../store/sessions.js'
 import { genererAffiche } from '../features/affiche/affiche.js'
 import AfficheSvg from '../features/affiche/Affiche.jsx'
+import BoutonsPartage from '../features/legal/BoutonsPartage.jsx'
 import { Alerte, LienBouton } from '../design/composants.jsx'
 
 export default function Affiche() {
@@ -21,6 +22,7 @@ export default function Affiche() {
         </Alerte>
       )}
       <AfficheSvg affiche={affiche} />
+      <BoutonsPartage />
       {demo && (
         <p>
           <LienBouton to="/session">Enregistrer ma première session</LienBouton>
