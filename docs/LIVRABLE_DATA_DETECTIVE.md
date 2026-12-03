@@ -26,7 +26,7 @@ Le chiffre phare de l'espace Surfrider : **les heures d'exposition des surfeurs 
 - **Les quatre familles d'erreur** (doublon, donnée manquante, incohérence, valeur aberrante) se rejouent sur n'importe quel spot, même sans anomalie.
 - **Une donnée manquante ne s'efface pas, elle s'estime** : imputation par la médiane, et le corrigé peut dépasser le brut.
 - **Une décision vaut pour une version des données** : chaque décision porte l'empreinte des sessions du spot. Si une nouvelle session arrive, la décision « ne s'applique plus » et le spot redevient « à trancher ». Une décision prise sur un cas rejoué reste au journal sans toucher le chiffre réel.
-- **Journal scellé** : chaque décision contient le SHA-256 de son contenu et du sceau précédent, vérifié à chaque affichage. Pour le tester : outils de développement → Application → Local Storage → `sillage.decisions.v1`, modifier un motif, recharger. Le journal signale la rupture et la décision falsifiée cesse de piloter le chiffre. Limite assumée : tout reste sur l'appareil, et retirer la toute dernière décision ne se voit pas. C'est un témoin d'altération, pas un coffre-fort.
+- **Journal scellé** : chaque décision contient le SHA-256 de son contenu et du sceau précédent, vérifié à chaque affichage. Pour le tester : outils de développement → Application → Local Storage → `sillage.decisions.v1`, modifier un motif, recharger. Le journal signale la rupture et la décision falsifiée cesse de piloter le chiffre. Retirer la dernière décision se voit aussi (un compteur cumulé est gardé à part). Limite assumée : tout reste sur l'appareil, et effacer le journal avec son compteur ne laisse pas de trace. C'est un témoin d'altération, pas un coffre-fort.
 
 ## Trois captures légendées (`docs/captures/`)
 
