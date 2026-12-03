@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.*
+.vercel
+skills
+data
+skills-lock.json
+.agents
