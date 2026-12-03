@@ -2,8 +2,8 @@
 // Toute URL externe du code doit figurer ici ET être expliquée dans la politique de confidentialité
 // (vérifié par tests/legal.test.js). `null` = information que l'équipe doit renseigner avant le rendu.
 export const EDITEUR = {
-  equipe: 'Équipe Kombo — EDN by FGES',
-  responsablePublication: 'Nathan Stephane', // doit être majeur : à confirmer par l'équipe
+  equipe: 'l’équipe Kombo Nathan Stephane (EDN by FGES)',
+  responsablePublication: 'Gueye Pape Ibrahima',
   contact: 'nathankombo0@gmail.com',
 }
 
