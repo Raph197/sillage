@@ -1,0 +1,137 @@
+--- a/papaparse.js	2026-12-04 00:24:05.847734500 +0100
++++ b/papaparse.js	2026-12-04 00:28:05.626914100 +0100
+@@ -332,7 +332,7 @@
+ 				var maxCol = hasHeader ? fields.length : data[row].length;
+ 
+ 				var emptyLine = false;
+-				var nullLine = hasHeader ? Object.keys(data[row]).length === 0 : data[row].length === 0;
++				var nullLine = hasHeader ? hasNoOwnKeys(data[row]) : data[row].length === 0;
+ 				if (skipEmptyLines && !hasHeader)
+ 				{
+ 					emptyLine = skipEmptyLines === 'greedy' ? data[row].join('').trim() === '' : data[row].length === 1 && (data[row][0] === null || data[row][0] === undefined || data[row][0].length === 0);
+@@ -402,6 +402,15 @@
+ 			return needsQuotes ? _quoteChar + escapedQuoteStr + _quoteChar : escapedQuoteStr;
+ 		}
+ 
++		/** Same as Object.keys(obj).length === 0, without allocating the keys array for every row */
++		function hasNoOwnKeys(obj)
++		{
++			for (var key in obj)
++				if (Object.prototype.hasOwnProperty.call(obj, key))
++					return false;
++			return true;
++		}
++
+ 		function hasAny(str, substrings)
+ 		{
+ 			for (var i = 0; i < substrings.length; i++)
+@@ -443,8 +452,14 @@
+ 					const quoteChar = this._config.quoteChar || '"';
+ 					_newline = this._handle.guessLineEndings(chunk, quoteChar);
+ 				}
+-				const splitChunk = chunk.split(_newline);
+-				chunk = [...splitChunk.slice(skipFirstNLines)].join(_newline);
++				// Jump past the Nth newline instead of splitting and re-joining the whole chunk
++				let pos = 0;
++				for (let i = 0; i < skipFirstNLines && pos !== -1; i++) {
++					pos = chunk.indexOf(_newline, pos);
++					if (pos !== -1)
++						pos += _newline.length;
++				}
++				chunk = pos === -1 ? '' : chunk.substring(pos);
+ 			}
+ 			if (this.isFirstChunk && isFunction(this._config.beforeFirstChunk))
+ 			{
+@@ -498,8 +513,9 @@
+ 			}
+ 
+ 			if (!this._config.step && !this._config.chunk) {
+-				this._completeResults.data = this._completeResults.data.concat(results.data);
+-				this._completeResults.errors = this._completeResults.errors.concat(results.errors);
++				// push, not concat: concat recopies everything accumulated so far on every chunk (quadratic)
++				pushAll(this._completeResults.data, results.data);
++				pushAll(this._completeResults.errors, results.errors);
+ 				this._completeResults.meta = results.meta;
+ 			}
+ 
+@@ -1107,27 +1123,34 @@
+ 			var re = new RegExp(escapeRegExp(quoteChar) + '([^]*?)' + escapeRegExp(quoteChar), 'gm');
+ 			input = input.replace(re, '');
+ 
+-			var r = input.split('\r');
+-
+-			var n = input.split('\n');
+-
+-			var nAppearsFirst = (n.length > 1 && n[0].length < r[0].length);
++			// Count with indexOf rather than splitting the (up to 1 MB) sample into arrays
++			var firstR = input.indexOf('\r');
++			if (firstR === -1)
++				return '\n';
+ 
+-			if (r.length === 1 || nAppearsFirst)
++			var firstN = input.indexOf('\n');
++			if (firstN !== -1 && firstN < firstR)
+ 				return '\n';
+ 
+-			var numWithN = 0;
+-			for (var i = 0; i < r.length; i++)
++			var numR = 0, numWithN = 0;
++			for (var i = firstR; i !== -1; i = input.indexOf('\r', i + 1))
+ 			{
+-				if (r[i][0] === '\n')
++				numR++;
++				if (input[i + 1] === '\n')
+ 					numWithN++;
+ 			}
+ 
+-			return numWithN >= r.length / 2 ? '\r\n' : '\r';
++			return numWithN >= (numR + 1) / 2 ? '\r\n' : '\r';
+ 		};
+ 
+ 		function testEmptyLine(s) {
+-			return _config.skipEmptyLines === 'greedy' ? s.join('').trim() === '' : s.length === 1 && s[0].length === 0;
++			if (_config.skipEmptyLines !== 'greedy')
++				return s.length === 1 && s[0].length === 0;
++			// Same as s.join('').trim() === '' (fields are strings) without building the joined string
++			for (var i = 0; i < s.length; i++)
++				if (/\S/.test(s[i]))
++					return false;
++			return true;
+ 		}
+ 
+ 		function testFloat(s) {
+@@ -1423,14 +1446,16 @@
+ 
+ 			if (fastMode || (fastMode !== false && input.indexOf(quoteChar) === -1))
+ 			{
+-				var rows = input.split(newline);
+-				for (var i = 0; i < rows.length; i++)
++				// Walk lines with indexOf instead of input.split(newline): no array of every line,
++				// and preview (used 6 times by delimiter guessing) stops early instead of splitting the whole input
++				for (var i = 0, nextLine = 0; nextLine !== -1; i++)
+ 				{
+-					row = rows[i];
++					nextLine = input.indexOf(newline, cursor);
++					row = input.substring(cursor, nextLine === -1 ? inputLen : nextLine);
+ 					cursor += row.length;
+ 
+-					if (i !== rows.length - 1)
+-						cursor += newline.length;
++					if (nextLine !== -1)
++						cursor += newlineLen;
+ 					else if (ignoreLastRow)
+ 						return returnable();
+ 					if (comments && row.substring(0, commentsLen) === comments)
+@@ -1877,6 +1902,12 @@
+ 		return cpy;
+ 	}
+ 
++	function pushAll(target, items)
++	{
++		for (var i = 0; i < items.length; i++)
++			target.push(items[i]);
++	}
++
+ 	function bindFunction(f, self)
+ 	{
+ 		return function() { f.apply(self, arguments); };

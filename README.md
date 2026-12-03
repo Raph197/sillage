@@ -17,7 +17,7 @@ Les chiffres de l'espace Surfrider et la bouée sont des **données de démonstr
 | `/sonde` | Bouée imaginaire « Veilleuse de La Torche » : turbidité simulée en direct, seuil réglable, « Simuler un dépassement », journal | Ctrl+Alt+Lab |
 | Bandeau + `/traversee` | Mode « Traversée sous la Manche » : 5 min, réseau réellement coupé pour l'appli, remous, tunnel sombre, interface anglaise, retour français, quiz famille bilingue (voir ci-dessous) | Getlink |
 | `/mentions`, `/confidentialite`, `/stats` | Documents propres au site, export/effacement des données locales, statistiques d'audience en lecture libre | Conforme by design |
-| `greenskill/` | Skill Claude Code `greenskill-analyser` (15 règles, exemple mesuré sur notre code) | GreenSkill |
+| `.claude/skills/greenskill-analyser/`, `greenskill/` | Skill Claude Code `greenskill-analyser` (25 règles, pré-scan, banc de mesure) et sa restitution (PapaParse, turndown, mustache.js, Sillage ; tokens contre gain) | GreenSkill |
 
 ## Mode « Traversée sous la Manche » (défi Getlink)
 

@@ -25,7 +25,8 @@ Principe : **le plus simple qui tient 13 h à 5 débutants**. Un site statique +
 / (racine du dépôt)
 ├─ README.md
 ├─ docs/                        # ces documents (P1)
-├─ greenskill/greenskill-analyser/   # livrable GreenSkill (P5)
+├─ .claude/skills/greenskill-analyser/  # le skill GreenSkill (P5)
+├─ greenskill/                       # restitution GreenSkill
 ├─ .github/workflows/ci.yml     # lint + test + build (P1)
 ├─ api/                         # fonctions serveur (P3 : forecast ; P5 : hit)
 ├─ public/                      # icônes, manifest, polices auto-hébergées

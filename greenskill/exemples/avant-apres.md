@@ -24,6 +24,14 @@ Cible : `src/` du projet Sillage (réponse au sujet « Surfeurs »). Machine : P
 - **Correction** : le minuteur vit dans un petit composant `Chrono` ; seul son paragraphe se redessine. Le nettoyage de l'intervalle (règle M1) est conservé.
 - **Mesure** : non chiffrée (pas de profileur de rendu lancé). Le nombre de rendus du formulaire par minute passe de 60 à 0 par construction ; à confirmer avec le profileur React si le jury le demande.
 
+## 3. Règle C4 : un formateur de dates reconstruit à chaque appel (second passage, 4/12)
+
+- **Où** : `src/features/surfrider/format.js`, fonction `formatLocal`, appelée pour chaque ligne du tableau de Data Detective à chaque frappe et pour les 20 lignes du journal de la Sonde toutes les 2 s.
+- **Problème** : `toLocaleString('fr-FR', { timeZone, dateStyle, timeStyle })` construit un nouveau formateur `Intl` à chaque appel (≈ 70 µs).
+- **Correction** : un seul `Intl.DateTimeFormat` créé au chargement du module ; garde explicite pour rendre `'Invalid Date'` sur une date invalide, comme avant.
+- **Mesure** (`greenskill/restitution/cas/sillage-format-C4.mjs`, 310 dates réelles + cas limites) : 1 000 appels 75,6 → 2,1 ms ; 10 000 appels 726,8 → 13,1 ms ; sorties identiques. `npm test` (76 tests) et `npm run lint` réussis.
+- **Rentabilité** : 1,5 ms évitée par rendu de Data Detective : ne rembourse pas les tokens de l'analyse à l'échelle d'une démo (voir `RESTITUTION.md`, section 5). Gardée car une ligne, sans risque, couverte par les tests.
+
 ## Examiné et écarté
 
 - `Conditions.jsx` (E1) : une requête par changement de spot, le serveur envoie `Cache-Control: s-maxage=900` et l'application a une copie de repli. Pas de cache supplémentaire côté navigateur : gain négligeable, complexité ajoutée.

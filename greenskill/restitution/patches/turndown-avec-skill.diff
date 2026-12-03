@@ -1,0 +1,28 @@
+diff --git a/src/node.js b/src/node.js
+index 3e0d4ba..6e6da0e 100644
+--- a/src/node.js
++++ b/src/node.js
+@@ -12,12 +12,22 @@ function isBlank (node) {
+   return (
+     !isVoid(node) &&
+     !isMeaningfulWhenBlank(node) &&
+-    /^\s*$/i.test(node.textContent) &&
++    isWhitespaceOnly(node) &&
+     !hasVoid(node) &&
+     !hasMeaningfulWhenBlank(node)
+   )
+ }
+ 
++// Same result as /^\s*$/i.test(node.textContent), but stops at the first non-blank text
++// instead of concatenating the whole subtree for every element (O(n x depth) on large pages).
++function isWhitespaceOnly (node) {
++  if (node.nodeType !== 1) return /^\s*$/i.test(node.textContent)
++  for (let child = node.firstChild; child; child = child.nextSibling) {
++    if (child.nodeType === 1 ? !isWhitespaceOnly(child) : (child.nodeType === 3 || child.nodeType === 4) && !/^\s*$/.test(child.nodeValue)) return false
++  }
++  return true
++}
++
+ function flankingWhitespace (node, options) {
+   if (node.isBlock || (options.preformattedCode && node.isCode)) {
+     return { leading: '', trailing: '' }

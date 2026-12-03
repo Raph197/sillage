@@ -4,6 +4,9 @@ dist
 .env.*
 .vercel
 skills
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/greenskill-analyser/
 /data/
 skills-lock.json
 .agents

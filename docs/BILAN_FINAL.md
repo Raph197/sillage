@@ -86,10 +86,10 @@ Vérifications faites le 3/12 sur le site en ligne (navigateur intégré, 375 px
 - **Écart possible** : défi **réservé aux équipes de sites situés en France** : à confirmer pour votre site.
 
 ### GreenSkill (Salvia)
-- **Implémenté** : skill `greenskill/greenskill-analyser` (procédure, 15 règles mémoire/CPU/E-S, exemple avant/après mesuré sur notre code : 3 115 ms → 78 ms sur 60 000 sessions).
-- **Preuves** : les fichiers du skill et l'exemple chiffré.
-- **Reste à faire** : déclencher le skill une fois en vrai dans Claude Code (copier dans `.claude/skills/`, demander « réduis la consommation de src/features/surfrider ») et garder la trace.
-- **Écart** : aucun critère publié ; nous n'en avons pas inventé.
+- **Implémenté** (4/12) : skill installé et versionné dans `.claude/skills/greenskill-analyser/` (déclenché par « réduis la consommation de… » ou `/greenskill-analyser`) : procédure frugale (pré-scan puis lecture ciblée), 25 règles JS/React, C#, Java, Python, `scripts/scan.mjs` (candidats + estimation des tokens de lecture), `scripts/bench.mjs` (avant/après, refuse un gain si les sorties diffèrent).
+- **Preuves** : `greenskill/RESTITUTION.md` : PapaParse (flux 1 M lignes 722 → 10 ms), turndown (×1,5), mustache.js (correction annulée, gain < 10 %), Sillage (`formatLocal` ×36) ; comparaison sans/avec skill sur PapaParse (travail réel 62 433 → 29 040 tokens, 75 → 4 lignes modifiées) ; seuil de rentabilité tokens contre CPU avec sources. `tests/greenskill-scan.test.js` (11 tests).
+- **Reste à faire** : lancer les suites de tests de PapaParse et turndown avec les correctifs (`greenskill/restitution/patches/`) dans un environnement de confiance avant toute proposition en amont.
+- **Écart** : gains des bibliothèques mesurés sur des copies du motif (code tiers non exécuté) ; conversions en énergie = hypothèses sourcées.
 
 ### Getlink (Mission sous la Manche)
 - **Implémenté** (4/12) : traversée de 5 min jouable depuis toutes les pages ; réseau **réellement coupé** pour l'appli (fetch enveloppé : faible puis coupé, retour à l'arrivée) ; remous (écran qui tremble, supprimé si mouvement réduit), tunnel (mode sombre), contrôle britannique (accueil, session, débrief, Traversée et quiz en anglais), retour français, pause en famille (quiz de 10 questions, « Le savais-tu ? », mode deux équipes), arrivée ; frise avec « Y aller » pour la démo ; détection d'une vraie coupure ou d'une connexion 2G ; reprise après rechargement ; prévisions limitées à 4 s puis dernière valeur connue signalée. Présentation dans le README (ergonomie, accessibilité, mode dégradé).

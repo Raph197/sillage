@@ -1,0 +1,15 @@
+--- a/papaparse.js	2026-12-04 00:24:05.847734500 +0100
++++ b/papaparse.js	2026-12-04 00:32:02.436622600 +0100
+@@ -498,8 +498,10 @@
+ 			}
+ 
+ 			if (!this._config.step && !this._config.chunk) {
+-				this._completeResults.data = this._completeResults.data.concat(results.data);
+-				this._completeResults.errors = this._completeResults.errors.concat(results.errors);
++				// push in place: concat recopied every previous chunk on each chunk (O(n^2) on big files)
++				var data = this._completeResults.data, errors = this._completeResults.errors, i;
++				for (i = 0; i < results.data.length; i++) data.push(results.data[i]);
++				for (i = 0; i < results.errors.length; i++) errors.push(results.errors[i]);
+ 				this._completeResults.meta = results.meta;
+ 			}
+ 
