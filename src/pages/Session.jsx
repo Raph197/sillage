@@ -17,7 +17,7 @@ function Chrono({ debut }) {
     return () => clearInterval(t)
   }, [])
   return (
-    <p className="valeur" role="timer" aria-label="Durée de la session">
+    <p className="chrono" role="timer" aria-label="Durée de la session">
       {formatChrono(secondesEcoulees(debut, maintenant))}
     </p>
   )
@@ -92,21 +92,24 @@ export default function Session() {
     return (
       <>
         <h1>Nouvelle session</h1>
-        <div className="choix-spot">
-          <label>
-            Spot
-            <select value={spotId} onChange={(e) => setSpotId(e.target.value)}>
-              {spots.map((s) => <option key={s.id} value={s.id}>{s.nom}, {s.ville}</option>)}
-            </select>
-          </label>
-          <label>
-            Pseudo (facultatif)
-            <input value={pseudo} maxLength={30} autoComplete="off" onChange={(e) => setPseudo(e.target.value)} />
-          </label>
-          <Bouton onClick={demarrer}>Lancer le chrono</Bouton>
-        </div>
-        {erreurs.length > 0 && <Alerte>Impossible de lancer : {erreurs.join(', ')}.</Alerte>}
-        <p>Pas besoin de votre vrai nom : un pseudo suffit, ou rien.</p>
+        <p className="chapo">Lancez le chrono en entrant dans l'eau. En sortant, vous noterez ce que vous avez vu : vingt secondes suffisent.</p>
+        <section className="panneau panneau-imprime" aria-label="Lancer une session">
+          <div className="choix-spot">
+            <label>
+              Spot
+              <select value={spotId} onChange={(e) => setSpotId(e.target.value)}>
+                {spots.map((s) => <option key={s.id} value={s.id}>{s.nom}, {s.ville}</option>)}
+              </select>
+            </label>
+            <label>
+              Pseudo (facultatif)
+              <input value={pseudo} maxLength={30} autoComplete="off" onChange={(e) => setPseudo(e.target.value)} />
+            </label>
+            <Bouton onClick={demarrer}>Lancer le chrono</Bouton>
+          </div>
+          {erreurs.length > 0 && <Alerte>Impossible de lancer : {erreurs.join(', ')}.</Alerte>}
+          <p className="legende">Pas besoin de votre vrai nom : un pseudo suffit, ou rien. Tout reste sur cet appareil.</p>
+        </section>
       </>
     )
   }
@@ -114,24 +117,26 @@ export default function Session() {
   return (
     <form onSubmit={terminer}>
       <h1>Session en cours</h1>
-      <p>
-        {spots.find((s) => s.id === enCours.spotId)?.nom ?? 'Spot inconnu'}
-        {enCours.pseudo && ` · ${enCours.pseudo}`} · le chrono continue même si vous fermez la page.
+      <p className="contexte-session">
+        <strong>{spots.find((s) => s.id === enCours.spotId)?.nom ?? 'Spot inconnu'}</strong>
+        {enCours.pseudo && `, ${enCours.pseudo}`}. Le chrono continue même si vous fermez la page.
       </p>
       <Chrono debut={enCours.debut} />
 
       <fieldset>
         <legend>Qui était dans l'eau ?</legend>
-        {Object.entries(FREQUENTATION_LIBELLES).map(([k, l]) => (
-          <label key={k}>
-            {l}
-            <input type="number" min="0" inputMode="numeric" value={freq[k] ?? ''} placeholder="0"
-              onChange={(e) => setFreq({ ...freq, [k]: e.target.value })} />
-          </label>
-        ))}
+        <div className="grille-champs">
+          {Object.entries(FREQUENTATION_LIBELLES).map(([k, l]) => (
+            <label key={k}>
+              {l}
+              <input type="number" min="0" inputMode="numeric" value={freq[k] ?? ''} placeholder="0"
+                onChange={(e) => setFreq({ ...freq, [k]: e.target.value })} />
+            </label>
+          ))}
+        </div>
       </fieldset>
 
-      <fieldset>
+      <fieldset className="pastilles">
         <legend>Qu'avez-vous observé ?</legend>
         {Object.entries(OBSERVATIONS_LIBELLES).map(([k, l]) => (
           <label key={k}>
@@ -140,7 +145,7 @@ export default function Session() {
         ))}
       </fieldset>
 
-      <fieldset>
+      <fieldset className="pastilles">
         <legend>Produits utilisés avant l'eau</legend>
         {Object.entries(PRODUITS_LIBELLES).map(([k, l]) => (
           <label key={k}>
@@ -150,15 +155,15 @@ export default function Session() {
       </fieldset>
 
       {erreurs.length > 0 && <Alerte>Impossible d'enregistrer : {erreurs.join(', ')}.</Alerte>}
-      <p>
-        <Bouton type="submit">Terminer la session</Bouton>{' '}
+      <p className="actions">
+        <Bouton type="submit">Terminer et enregistrer</Bouton>
         {!confirmeAbandon && <Bouton secondaire onClick={() => setConfirmeAbandon(true)}>Abandonner</Bouton>}
       </p>
       {confirmeAbandon && (
-        <div role="group" aria-labelledby="abandon-titre" className="alerte">
+        <div role="group" aria-labelledby="abandon-titre" className="alerte apparait">
           <p id="abandon-titre">Abandonner efface le chrono et ce que vous avez saisi. La session ne sera pas enregistrée.</p>
-          <p>
-            <Bouton onClick={abandonner}>Oui, abandonner</Bouton>{' '}
+          <p className="actions">
+            <Bouton onClick={abandonner}>Oui, abandonner</Bouton>
             <Bouton secondaire onClick={() => setConfirmeAbandon(false)}>Continuer la session</Bouton>
           </p>
         </div>

@@ -41,12 +41,12 @@ export default function BandeauTraversee() {
             <Bouton onClick={lancer}>{t('bandeau.lancer')}</Bouton>
           </>
         )}
+        {import.meta.env.PROD && !actif && enLigne && <span className="legende">{pret ? t('bandeau.pret') : t('bandeau.pasPret')}</span>}
       </div>
       <div role="status" aria-live="polite">
         {actif && <p><strong>{t(`phase.${etat.phase}`)}</strong>{etat.phase === 'remous' && calme ? ` ${t('bandeau.calme')}` : ''}</p>}
         {!enLigne && <p>{t('bandeau.hors')}</p>}
       </div>
-      {import.meta.env.PROD && !actif && enLigne && <p className="legende">{pret ? t('bandeau.pret') : t('bandeau.pasPret')}</p>}
     </section>
   )
 }

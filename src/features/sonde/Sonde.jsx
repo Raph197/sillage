@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import spots from '../../data/spots.json'
-import { Alerte, Bouton, LienBouton, Pastille, Valeur } from '../../design/composants.jsx'
+import { Alerte, Bouton, Chiffre, LienBouton, Pastille } from '../../design/composants.jsx'
 import { formatLocal } from '../surfrider/format.js'
 import { SONDE } from './simulation.js'
 import { useSonde } from './useSonde.js'
@@ -15,10 +15,14 @@ function Courbe({ releves, seuil, etat }) {
   const y = (v) => H - 10 - (v / max) * (H - 20)
   const points = releves.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(' ')
   return (
-    <svg className="courbe" viewBox={`0 0 ${L} ${H}`} role="img"
+    <svg className="courbe" viewBox={`0 0 ${L} ${H}`} preserveAspectRatio="xMinYMid meet" role="img"
       aria-label={`Courbe des ${releves.length} derniers relevés. Dernière valeur ${releves.at(-1)} ${SONDE.unite}, seuil ${seuil}.`}>
+      <rect className="courbe-zone" x="0" y="0" width={L} height={y(seuil)} />
+      <line className="courbe-sol" x1="0" x2={L} y1={H - 10} y2={H - 10} />
       <line className="courbe-seuil" x1="0" x2={L} y1={y(seuil)} y2={y(seuil)} />
+      <text className="courbe-texte" x="6" y={y(seuil) - 8}>seuil {seuil}</text>
       <polyline className={`courbe-trait ${etat === 'alerte' ? 'courbe-alerte' : ''}`} points={points} />
+      <circle className={`courbe-point ${etat === 'alerte' ? 'alerte' : ''}`} cx={L} cy={y(releves.at(-1))} r="7" />
     </svg>
   )
 }
@@ -49,11 +53,11 @@ export default function Sonde() {
       <section className="panneau" aria-labelledby="titre-direct">
         <h2 id="titre-direct">En direct</h2>
         <div className="sonde-lecture">
-          <Valeur nombre={s.valeur.toFixed(1)} unite={SONDE.unite} />
+          <Chiffre nombre={s.valeur.toFixed(1)} unite={SONDE.unite} ton={s.etat === 'alerte' ? 'signal' : 'donnee'} />
           <Pastille bleue={s.etat === 'normal'}>{LIBELLE_ETAT[s.etat]}</Pastille>
         </div>
         <Courbe releves={s.releves} seuil={s.seuil} etat={s.etat} />
-        <p className="legende">La ligne pointillée marque le seuil. Un relevé toutes les 2 secondes, soit 10 minutes de temps simulé.</p>
+        <p className="legende">Au-dessus de la ligne pointillée, la zone rosée est la zone d'alerte. Un relevé toutes les 2 secondes, soit 10 minutes de temps simulé.</p>
 
         <div role="status" aria-live="polite">
           {s.etat === 'alerte' && (
@@ -91,11 +95,11 @@ export default function Sonde() {
         {s.journal.length === 0 ? (
           <p>Aucune alerte depuis l'ouverture de la page. Utilisez « Simuler un dépassement » pour en provoquer une.</p>
         ) : (
-          <ul>
+          <ol className="journal">
             {s.journal.map((j) => (
               <li key={j.i}>{formatLocal(j.heure)} (heure simulée) : {j.valeur.toFixed(1)} {SONDE.unite}</li>
             ))}
-          </ul>
+          </ol>
         )}
       </section>
     </>

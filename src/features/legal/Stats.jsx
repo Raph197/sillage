@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Barres, Chiffres } from '../../design/composants.jsx'
 
 const NOMS = {
   '/': 'Accueil', '/session': 'Session', '/debrief': 'Débrief', '/affiche': 'Affiche', '/surfrider': 'Surfrider',
@@ -37,21 +38,16 @@ export default function Stats() {
       </div>
       {etat.statut === 'ok' && (
         <>
-          <dl className="valeurs">
-            <div><dt>Pages vues au total</dt><dd><span className="valeur">{etat.total}</span></dd></div>
-            <div><dt>Aujourd'hui (UTC)</dt><dd><span className="valeur">{etat.aujourdhui}</span></dd></div>
-          </dl>
-          <div className="cadre-tableau" tabIndex={0} role="region" aria-label="Tableau défilable">
-            <table>
-              <caption>Pages vues par page</caption>
-              <thead><tr><th>Page</th><th>Vues</th></tr></thead>
-              <tbody>
-                {Object.entries(etat.parChemin).map(([c, n]) => (
-                  <tr key={c}><td>{NOMS[c] ?? c} <span className="legende">({c})</span></td><td>{n}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Chiffres items={[
+            { libelle: 'pages vues au total', nombre: etat.total, ton: 'donnee' },
+            { libelle: "aujourd'hui (UTC)", nombre: etat.aujourdhui },
+          ]} />
+          <Barres
+            titre="Pages vues par page"
+            colonne="Page"
+            unite="Vues"
+            lignes={Object.entries(etat.parChemin).map(([c, n]) => ({ cle: c, libelle: NOMS[c] ?? c, valeur: n }))}
+          />
         </>
       )}
     </div>

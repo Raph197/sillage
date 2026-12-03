@@ -53,7 +53,7 @@ export function resumeParSpot(sessions) {
   }
   return [...bySpot].map(([spot, list]) => {
     const e = exposition(list)
-    return { spot, sessions: list.length, heures: e.corrigeH, ecartees: e.ecartees }
+    return { spot, sessions: list.length, heures: e.corrigeH, heuresBrutes: e.initialH, ecartees: e.ecartees }
   })
 }
 

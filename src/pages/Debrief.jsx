@@ -3,7 +3,7 @@ import { dureeMinutes } from '../contracts/session.js'
 import { loadSessions } from '../store/sessions.js'
 import { formatLocal } from '../features/surfrider/format.js'
 import { OBSERVATIONS_LIBELLES, PRODUITS_LIBELLES } from '../features/session/chrono.js'
-import { Valeur, LienBouton } from '../design/composants.jsx'
+import { Chiffres, LienBouton, Pastille } from '../design/composants.jsx'
 
 export default function Debrief() {
   const { state } = useLocation()
@@ -20,22 +20,25 @@ export default function Debrief() {
     )
   }
 
-  const liste = (cles, libelles) => (cles.length ? cles.map((c) => libelles[c]).join(', ') : 'Rien de signalé')
+  const pastilles = (cles, libelles, signal) =>
+    cles.length
+      ? <p className="liste-nue">{cles.map((c) => <Pastille key={c} neutre={!signal}>{libelles[c]}</Pastille>)}</p>
+      : <p className="legende">Rien de signalé.</p>
   return (
     <>
       <h1>Session enregistrée</h1>
-      <p>{s.spot}, {s.ville} · {formatLocal(s.debut)}</p>
-      <dl className="valeurs">
-        <div><dt>Durée</dt><dd><Valeur nombre={dureeMinutes(s)} unite="min" /></dd></div>
-        <div><dt>Pratiquants</dt><dd><Valeur nombre={s.frequentation.pratiquants} /></dd></div>
-        <div><dt>Baigneurs</dt><dd><Valeur nombre={s.frequentation.baigneurs} /></dd></div>
-      </dl>
-      <h2>Observations</h2>
-      <p>{liste(s.observations, OBSERVATIONS_LIBELLES)}</p>
+      <p className="chapo">{s.spot}, {s.ville}, le {formatLocal(s.debut)}. Elle s'ajoute à votre affiche.</p>
+      <Chiffres items={[
+        { libelle: 'minutes dans l’eau', nombre: dureeMinutes(s), ton: 'donnee' },
+        { libelle: 'pratiquants autour de vous', nombre: s.frequentation.pratiquants },
+        { libelle: 'baigneurs', nombre: s.frequentation.baigneurs },
+      ]} />
+      <h2>Ce que vous avez vu</h2>
+      {pastilles(s.observations, OBSERVATIONS_LIBELLES, true)}
       <h2>Produits avant l'eau</h2>
-      <p>{liste(s.produits, PRODUITS_LIBELLES)}</p>
-      <p>
-        <LienBouton to="/affiche">Voir mon affiche</LienBouton>{' '}
+      {pastilles(s.produits, PRODUITS_LIBELLES, false)}
+      <p className="actions">
+        <LienBouton to="/affiche">Voir mon affiche</LienBouton>
         <LienBouton secondaire to="/session">Nouvelle session</LienBouton>
       </p>
     </>

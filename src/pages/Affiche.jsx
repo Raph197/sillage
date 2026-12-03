@@ -4,7 +4,7 @@ import { loadSessions } from '../store/sessions.js'
 import { genererAffiche } from '../features/affiche/affiche.js'
 import AfficheSvg from '../features/affiche/Affiche.jsx'
 import BoutonsPartage from '../features/legal/BoutonsPartage.jsx'
-import { Alerte, LienBouton } from '../design/composants.jsx'
+import { Alerte, Chiffres, LienBouton } from '../design/composants.jsx'
 
 export default function Affiche() {
   const { affiche, demo } = useMemo(() => {
@@ -16,18 +16,30 @@ export default function Affiche() {
   return (
     <>
       <h1>Votre saison</h1>
-      {demo && (
-        <Alerte>
-          Vous n'avez pas encore enregistré de session. Cette affiche montre des sessions fictives.
-        </Alerte>
-      )}
-      <AfficheSvg affiche={affiche} />
-      <BoutonsPartage />
-      {demo && (
-        <p>
-          <LienBouton to="/session">Enregistrer ma première session</LienBouton>
-        </p>
-      )}
+      <div className="mur">
+        <AfficheSvg affiche={affiche} />
+        <div>
+          {demo && (
+            <Alerte>
+              Vous n'avez pas encore enregistré de session : cette affiche est composée avec des sessions fictives.
+            </Alerte>
+          )}
+          <p className="chapo">
+            Chaque trait est une session. Sa hauteur suit la date, sa longueur la durée passée dans l'eau.
+            Les deux encres se superposent comme sur une impression risographie.
+          </p>
+          <Chiffres items={[
+            { libelle: affiche.sessions > 1 ? 'sessions' : 'session', nombre: affiche.sessions, ton: 'donnee' },
+            { libelle: 'heures dans l’eau', nombre: affiche.heures },
+          ]} />
+          {demo && (
+            <p className="actions">
+              <LienBouton to="/session">Enregistrer ma première session</LienBouton>
+            </p>
+          )}
+          <BoutonsPartage />
+        </div>
+      </div>
     </>
   )
 }
