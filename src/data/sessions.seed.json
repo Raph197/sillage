@@ -1,0 +1,3302 @@
+[
+ {
+  "id": "seed-000",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "iris",
+  "debut": "2026-10-06T10:00:00.000Z",
+  "fin": "2026-10-06T11:08:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 14,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-001",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "yann",
+  "debut": "2026-11-23T10:00:00.000Z",
+  "fin": "2026-11-23T11:03:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 26,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse",
+   "odeur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-002",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "sana",
+  "debut": "2026-11-11T11:00:00.000Z",
+  "fin": "2026-11-11T13:00:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 5,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-003",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "milo",
+  "debut": "2026-11-22T13:00:00.000Z",
+  "fin": "2026-11-22T14:05:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 11,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-004",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "lou",
+  "debut": "2026-10-15T10:00:00.000Z",
+  "fin": "2026-10-15T11:58:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 8,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-005",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "kai",
+  "debut": "2026-11-14T09:00:00.000Z",
+  "fin": "2026-11-14T09:49:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 27,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-006",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "lou",
+  "debut": "2026-10-01T11:00:00.000Z",
+  "fin": "2026-10-01T12:23:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 17,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-007",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "yann",
+  "debut": "2026-10-02T08:00:00.000Z",
+  "fin": "2026-10-02T09:41:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 27,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-008",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "lou",
+  "debut": "2026-10-19T11:00:00.000Z",
+  "fin": "2026-10-19T12:55:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 21,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-009",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "rafa",
+  "debut": "2026-11-02T10:00:00.000Z",
+  "fin": "2026-11-02T11:11:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 26,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-010",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "rafa",
+  "debut": "2026-11-03T09:00:00.000Z",
+  "fin": "2026-11-03T11:27:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 12,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-011",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "élise",
+  "debut": "2026-10-21T09:00:00.000Z",
+  "fin": "2026-10-21T11:06:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 10,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-012",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "rafa",
+  "debut": "2026-10-10T10:00:00.000Z",
+  "fin": "2026-10-10T11:39:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 13,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-013",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "jade",
+  "debut": "2026-10-10T12:00:00.000Z",
+  "fin": "2026-10-10T14:26:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 8,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-014",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "lou",
+  "debut": "2026-10-27T12:00:00.000Z",
+  "fin": "2026-10-27T13:10:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 9,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-015",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "noé",
+  "debut": "2026-10-08T06:00:00.000Z",
+  "fin": "2026-10-08T08:13:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 17,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-016",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "jade",
+  "debut": "2026-11-18T09:00:00.000Z",
+  "fin": "2026-11-18T09:50:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 25,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-017",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "sana",
+  "debut": "2026-11-14T07:00:00.000Z",
+  "fin": "2026-11-14T08:25:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 14,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-018",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "élise",
+  "debut": "2026-11-25T13:00:00.000Z",
+  "fin": "2026-11-25T14:54:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 11,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "mousse"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-019",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "noé",
+  "debut": "2026-10-09T09:00:00.000Z",
+  "fin": "2026-10-09T10:38:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 4,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-020",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "noé",
+  "debut": "2026-11-01T07:00:00.000Z",
+  "fin": "2026-11-01T08:34:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 13,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-021",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "jade",
+  "debut": "2026-10-21T07:00:00.000Z",
+  "fin": "2026-10-21T08:59:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 16,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-022",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "jade",
+  "debut": "2026-10-04T11:00:00.000Z",
+  "fin": "2026-10-04T12:05:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 19,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-023",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "noé",
+  "debut": "2026-11-25T08:00:00.000Z",
+  "fin": "2026-11-25T09:18:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 22,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets",
+   "mousse"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-024",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "milo",
+  "debut": "2026-10-26T09:00:00.000Z",
+  "fin": "2026-10-26T10:05:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 27,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets",
+   "odeur"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-025",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "tom",
+  "debut": "2026-10-20T12:00:00.000Z",
+  "fin": "2026-10-20T13:30:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 16,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-026",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "lou",
+  "debut": "2026-11-03T11:00:00.000Z",
+  "fin": "2026-11-03T12:57:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 18,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-027",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "iris",
+  "debut": "2026-11-18T12:00:00.000Z",
+  "fin": "2026-11-18T14:03:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 20,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-028",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "yann",
+  "debut": "2026-10-18T10:00:00.000Z",
+  "fin": "2026-10-18T11:26:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 8,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-029",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "élise",
+  "debut": "2026-11-04T13:00:00.000Z",
+  "fin": "2026-11-04T13:45:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 21,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-030",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "noé",
+  "debut": "2026-10-09T13:00:00.000Z",
+  "fin": "2026-10-09T13:58:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 25,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-031",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "rafa",
+  "debut": "2026-11-20T06:00:00.000Z",
+  "fin": "2026-11-20T08:06:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 19,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-032",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "iris",
+  "debut": "2026-11-14T10:00:00.000Z",
+  "fin": "2026-11-14T11:36:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 9,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-033",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "lou",
+  "debut": "2026-11-04T10:00:00.000Z",
+  "fin": "2026-11-04T12:02:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 14,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-034",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "noé",
+  "debut": "2026-10-02T07:00:00.000Z",
+  "fin": "2026-10-02T09:02:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 7,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-035",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "sana",
+  "debut": "2026-10-28T12:00:00.000Z",
+  "fin": "2026-10-28T13:58:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 11,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-036",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "tom",
+  "debut": "2026-11-07T10:00:00.000Z",
+  "fin": "2026-11-07T11:19:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 25,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-037",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "milo",
+  "debut": "2026-10-11T12:00:00.000Z",
+  "fin": "2026-10-11T12:49:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 17,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets",
+   "mousse",
+   "odeur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-038",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "rafa",
+  "debut": "2026-11-17T06:00:00.000Z",
+  "fin": "2026-11-17T08:13:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 25,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-039",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "élise",
+  "debut": "2026-10-01T12:00:00.000Z",
+  "fin": "2026-10-01T13:14:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 21,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-040",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "jade",
+  "debut": "2026-11-24T07:00:00.000Z",
+  "fin": "2026-11-24T08:09:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 20,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-041",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "sana",
+  "debut": "2026-10-25T06:00:00.000Z",
+  "fin": "2026-10-25T08:29:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 12,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-042",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "milo",
+  "debut": "2026-11-04T07:00:00.000Z",
+  "fin": "2026-11-04T08:46:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 6,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-043",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "iris",
+  "debut": "2026-10-05T06:00:00.000Z",
+  "fin": "2026-10-05T07:09:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 3,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse",
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-044",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "jade",
+  "debut": "2026-11-08T06:00:00.000Z",
+  "fin": "2026-11-08T08:16:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 4,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "mousse"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-045",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "yann",
+  "debut": "2026-11-17T10:00:00.000Z",
+  "fin": "2026-11-17T11:07:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 5,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-046",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "tom",
+  "debut": "2026-11-05T07:00:00.000Z",
+  "fin": "2026-11-05T08:28:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 21,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets",
+   "couleur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-047",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "tom",
+  "debut": "2026-11-08T08:00:00.000Z",
+  "fin": "2026-11-08T10:25:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 5,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-048",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "jade",
+  "debut": "2026-10-28T10:00:00.000Z",
+  "fin": "2026-10-28T12:20:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 18,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-049",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "sana",
+  "debut": "2026-11-17T11:00:00.000Z",
+  "fin": "2026-11-17T11:48:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 24,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-050",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "milo",
+  "debut": "2026-11-24T10:00:00.000Z",
+  "fin": "2026-11-24T11:28:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 6,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-051",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "iris",
+  "debut": "2026-11-26T06:00:00.000Z",
+  "fin": "2026-11-26T07:56:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 24,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-052",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "noé",
+  "debut": "2026-10-14T11:00:00.000Z",
+  "fin": "2026-10-14T12:36:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 13,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-053",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "sana",
+  "debut": "2026-11-16T07:00:00.000Z",
+  "fin": "2026-11-16T09:29:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 15,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-054",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "sana",
+  "debut": "2026-11-02T13:00:00.000Z",
+  "fin": "2026-11-02T14:32:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 15,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "odeur"
+  ],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-055",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "jade",
+  "debut": "2026-10-19T10:00:00.000Z",
+  "fin": "2026-10-19T12:10:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 16,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-056",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "iris",
+  "debut": "2026-10-07T11:00:00.000Z",
+  "fin": "2026-10-07T12:39:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 10,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-057",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "milo",
+  "debut": "2026-10-01T11:00:00.000Z",
+  "fin": "2026-10-01T12:53:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 17,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-058",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "élise",
+  "debut": "2026-11-27T10:00:00.000Z",
+  "fin": "2026-11-27T10:56:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 26,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-059",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "tom",
+  "debut": "2026-11-16T06:00:00.000Z",
+  "fin": "2026-11-16T07:57:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 7,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-060",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "noé",
+  "debut": "2026-11-23T09:00:00.000Z",
+  "fin": "2026-11-23T11:07:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 11,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-061",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "noé",
+  "debut": "2026-10-25T12:00:00.000Z",
+  "fin": "2026-10-25T13:58:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 8,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-062",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "sana",
+  "debut": "2026-11-15T09:00:00.000Z",
+  "fin": "2026-11-15T10:33:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 19,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-063",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "noé",
+  "debut": "2026-10-19T06:00:00.000Z",
+  "fin": "2026-10-19T07:43:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 11,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets",
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-064",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "lou",
+  "debut": "2026-11-06T08:00:00.000Z",
+  "fin": "2026-11-06T10:17:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 11,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-065",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "yann",
+  "debut": "2026-10-01T11:00:00.000Z",
+  "fin": "2026-10-01T12:27:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 15,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "creme_solaire",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-066",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "iris",
+  "debut": "2026-11-17T11:00:00.000Z",
+  "fin": "2026-11-17T12:48:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 7,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-067",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "yann",
+  "debut": "2026-10-11T09:00:00.000Z",
+  "fin": "2026-10-11T11:26:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 13,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-068",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "lou",
+  "debut": "2026-11-02T13:00:00.000Z",
+  "fin": "2026-11-02T15:17:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 13,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "creme_solaire",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-069",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "rafa",
+  "debut": "2026-10-21T13:00:00.000Z",
+  "fin": "2026-10-21T14:20:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 6,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur",
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-070",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "milo",
+  "debut": "2026-10-25T09:00:00.000Z",
+  "fin": "2026-10-25T09:57:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 20,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-071",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "iris",
+  "debut": "2026-11-22T10:00:00.000Z",
+  "fin": "2026-11-22T11:24:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 18,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-072",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "yann",
+  "debut": "2026-10-29T07:00:00.000Z",
+  "fin": "2026-10-29T09:25:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 14,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-073",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "sana",
+  "debut": "2026-11-07T10:00:00.000Z",
+  "fin": "2026-11-07T11:32:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 4,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-074",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "noé",
+  "debut": "2026-10-20T11:00:00.000Z",
+  "fin": "2026-10-20T12:02:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 17,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-075",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "rafa",
+  "debut": "2026-11-25T10:00:00.000Z",
+  "fin": "2026-11-25T11:01:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 11,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-076",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "sana",
+  "debut": "2026-10-19T09:00:00.000Z",
+  "fin": "2026-10-19T10:55:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 4,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-077",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "élise",
+  "debut": "2026-11-15T11:00:00.000Z",
+  "fin": "2026-11-15T12:27:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 12,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-078",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "rafa",
+  "debut": "2026-10-27T09:00:00.000Z",
+  "fin": "2026-10-27T10:47:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 19,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-079",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "élise",
+  "debut": "2026-11-05T11:00:00.000Z",
+  "fin": "2026-11-05T13:10:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 10,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-080",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "noé",
+  "debut": "2026-11-24T12:00:00.000Z",
+  "fin": "2026-11-24T13:02:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 27,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-081",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "rafa",
+  "debut": "2026-10-02T12:00:00.000Z",
+  "fin": "2026-10-02T13:18:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 3,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-082",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "yann",
+  "debut": "2026-10-15T07:00:00.000Z",
+  "fin": "2026-10-15T08:58:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 24,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-083",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "milo",
+  "debut": "2026-10-15T11:00:00.000Z",
+  "fin": "2026-10-15T12:49:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 27,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "mousse",
+   "odeur"
+  ],
+  "produits": [
+   "creme_solaire",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-084",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "sana",
+  "debut": "2026-10-23T07:00:00.000Z",
+  "fin": "2026-10-23T08:01:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 5,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-085",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "lou",
+  "debut": "2026-11-18T07:00:00.000Z",
+  "fin": "2026-11-18T08:57:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 20,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets",
+   "couleur"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-086",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "kai",
+  "debut": "2026-10-24T09:00:00.000Z",
+  "fin": "2026-10-24T11:18:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 20,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-087",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "élise",
+  "debut": "2026-11-08T09:00:00.000Z",
+  "fin": "2026-11-08T10:37:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 4,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "creme_solaire",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-088",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "jade",
+  "debut": "2026-10-31T12:00:00.000Z",
+  "fin": "2026-10-31T13:56:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 9,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-089",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "yann",
+  "debut": "2026-11-24T08:00:00.000Z",
+  "fin": "2026-11-24T10:05:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 21,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse",
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-090",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "lou",
+  "debut": "2026-11-10T12:00:00.000Z",
+  "fin": "2026-11-10T12:55:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 4,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-091",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "lou",
+  "debut": "2026-10-06T07:00:00.000Z",
+  "fin": "2026-10-06T08:11:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 22,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-092",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "rafa",
+  "debut": "2026-11-14T11:00:00.000Z",
+  "fin": "2026-11-14T13:04:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 7,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-093",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "milo",
+  "debut": "2026-11-21T09:00:00.000Z",
+  "fin": "2026-11-21T09:56:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 9,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "creme_solaire",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-094",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "sana",
+  "debut": "2026-10-15T11:00:00.000Z",
+  "fin": "2026-10-15T11:55:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 20,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-095",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "milo",
+  "debut": "2026-10-11T08:00:00.000Z",
+  "fin": "2026-10-11T08:50:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 16,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-096",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "milo",
+  "debut": "2026-10-11T12:00:00.000Z",
+  "fin": "2026-10-11T14:04:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 13,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-097",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "maëlle",
+  "debut": "2026-11-22T09:00:00.000Z",
+  "fin": "2026-11-22T10:43:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 3,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-098",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "noé",
+  "debut": "2026-10-09T06:00:00.000Z",
+  "fin": "2026-10-09T07:40:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 8,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "odeur"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-099",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "noé",
+  "debut": "2026-11-05T13:00:00.000Z",
+  "fin": "2026-11-05T14:17:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 18,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-100",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "tom",
+  "debut": "2026-10-07T12:00:00.000Z",
+  "fin": "2026-10-07T13:51:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 15,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-101",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "maëlle",
+  "debut": "2026-11-18T13:00:00.000Z",
+  "fin": "2026-11-18T14:35:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 23,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-102",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "iris",
+  "debut": "2026-10-14T11:00:00.000Z",
+  "fin": "2026-10-14T13:06:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 21,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse",
+   "odeur"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-103",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "kai",
+  "debut": "2026-11-03T12:00:00.000Z",
+  "fin": "2026-11-03T14:09:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 14,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-104",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "lou",
+  "debut": "2026-11-18T11:00:00.000Z",
+  "fin": "2026-11-18T11:46:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 25,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse",
+   "odeur"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-105",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "tom",
+  "debut": "2026-11-13T06:00:00.000Z",
+  "fin": "2026-11-13T07:16:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 12,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-106",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "yann",
+  "debut": "2026-10-18T07:00:00.000Z",
+  "fin": "2026-10-18T09:01:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 25,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse",
+   "odeur"
+  ],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-107",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "lou",
+  "debut": "2026-10-13T10:00:00.000Z",
+  "fin": "2026-10-13T11:04:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 24,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-108",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "rafa",
+  "debut": "2026-11-06T06:00:00.000Z",
+  "fin": "2026-11-06T08:29:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 10,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "mousse"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-109",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "lou",
+  "debut": "2026-10-26T11:00:00.000Z",
+  "fin": "2026-10-26T12:26:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 24,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "mousse",
+   "odeur",
+   "couleur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-110",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "rafa",
+  "debut": "2026-11-07T09:00:00.000Z",
+  "fin": "2026-11-07T10:06:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 21,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-111",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "jade",
+  "debut": "2026-11-12T07:00:00.000Z",
+  "fin": "2026-11-12T08:56:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 13,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-112",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "lou",
+  "debut": "2026-10-17T08:00:00.000Z",
+  "fin": "2026-10-17T10:10:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 23,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-113",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "rafa",
+  "debut": "2026-11-15T06:00:00.000Z",
+  "fin": "2026-11-15T07:10:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 27,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-114",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "sana",
+  "debut": "2026-11-13T12:00:00.000Z",
+  "fin": "2026-11-13T13:22:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 22,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-115",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "lou",
+  "debut": "2026-10-11T10:00:00.000Z",
+  "fin": "2026-10-11T11:12:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 15,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur",
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-116",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "yann",
+  "debut": "2026-11-12T13:00:00.000Z",
+  "fin": "2026-11-12T14:24:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 12,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-117",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "rafa",
+  "debut": "2026-11-09T09:00:00.000Z",
+  "fin": "2026-11-09T11:26:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 16,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-118",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "iris",
+  "debut": "2026-11-03T10:00:00.000Z",
+  "fin": "2026-11-03T12:02:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 4,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-119",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "maëlle",
+  "debut": "2026-10-28T08:00:00.000Z",
+  "fin": "2026-10-28T10:28:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 7,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "odeur",
+   "couleur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-120",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "noé",
+  "debut": "2026-10-03T13:00:00.000Z",
+  "fin": "2026-10-03T14:36:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 25,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-121",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "jade",
+  "debut": "2026-10-08T11:00:00.000Z",
+  "fin": "2026-10-08T11:54:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 20,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-122",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "jade",
+  "debut": "2026-11-19T09:00:00.000Z",
+  "fin": "2026-11-19T10:15:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 8,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-123",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "tom",
+  "debut": "2026-11-13T06:00:00.000Z",
+  "fin": "2026-11-13T08:00:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 6,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "creme_solaire",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-124",
+  "ville": "Biarritz",
+  "spot": "Côte des Basques",
+  "pseudo": "noé",
+  "debut": "2026-11-25T13:00:00.000Z",
+  "fin": "2026-11-25T13:46:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 22,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "couleur"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-125",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "maëlle",
+  "debut": "2026-11-25T12:00:00.000Z",
+  "fin": "2026-11-25T13:57:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 20,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-126",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "noé",
+  "debut": "2026-11-21T12:00:00.000Z",
+  "fin": "2026-11-21T12:55:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 24,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-127",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "kai",
+  "debut": "2026-11-17T06:00:00.000Z",
+  "fin": "2026-11-17T07:04:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 20,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur",
+   "couleur"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-128",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "kai",
+  "debut": "2026-10-10T06:00:00.000Z",
+  "fin": "2026-10-10T08:01:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 17,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-129",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "rafa",
+  "debut": "2026-10-07T07:00:00.000Z",
+  "fin": "2026-10-07T09:11:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 8,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "couleur"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-130",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "noé",
+  "debut": "2026-11-02T11:00:00.000Z",
+  "fin": "2026-11-02T13:22:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 20,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets",
+   "mousse"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-131",
+  "ville": "Guéthary",
+  "spot": "Parlementia",
+  "pseudo": "tom",
+  "debut": "2026-10-25T10:00:00.000Z",
+  "fin": "2026-10-25T11:17:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 4,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire",
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-132",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "rafa",
+  "debut": "2026-11-13T13:00:00.000Z",
+  "fin": "2026-11-13T13:56:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 9,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-133",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "rafa",
+  "debut": "2026-10-25T07:00:00.000Z",
+  "fin": "2026-10-25T08:10:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 7,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-134",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "rafa",
+  "debut": "2026-11-18T06:00:00.000Z",
+  "fin": "2026-11-18T07:56:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 26,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire",
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-135",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "tom",
+  "debut": "2026-10-13T08:00:00.000Z",
+  "fin": "2026-10-13T10:09:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 7,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-136",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "rafa",
+  "debut": "2026-11-27T11:00:00.000Z",
+  "fin": "2026-11-27T13:12:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 3,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-137",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "iris",
+  "debut": "2026-10-25T10:00:00.000Z",
+  "fin": "2026-10-25T11:36:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 7,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-138",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "iris",
+  "debut": "2026-10-15T10:00:00.000Z",
+  "fin": "2026-10-15T11:39:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 17,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse",
+   "couleur"
+  ],
+  "produits": [
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-139",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "rafa",
+  "debut": "2026-10-30T06:00:00.000Z",
+  "fin": "2026-10-30T07:06:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 10,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-140",
+  "ville": "Crozon",
+  "spot": "La Palue",
+  "pseudo": "milo",
+  "debut": "2026-10-16T09:00:00.000Z",
+  "fin": "2026-10-16T10:02:00.000Z",
+  "frequentation": {
+   "baigneurs": 0,
+   "pratiquants": 24,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-141",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "rafa",
+  "debut": "2026-10-28T10:00:00.000Z",
+  "fin": "2026-10-28T11:12:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 17,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-142",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "iris",
+  "debut": "2026-10-03T10:00:00.000Z",
+  "fin": "2026-10-03T12:19:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 4,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "mousse",
+   "couleur"
+  ],
+  "produits": [
+   "creme_hydratante"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-143",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "iris",
+  "debut": "2026-11-28T13:00:00.000Z",
+  "fin": "2026-11-28T13:58:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 3,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets",
+   "mousse",
+   "couleur"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-144",
+  "ville": "Les Sables-d'Olonne",
+  "spot": "Tanchet",
+  "pseudo": "maëlle",
+  "debut": "2026-11-23T06:00:00.000Z",
+  "fin": "2026-11-23T06:53:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 11,
+   "bateauxPeche": 2,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-145",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "rafa",
+  "debut": "2026-11-02T13:00:00.000Z",
+  "fin": "2026-11-02T13:51:00.000Z",
+  "frequentation": {
+   "baigneurs": 1,
+   "pratiquants": 3,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [
+   "parfum_deodorant"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-146",
+  "ville": "Quiberon",
+  "spot": "Côte sauvage",
+  "pseudo": "lou",
+  "debut": "2026-10-28T10:00:00.000Z",
+  "fin": "2026-10-28T11:31:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 16,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-147",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "noé",
+  "debut": "2026-10-09T06:00:00.000Z",
+  "fin": "2026-10-09T08:11:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 21,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-148",
+  "ville": "Soorts-Hossegor",
+  "spot": "La Gravière",
+  "pseudo": "iris",
+  "debut": "2026-10-16T12:00:00.000Z",
+  "fin": "2026-10-16T13:15:00.000Z",
+  "frequentation": {
+   "baigneurs": 7,
+   "pratiquants": 14,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "mousse"
+  ],
+  "produits": [
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-149",
+  "ville": "Lacanau",
+  "spot": "Lacanau Océan",
+  "pseudo": "lou",
+  "debut": "2026-11-17T09:00:00.000Z",
+  "fin": "2026-11-17T10:07:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 17,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "dechets"
+  ],
+  "produits": [
+   "parfum_deodorant",
+   "creme_hydratante",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-dup-1",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "lou",
+  "debut": "2026-10-27T12:00:00.000Z",
+  "fin": "2026-10-27T13:10:00.000Z",
+  "frequentation": {
+   "baigneurs": 4,
+   "pratiquants": 9,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-dup-2",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "iris",
+  "debut": "2026-11-18T12:00:00.000Z",
+  "fin": "2026-11-18T14:03:00.000Z",
+  "frequentation": {
+   "baigneurs": 3,
+   "pratiquants": 20,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 1,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-bad-1",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "iris",
+  "debut": "2026-11-14T11:36:00.000Z",
+  "fin": "2026-11-14T10:00:00.000Z",
+  "frequentation": {
+   "baigneurs": 6,
+   "pratiquants": 9,
+   "bateauxPeche": 0,
+   "bateauxLoisir": 2,
+   "bateauxVoile": 0
+  },
+  "observations": [],
+  "produits": [
+   "parfum_deodorant",
+   "cigarette"
+  ],
+  "synthetique": true
+ },
+ {
+  "id": "seed-bad-2",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "sana",
+  "debut": "2026-10-28T13:58:00.000Z",
+  "fin": "2026-10-28T12:00:00.000Z",
+  "frequentation": {
+   "baigneurs": 5,
+   "pratiquants": 11,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 1
+  },
+  "observations": [
+   "odeur"
+  ],
+  "produits": [],
+  "synthetique": true
+ },
+ {
+  "id": "seed-long-1",
+  "ville": "Penmarc'h",
+  "spot": "La Torche",
+  "pseudo": "invité",
+  "debut": "2026-10-19T06:00:00.000Z",
+  "fin": "2026-10-19T20:00:00.000Z",
+  "frequentation": {
+   "baigneurs": 2,
+   "pratiquants": 11,
+   "bateauxPeche": 1,
+   "bateauxLoisir": 0,
+   "bateauxVoile": 0
+  },
+  "observations": [
+   "dechets",
+   "couleur"
+  ],
+  "produits": [
+   "creme_solaire"
+  ],
+  "synthetique": true
+ }
+]

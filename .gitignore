@@ -4,6 +4,6 @@ dist
 .env.*
 .vercel
 skills
-data
+/data/
 skills-lock.json
 .agents

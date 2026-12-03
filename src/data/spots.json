@@ -1,0 +1,10 @@
+[
+  { "id": "guethary", "ville": "Guéthary", "nom": "Parlementia", "lat": 43.42, "lon": -1.615 },
+  { "id": "biarritz", "ville": "Biarritz", "nom": "Côte des Basques", "lat": 43.4755, "lon": -1.5675 },
+  { "id": "hossegor", "ville": "Soorts-Hossegor", "nom": "La Gravière", "lat": 43.6717, "lon": -1.4452 },
+  { "id": "lacanau", "ville": "Lacanau", "nom": "Lacanau Océan", "lat": 45.0023, "lon": -1.2 },
+  { "id": "sables", "ville": "Les Sables-d'Olonne", "nom": "Tanchet", "lat": 46.488, "lon": -1.79 },
+  { "id": "quiberon", "ville": "Quiberon", "nom": "Côte sauvage", "lat": 47.5, "lon": -3.15 },
+  { "id": "torche", "ville": "Penmarc'h", "nom": "La Torche", "lat": 47.84, "lon": -4.35 },
+  { "id": "crozon", "ville": "Crozon", "nom": "La Palue", "lat": 48.22, "lon": -4.54 }
+]
