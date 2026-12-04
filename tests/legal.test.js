@@ -39,7 +39,8 @@ describe('Conforme by design : aucun domaine non déclaré', () => {
   it('aucun cookie, aucune police ni script externe dans le code', () => {
     for (const f of sources) {
       const t = readFileSync(f, 'utf8')
-      expect(t, f).not.toMatch(/document\.cookie/)
+      // Seule PreuveDirecte.jsx lit document.cookie (pour prouver qu'il est vide) ; aucun fichier n'y écrit.
+      expect(t, f).not.toMatch(f.endsWith('PreuveDirecte.jsx') ? /document\.cookie\s*=[^=]/ : /document\.cookie/)
       expect(t, f).not.toMatch(/@import\s+url\(["']?https?:/)
     }
   })

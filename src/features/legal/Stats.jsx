@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { Barres, Chiffres } from '../../design/composants.jsx'
+import PreuveDirecte from './PreuveDirecte.jsx'
 
 const NOMS = {
   '/': 'Accueil', '/session': 'Session', '/debrief': 'Débrief', '/affiche': 'Affiche', '/surfrider': 'Surfrider',
   '/sonde': 'Sonde', '/traversee': 'Traversée', '/mentions': 'Mentions légales', '/confidentialite': 'Confidentialité',
-  '/stats': 'Statistiques', '/autre': 'Autres adresses',
+  '/stats': 'Statistiques', '/coulisses': 'Coulisses', '/autre': 'Autres adresses',
 }
 
 // Lecture libre des compteurs : la « visite témoin » du jury se vérifie ici.
@@ -36,6 +37,7 @@ export default function Stats() {
           <p>Les statistiques sont momentanément indisponibles (réseau coupé ou service de comptage injoignable). Réessayez plus tard.</p>
         )}
       </div>
+      <PreuveDirecte />
       {etat.statut === 'ok' && (
         <>
           <Chiffres items={[
