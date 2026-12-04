@@ -70,6 +70,7 @@
 <h2>6. Preuves</h2>
 <ul>
   <li><strong>En ligne, par le jury :</strong> F12 → Application → Cookies : vide. F12 → Réseau sur toutes les pages : seules des requêtes vers <code>sillage-mu-nine.vercel.app</code>. L'en-tête CSP <code>connect-src 'self'; script-src 'self'</code> interdit au navigateur tout script ou appel vers un autre domaine : un traceur tiers ne pourrait pas se charger.</li>
+  <li><strong>Preuve en direct sur /stats :</strong> la page affiche, lus à l'instant dans le navigateur du visiteur (et non écrits à l'avance), le nombre de cookies lisibles, la liste des domaines contactés par la page, le nombre d'entrées et d'octets du stockage local. Valeurs attendues : 0 cookie, un seul domaine (<code>sillage-mu-nine.vercel.app</code>).</li>
   <li><strong>Tests automatiques</strong> (<code>tests/legal.test.js</code>, lancés en CI) : échec si une URL du code n'est pas déclarée dans <code>tiers.js</code> ; si <code>document.cookie</code> ou un <code>@import</code> externe apparaît ; si la politique de confidentialité oublie un service ; vérifie que le compteur refuse les chemins inconnus et envoie l'<code>EXPIRE</code> de 25 mois.</li>
   <li><strong>Une seule source de vérité :</strong> le tableau des services de la politique de confidentialité est généré depuis <code>src/features/legal/tiers.js</code>, la même liste que celle contrôlée par les tests.</li>
   <li><strong>Droits (art. 15 à 21) :</strong> sur /confidentialite, boutons « Télécharger mes données (JSON) » et « Effacer mes données ». Réclamation : CNIL.</li>
